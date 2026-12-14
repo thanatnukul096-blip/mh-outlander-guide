@@ -3,18 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MH Outlander TH Guide</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>MH Outlander TH Guild — ศูนย์รวมข้อมูลและไกด์เกม</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #0f131a;
-      --bg-card: #181f2a;
-      --bg-nav: #131822;
+      --bg-main: #0b0f17;
+      --bg-card: #141b26;
+      --bg-card-hover: #1a2332;
+      --bg-nav: #0f1520;
       --accent: #f59e0b;
-      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --border: #2a3444;
+      --border: #243042;
+      --fire: #ef4444;
+      --water: #3b82f6;
+      --thunder: #eab308;
+      --ice: #38bdf8;
+      --dragon: #a855f7;
     }
 
     * {
@@ -27,34 +33,60 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    nav {
+    header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: var(--bg-nav);
+      background-color: rgba(15, 21, 32, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
     }
 
+    .nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--accent);
       text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .version-tag {
+      font-size: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
     .nav-links {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-links a {
@@ -62,11 +94,17 @@
       text-decoration: none;
       padding: 6px 14px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
       transition: 0.2s;
     }
 
-    .nav-links a:hover,
+    .nav-links a:hover {
+      color: var(--text-main);
+      background-color: var(--bg-card);
+    }
+
     .nav-links a.active {
       background-color: var(--accent);
       color: #000;
@@ -74,8 +112,8 @@
     }
 
     main {
-      max-width: 1000px;
-      margin: 24px auto;
+      max-width: 1060px;
+      margin: 20px auto;
       padding: 0 16px;
     }
 
@@ -93,25 +131,49 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
     .hero {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px 24px;
+      padding: 28px 20px;
       text-align: center;
       margin-bottom: 24px;
     }
 
     .hero h1 {
-      font-size: 1.8rem;
+      font-size: 1.65rem;
       color: var(--accent);
       margin-bottom: 8px;
+      line-height: 1.3;
     }
 
     .hero p {
       color: var(--text-muted);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 20px;
+      font-size: 0.95rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -119,46 +181,82 @@
       background-color: var(--accent);
       color: #000;
       font-weight: 600;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      background-color: var(--bg-card-hover);
     }
 
     .card h3 {
       color: var(--accent);
-      margin-bottom: 8px;
-      font-size: 1.15rem;
+      margin-bottom: 6px;
+      font-size: 1.1rem;
     }
 
-    .card p {
+    .card p, .card li {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li {
+      margin-bottom: 4px;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
+      background: var(--accent-soft);
       color: var(--accent);
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
     .search-box {
@@ -168,120 +266,371 @@
       border: 1px solid var(--border);
       background-color: var(--bg-card);
       color: var(--text-main);
-      font-size: 1rem;
-      margin-bottom: 16px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: #101622;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    td strong {
+      color: var(--text-main);
+    }
+
+    .elem {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .elem-fire { background: var(--fire); }
+    .elem-water { background: var(--water); }
+    .elem-thunder { background: var(--thunder); color: #000; }
+    .elem-ice { background: var(--ice); color: #000; }
+    .elem-dragon { background: var(--dragon); }
 
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
-      padding: 32px 16px;
+      font-size: 0.82rem;
+      padding: 28px 16px;
       border-top: 1px solid var(--border);
-      margin-top: 48px;
+      margin-top: 40px;
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="#home" class="logo">⚔️ TH GUILD GUIDE</a>
-    <div class="nav-links">
-      <a href="#home" data-page="home">หน้าแรก</a>
-      <a href="#guide" data-page="guide">แนวทางผู้เล่น</a>
-      <a href="#weapons" data-page="weapons">คลังข้อมูล/อาวุธ</a>
-      <a href="#guild" data-page="guild">เกี่ยวกับกิลด์</a>
+  <header>
+    <div class="nav-container">
+      <div class="nav-top">
+        <a href="#home" class="logo">⚔️ MH OUTLANDER TH GUILD</a>
+        <span class="version-tag">TH Wiki & Guide</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#home" data-page="home">หน้าแรก</a>
+        <a href="#guide" data-page="guide">แนวทางผู้เล่น</a>
+        <a href="#weapons" data-page="weapons">ตัวละคร & อาวุธ</a>
+        <a href="#monsters" data-page="monsters">มอนสเตอร์</a>
+        <a href="#guild" data-page="guild">ข้อมูลกิลด์</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main>
+    <!-- 1. หน้าแรก (#home) -->
     <section id="home" class="page-section">
       <div class="hero">
-        <h1>ยินดีต้อนรับสู่ศูนย์รวมข้อมูลและไกด์เกม</h1>
-        <p>รวบรวมแนวทางการเล่นตั้งแต่เริ่มต้น วิธีอัปเกรดตัวละคร ข้อมูลอุปกรณ์ และข่าวสารสำหรับสมาชิกทุกคน</p>
-        <a href="#guide" class="btn">เริ่มต้นอ่านไกด์</a>
+        <h1>ศูนย์รวมข้อมูลเกม Monster Hunter Outlanders</h1>
+        <p>คู่มือการเล่นสำหรับผู้เล่นไทย ตั้งแต่เริ่มต้นจนถึงช่วงท้ายเกม ข้อมูลตัวละครนักผจญภัย ระบบคู่หู จุดอ่อนธาตุมอนสเตอร์ และคอมมูนิตี้กิลด์</p>
+        <div class="btn-group">
+          <a href="#guide" class="btn">เริ่มต้นอ่านไกด์</a>
+          <a href="#weapons" class="btn-outline">ดูข้อมูลตัวละคร & อาวุธ</a>
+        </div>
       </div>
 
-      <h2>หมวดหมู่แนะนำ</h2>
+      <h2 class="section-title">หมวดหมู่ข้อมูลหลัก</h2>
+      <p class="section-subtitle">เลือกหัวข้อที่ต้องการศึกษาเพื่อวางแผนการออกล่าและอัปเกรดตัวละคร</p>
+      
       <div class="grid">
         <div class="card">
-          <span class="badge">เริ่มต้น</span>
-          <h3>แนวทางผู้เล่นใหม่ (Early Game)</h3>
-          <p>สิ่งที่ควรทำในวันแรก การจัดสรรทรัพยากร และเควสต์หลักที่ห้ามพลาด</p>
+          <span class="badge">Progression</span>
+          <h3>แนวทางผู้เล่นใหม่ – ท้ายเกม</h3>
+          <p>ลำดับความสำคัญในการทำเควสต์ การปลดล็อกระบบแคมป์ และการใช้ทรัพยากรอย่างคุ้มค่า</p>
+          <a href="#guide" class="card-link">อ่านแนวทางทั้งหมด →</a>
         </div>
         <div class="card">
-          <span class="badge">อัปเกรด</span>
-          <h3>การจัดบิลด์และอุปกรณ์</h3>
-          <p>แนะนำเซ็ตอุปกรณ์และค่าสถานะที่เหมาะสมกับการฟาร์มและลงดันเจี้ยน</p>
+          <span class="badge">Adventurers & Gear</span>
+          <h3>ตัวละคร อาวุธ และคู่หู</h3>
+          <p>เจาะลึกบทบาทนักผจญภัยแต่ละสาย (โจมตี / ซัพพอร์ต / คราฟต์) และสกิลของคู่หูช่วยล่า</p>
+          <a href="#weapons" class="card-link">ดูข้อมูลตัวละคร →</a>
         </div>
         <div class="card">
-          <span class="badge">คอมมูนิตี้</span>
-          <h3>เข้าร่วมกิลด์และดิสคอร์ด</h3>
-          <p>พูดคุย ถาม-ตอบ หาปาร์ตี้ล่าบอส และอัปเดตแพตช์ใหม่ร่วมกัน</p>
+          <span class="badge">Monster Database</span>
+          <h3>ตารางจุดอ่อนธาตุมอนสเตอร์</h3>
+          <p>เช็กธาตุที่มอนสเตอร์แต่ละตัวแพ้ทางและชิ้นส่วนสำคัญก่อนออกล่าบอส</p>
+          <a href="#monsters" class="card-link">เปิดตารางมอนสเตอร์ →</a>
         </div>
+        <div class="card">
+          <span class="badge">Community</span>
+          <h3>เข้าร่วมกิลด์และหาปาร์ตี้</h3>
+          <p>ช่องทางพูดคุย แลกเปลี่ยนเทคนิค และนัดรวมทีมล่ามอนสเตอร์ระดับสูงร่วมกับสมาชิกคนไทย</p>
+          <a href="#guild" class="card-link">ดูรายละเอียดกิลด์ →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">ประกาศจากกิลด์</span>
+        <h3>อัปเดตฐานข้อมูลเว็บไซต์</h3>
+        <p>• เปิดใช้งานฐานข้อมูลแนวทางผู้เล่นและตารางธาตุมอนสเตอร์เบื้องต้นเรียบร้อยแล้ว<br>
+           • สมาชิกสามารถเสนอข้อมูลบิลด์อาวุธหรือเทคนิคการผ่านด่านเพิ่มเติมได้ในกลุ่มกิลด์</p>
       </div>
     </section>
 
+    <!-- 2. หน้าแนวทางผู้เล่น (#guide) -->
     <section id="guide" class="page-section">
-      <h2>แนวทางการเติบโตตามช่วงเลเวล</h2>
+      <h2 class="section-title">แนวทางการเติบโต (Early → Endgame)</h2>
+      <p class="section-subtitle">สรุปสิ่งที่ควรโฟกัสในแต่ละช่วงเลเวลเพื่อให้ตัวละครเก่งขึ้นอย่างต่อเนื่อง</p>
+
       <div class="grid">
         <div class="card">
-          <span class="badge">ช่วงต้นเกม (Early)</span>
-          <h3>1. โฟกัสเนื้อเรื่องหลัก</h3>
-          <p>ปลดล็อกระบบพื้นฐานทั้งหมดก่อน อย่าเพิ่งใช้ทรัพยากรหายากอัปเกรดของระดับต่ำ</p>
+          <span class="badge">ช่วงต้นเกม (Early Game)</span>
+          <h3>1. ปลดล็อกระบบพื้นฐานและแคมป์</h3>
+          <ul>
+            <li>เดินเควสต์เนื้อเรื่องหลัก (Main Quest) เป็นอันดับแรกเพื่อปลดล็อกพื้นที่ใหม่และระบบคราฟต์</li>
+            <li>สร้างฐานแคมป์และโต๊ะคราฟต์พื้นฐานเพื่อผลิตยาฟื้นพลังและอุปกรณ์สำรวจ</li>
+            <li>ประหยัดวัตถุดิบหายาก อย่าเพิ่งตีบวกอุปกรณ์ระดับเริ่มต้นเกินความจำเป็น</li>
+          </ul>
         </div>
+
         <div class="card">
-          <span class="badge">ช่วงกลางเกม (Mid)</span>
-          <h3>2. เริ่มฟาร์มเซ็ตอุปกรณ์หลัก</h3>
-          <p>เลือกสายการเล่นที่ถนัด 1 สาย แล้วฟาร์มวัตถุดิบทำอาวุธและชุดเกราะระดับกลาง</p>
+          <span class="badge">ช่วงกลางเกม (Mid Game)</span>
+          <h3>2. จัดทีม 3 ตัวละครและปั้นอาวุธหลัก</h3>
+          <ul>
+            <li>เลือกตัวละครหลักที่ถนัด 1 ตัว ร่วมกับตัวซัพพอร์ตและตัวสร้างอุปกรณ์สนาม</li>
+            <li>เริ่มฟาร์มมอนสเตอร์ประจำถิ่นเพื่อทำชุดเกราะและอาวุธที่มีธาตุชนะทางบอส</li>
+            <li>อัปเกรดสกิลของคู่หู (Buddy) ให้สอดคล้องกับสายการเล่น</li>
+          </ul>
         </div>
+
         <div class="card">
           <span class="badge">ช่วงท้ายเกม (Endgame)</span>
-          <h3>3. ปรับแต่งค่าสถานะขั้นสูง</h3>
-          <p>เน้นการเจาะเกราะ คริติคอล และจัดทีมประสานสกิลสำหรับล่าบอสระดับสูง</p>
+          <h3>3. ปรับแต่งบิลด์และล่าบอสระดับสูง</h3>
+          <ul>
+            <li>เน้นค่าสถานะเจาะเกราะ อัตราคริติคอล และความแรงธาตุเฉพาะทาง</li>
+            <li>ฝึกจังหวะสลับตัวละครกลางคอมโบเพื่อทำดาเมจต่อเนื่องและขัดจังหวะบอส</li>
+            <li>รวมปาร์ตี้กับสมาชิกกิลด์เพื่อลงดันเจี้ยนและอีเวนต์ประจำสัปดาห์</li>
+          </ul>
         </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Daily Checklist</span>
+        <h3>สิ่งที่ควรทำทุกวัน (กิจวัตรประจำวัน)</h3>
+        <ul>
+          <li>รับรางวัลภารกิจรายวันและส่งคู่หูออกสำรวจหาวัตถุดิบอัตโนมัติ</li>
+          <li>ใช้พลังงาน/โควต้าลงดันเจี้ยนวัตถุดิบอัปเกรดอาวุธและสกิล</li>
+          <li>แวะเช็กจุดเกิดแร่และสมุนไพรหายากในแผนที่เพื่อสะสมเสบียง</li>
+        </ul>
       </div>
     </section>
 
+    <!-- 3. หน้าตัวละคร & อาวุธ (#weapons) -->
     <section id="weapons" class="page-section">
-      <h2>คลังข้อมูลอาวุธและอุปกรณ์</h2>
-      <input type="text" id="searchInput" class="search-box" placeholder="พิมพ์ชื่ออาวุธ หรือสายการเล่นเพื่อค้นหา..." onkeyup="filterCards()" />
-      
-      <div class="grid" id="weaponList">
-        <div class="card weapon-item">
+      <h2 class="section-title">ฐานข้อมูลตัวละคร อาวุธ และคู่หู</h2>
+      <p class="section-subtitle">ค้นหาชื่ออาวุธ หรือกดปุ่มเลือกหมวดหมู่ที่ต้องการดูข้อมูล</p>
+
+      <input type="text" id="weaponSearch" class="search-box" placeholder="พิมพ์ชื่ออาวุธ บทบาท หรือคู่หูเพื่อค้นหา..." onkeyup="filterWeapons()" />
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setWeaponCategory('all', this)">ทั้งหมด</button>
+        <button class="filter-btn" onclick="setWeaponCategory('melee', this)">โจมตีประชิด</button>
+        <button class="filter-btn" onclick="setWeaponCategory('ranged', this)">ระยะไกล / เทคนิค</button>
+        <button class="filter-btn" onclick="setWeaponCategory('support', this)">ซัพพอร์ต / คราฟต์</button>
+        <button class="filter-btn" onclick="setWeaponCategory('buddy', this)">คู่หู (Buddy)</button>
+      </div>
+
+      <div class="grid" id="weaponGrid">
+        <div class="card weapon-card" data-cat="melee">
           <span class="badge">สายโจมตีประชิด</span>
           <h3>ดาบใหญ่ (Great Sword)</h3>
-          <p>พลังโจมตีต่อครั้งสูงมาก เหมาะสำหรับจังหวะสวนกลับและทำดาเมจใส่จุดอ่อนมอนสเตอร์</p>
+          <p>โดดเด่นด้านการชาร์จโจมตีที่รุนแรงที่สุดในเกม เหมาะสำหรับจังหวะสวนกลับและทำลายชิ้นส่วนมอนสเตอร์</p>
         </div>
-        <div class="card weapon-item">
-          <span class="badge">สายความเร็ว</span>
+
+        <div class="card weapon-card" data-cat="melee">
+          <span class="badge">สายโจมตีประชิด</span>
+          <h3>ดาบยาว (Long Sword)</h3>
+          <p>ระยะโจมตีกว้าง คล่องตัวสูง มีท่าเคาน์เตอร์หลบการโจมตีและสะสมเกจเพื่อปล่อยท่าไม้ตายต่อเนื่อง</p>
+        </div>
+
+        <div class="card weapon-card" data-cat="melee">
+          <span class="badge">สายโจมตีประชิด</span>
           <h3>ดาบคู่ (Dual Blades)</h3>
-          <p>โจมตีต่อเนื่องรวดเร็ว คล่องตัวสูง เหมาะกับการทำสถานะธาตุและหลบหลีก</p>
+          <p>โจมตีรัวเร็วที่สุดในเกม เคลื่อนที่หลบหลีกไว เหมาะกับการสะสมสถานะธาตุใส่จุดอ่อนมอนสเตอร์</p>
         </div>
-        <div class="card weapon-item">
+
+        <div class="card weapon-card" data-cat="ranged">
           <span class="badge">สายระยะไกล</span>
           <h3>ธนู (Bow)</h3>
-          <p>รักษาระยะปลอดภัย ยิงจุดอ่อนได้แม่นยำ เหมาะสำหรับผู้ที่ชอบคุมจังหวะการต่อสู้</p>
+          <p>รักษาระยะห่างที่ปลอดภัย ยิงเล็งจุดอ่อนได้แม่นยำ พร้อมการแดชหลบหลีกและยิงต่อเนื่อง</p>
+        </div>
+
+        <div class="card weapon-card" data-cat="ranged">
+          <span class="badge">สายระยะไกล</span>
+          <h3>ปืนหนัก (Heavy Bowgun)</h3>
+          <p>พลังยิงสูง ใช้กระสุนหลากหลายประเภททั้งกระสุนเจาะเกราะ กระสุนธาตุ และกระสุนระเบิด</p>
+        </div>
+
+        <div class="card weapon-card" data-cat="support">
+          <span class="badge">สายซัพพอร์ต & คราฟต์</span>
+          <h3>นักผจญภัยสายสนับสนุนและสร้างของ</h3>
+          <p>ช่วยบัฟเพิ่มพลังโจมตี/ป้องกันให้ทีม ฟื้นฟูพลังชีวิต และสร้างกับดักหรืออุปกรณ์ช่วยล่ากลางสนามรบ</p>
+        </div>
+
+        <div class="card weapon-card" data-cat="buddy">
+          <span class="badge">คู่หูช่วยล่า (Buddy)</span>
+          <h3>ไอลู (Palico) & คู่หูสำรวจ</h3>
+          <p>คู่หูประจำตัวที่ช่วยฮีล ดึงความสนใจมอนสเตอร์ เก็บไอเทมตามทาง และช่วยสำรวจพื้นที่สูงหรือจุดลับ</p>
         </div>
       </div>
     </section>
 
+    <!-- 4. หน้ามอนสเตอร์ (#monsters) -->
+    <section id="monsters" class="page-section">
+      <h2 class="section-title">ตารางข้อมูลมอนสเตอร์และจุดอ่อนธาตุ</h2>
+      <p class="section-subtitle">ตรวจสอบธาตุที่มอนสเตอร์แพ้ทางเพื่อเลือกอาวุธให้เหมาะสมก่อนออกล่า</p>
+
+      <input type="text" id="monsterSearch" class="search-box" placeholder="พิมพ์ชื่อมอนสเตอร์ หรือชื่อธาตุ (เช่น ไฟ, น้ำ, สายฟ้า)..." onkeyup="filterMonsters()" />
+
+      <div class="table-wrap">
+        <table id="monsterTable">
+          <thead>
+            <tr>
+              <th>ชื่อมอนสเตอร์</th>
+              <th>ประเภท</th>
+              <th>ธาตุที่แพ้</th>
+              <th>จุดอ่อน / ทิปส์การล่า</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ลิโอเลอุส (Rathalos)</strong></td>
+              <td>ไวเวิร์นบิน</td>
+              <td><span class="elem elem-dragon">มังกร</span> <span class="elem elem-thunder">สายฟ้า</span></td>
+              <td>เล็งส่วนหัวและปีก ใช้แฟลชสกัดตอนบินขึ้นฟ้า</td>
+            </tr>
+            <tr>
+              <td><strong>ลิโอเลอา (Rathian)</strong></td>
+              <td>ไวเวิร์นบิน</td>
+              <td><span class="elem elem-dragon">มังกร</span> <span class="elem elem-thunder">สายฟ้า</span></td>
+              <td>ระวังท่าฟาดหางติดพิษ ตัดหางเพื่อลดระยะโจมตี</td>
+            </tr>
+            <tr>
+              <td><strong>แอนจานัฟ (Anjanath)</strong></td>
+              <td>ไวเวิร์นสัตว์ป่า</td>
+              <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-ice">น้ำแข็ง</span></td>
+              <td>โจมตีส่วนขาให้ล้มแล้วซ้ำที่หัวและลำคอตอนพ่นไฟ</td>
+            </tr>
+            <tr>
+              <td><strong>โบรอส (Barroth)</strong></td>
+              <td>ไวเวิร์นสัตว์ป่า</td>
+              <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-fire">ไฟ</span></td>
+              <td>ใช้น้ำล้างโคลนที่หุ้มตัวออกก่อน แล้วใช้ไฟโจมตีซ้ำ</td>
+            </tr>
+            <tr>
+              <td><strong>พูเคพูเค (Pukei-Pukei)</strong></td>
+              <td>ไวเวิร์นสัตว์ปีก</td>
+              <td><span class="elem elem-thunder">สายฟ้า</span> <span class="elem elem-ice">น้ำแข็ง</span></td>
+              <td>เตรียมยาแก้พิษให้พร้อม โจมตีส่วนหัวและหาง</td>
+            </tr>
+            <tr>
+              <td><strong>โดสจากรัส (Great Jagras)</strong></td>
+              <td>ไวเวิร์นเขี้ยว</td>
+              <td><span class="elem elem-fire">ไฟ</span> <span class="elem elem-thunder">สายฟ้า</span></td>
+              <td>โจมตีช่วงท้องตอนกลืนเหยื่อเพื่อให้คายและล้มลง</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. หน้าข้อมูลกิลด์ (#guild) -->
     <section id="guild" class="page-section">
-      <h2>ข้อมูลกิลด์และการติดต่อ</h2>
-      <div class="card" style="margin-top: 16px;">
-        <h3>กติกาการอยู่ร่วมกัน</h3>
-        <p>• ช่วยเหลือและแบ่งปันข้อมูลให้ผู้เล่นใหม่อย่างเป็นมิตร<br>
-           • ไม่ใช้โปรแกรมโกงหรือเอาเปรียบผู้เล่นอื่น<br>
-           • แจ้งลาล่วงหน้าหากไม่สะดวกออนไลน์ติดต่อกันหลายวัน</p>
+      <h2 class="section-title">ข้อมูลกิลด์ MH Outlander TH Guild</h2>
+      <p class="section-subtitle">พื้นที่รวมตัวของเหล่านักล่าชาวไทย ร่วมพูดคุยและผจญภัยไปด้วยกัน</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="badge">เกี่ยวกับเรา</span>
+          <h3>เป้าหมายของกิลด์</h3>
+          <p>รวบรวมผู้เล่นคนไทยทั้งสายเล่นชิลล์และสายจริงจัง เพื่อแบ่งปันข้อมูลไกด์ ช่วยเหลือผู้เล่นใหม่ และจัดปาร์ตี้ล่าบอสด้วยกัน</p>
+        </div>
+
+        <div class="card">
+          <span class="badge">กติกาการอยู่ร่วมกัน</span>
+          <h3>ข้อตกลงสมาชิก</h3>
+          <ul>
+            <li>พูดคุยด้วยความสุภาพ ให้เกียรติสมาชิกทุกคน</li>
+            <li>ไม่ใช้โปรแกรมโกงหรือเอาเปรียบผู้เล่นอื่น</li>
+            <li>ช่วยกันแชร์ข้อมูลที่เป็นประโยชน์ให้กับคอมมูนิตี้</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">ช่องทางติดต่อ & สมัครเข้ากิลด์</span>
+        <h3>เข้าร่วมคอมมูนิตี้</h3>
+        <p style="margin-bottom: 14px;">คุณสามารถใส่ลิงก์ Discord, กลุ่ม Facebook หรือชื่อกิลด์ในเกมตรงส่วนนี้เพื่อให้สมาชิกกดเข้าร่วมได้ทันที</p>
+        <div class="btn-group" style="justify-content: flex-start;">
+          <a href="#home" class="btn">เข้าร่วม Discord กิลด์</a>
+          <a href="#home" class="btn-outline">กลุ่ม Facebook คอมมูนิตี้</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    สร้างด้วย HTML/CSS/JS • โฮสต์ฟรีบน Cloudflare Pages
+    MH Outlander TH Guild • สร้างและดูแลโดยคอมมูนิตี้ผู้เล่นไทย
   </footer>
 
   <script>
+    let currentWeaponCat = 'all';
+
     function showPageFromHash() {
       if (!window.location.hash) {
         window.location.hash = '#home';
@@ -314,14 +663,33 @@
           link.classList.remove('active');
         }
       });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function filterCards() {
-      const keyword = document.getElementById('searchInput').value.toLowerCase();
-      const cards = document.querySelectorAll('.weapon-item');
+    function setWeaponCategory(category, btn) {
+      currentWeaponCat = category;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterWeapons();
+    }
+
+    function filterWeapons() {
+      const keyword = document.getElementById('weaponSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.weapon-card');
       cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(keyword) ? 'block' : 'none';
+        const matchCat = currentWeaponCat === 'all' || card.getAttribute('data-cat') === currentWeaponCat;
+        const matchText = card.innerText.toLowerCase().includes(keyword);
+        card.style.display = (matchCat && matchText) ? 'block' : 'none';
+      });
+    }
+
+    function filterMonsters() {
+      const keyword = document.getElementById('monsterSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#monsterTable tbody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(keyword) ? '' : 'none';
       });
     }
 

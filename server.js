@@ -9,6 +9,18 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(
+  '/assets/aistudio',
+  express.static(path.join(__dirname, 'public', 'assets', 'aistudio'), {
+    fallthrough: false,
+    maxAge: '1h'
+  })
+);
+
+app.use('/assets/aistudio', (_err, _req, res, _next) => {
+  res.status(404).end();
+});
+
+app.use(
   '/assets',
   express.static(path.join(__dirname, 'src', 'assets'), {
     fallthrough: false,

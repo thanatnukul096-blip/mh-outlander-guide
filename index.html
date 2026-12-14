@@ -604,7 +604,7 @@
       border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; cursor: pointer;
     }
     .mini-tier-chip:hover { border-color: var(--gold); }
-    .mini-tier-chip img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; background: #07140e; }
+    .mini-tier-chip img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; object-position: center 22%; background: #07140e; }
 
     .buddy-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 20px;
@@ -1209,6 +1209,25 @@
       ouyang:    '101016'
     };
 
+    const CHARACTER_LOCAL_IMAGES = {
+      fated:     '/assets/aistudio/MC.jpg_5c12fa97.png',
+      midori:    '/assets/aistudio/Midori.jpg_58fcd4be.png',
+      pepper:    '/assets/aistudio/Pepper.jpg_33b2f070.png',
+      freya:     '/assets/aistudio/Freya.jpg_88d0a7a7.png',
+      keres:     '/assets/aistudio/Keres.jpg_dc1694cb.png',
+      luka:      '/assets/aistudio/Luka.jpg_c003605d.png',
+      stylia:    '/assets/aistudio/Stylia.jpg_23df38d6.webp',
+      arkaya:    '/assets/aistudio/Arkaya.jpg_ce6d6413.png',
+      haze:      '/assets/aistudio/Haze.jpg_9b81d8ec.webp',
+      rhodes:    '/assets/aistudio/Rhodes.jpg_847dba7c.png',
+      pyro:      '/assets/aistudio/Pyro.jpg_c0aaa362.png',
+      luxheart:  '/assets/aistudio/Luxheart.jpg_6168a67e.png',
+      madelyn:   '/assets/aistudio/Madelyn.jpg_edffb069.png',
+      raya:      '/assets/aistudio/Raya.jpg_3fbd4d23.png',
+      ryunosuke: '/assets/aistudio/Ryunosuke.jpg_f7e58d0d.png',
+      ouyang:    '/assets/aistudio/Ouyang_varen.jpg_15e86348.png'
+    };
+
     window.handleImgCascade = function(img) {
       const list = (img.dataset.srcs || '').split('|').filter(Boolean);
       const idx = parseInt(img.dataset.idx || '0', 10) + 1;
@@ -1302,9 +1321,9 @@
     }
 
     function renderCharacterImage(c) {
+      const localUrl = CHARACTER_LOCAL_IMAGES[c.id];
       const code = CHARACTER_ART_IDS[c.id] || '101001';
-      const urls = [`${ASSET_BASE}/h-${code}.webp`, `${ASSET_BASE}/h-${toSlug(c.name)}.webp`];
-      if (c.id === 'fated') urls.push('https://img.game8.co/4609602/d70feb0becbf6c20be1407080663a4e6.png/show');
+      const urls = [localUrl, `${ASSET_BASE}/h-${code}.webp`, `${ASSET_BASE}/h-${toSlug(c.name)}.webp`].filter(Boolean);
       return createCascadeImg(urls, c.name, getPortraitFallbackSVG(c.name, `${c.rarity} • ${c.elemTh}`, c.element, 'char'));
     }
 

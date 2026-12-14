@@ -7,28 +7,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #07140e;
-      --bg-panel: #0c2117;
-      --bg-card: #102b1e;
-      --bg-card-hover: #153827;
-      --bg-dark-box: #081810;
+      --bg-main: #06140d;
+      --bg-panel: #0b2116;
+      --bg-card: #0f2b1d;
+      --bg-card-hover: #143826;
+      --bg-dark-box: #07170f;
       --gold: #f5b82e;
-      --gold-dark: #b47b12;
+      --gold-light: #fde047;
+      --gold-dark: #a66f10;
       --gold-soft: rgba(245, 184, 46, 0.14);
       --emerald: #34d399;
       --emerald-bright: #4ade80;
       --text-main: #f3f7f4;
-      --text-muted: #9cb5a8;
-      --border: #1e4633;
-      --border-gold: rgba(245, 184, 46, 0.45);
+      --text-muted: #9eb7aa;
+      --border: #1c4430;
+      --border-gold: rgba(245, 184, 46, 0.48);
       --fire: #ef4444;
       --water: #3b82f6;
       --thunder: #eab308;
       --ice: #38bdf8;
       --dragon: #a855f7;
-      --tier-ss: #ef4444;
+      --tier-ss: #dc2626;
       --tier-s: #f59e0b;
-      --tier-a: #3b82f6;
+      --tier-a: #2563eb;
     }
 
     * {
@@ -40,29 +41,30 @@
 
     body {
       background-color: var(--bg-main);
-      background-image: radial-gradient(circle at top, #102e20 0%, #07140e 65%);
+      background-image: radial-gradient(circle at top, #103121 0%, #06140d 68%);
       color: var(--text-main);
       line-height: 1.55;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
     }
 
-    /* ===== Top Header (เหมือนแถบบนในภาพตัวอย่าง) ===== */
+    /* ===== Top Header (ตรงตามภาพ 1000030990.jpg) ===== */
     header {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: linear-gradient(180deg, #0b2217 0%, #081911 100%);
+      background: linear-gradient(180deg, #0b2317 0%, #071810 100%);
       border-bottom: 2px solid var(--gold-dark);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
     }
 
     .top-bar {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .brand {
@@ -70,36 +72,51 @@
       align-items: center;
       gap: 9px;
       text-decoration: none;
+      min-width: 0;
     }
 
-    .brand-icon {
+    .brand-emblem {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle, #24523b 0%, #0c2117 100%);
+      background: radial-gradient(circle, #1e4b35 0%, #0a1f15 100%);
       border: 2px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      flex-shrink: 0;
       box-shadow: 0 0 10px rgba(245, 184, 46, 0.35);
     }
 
     .brand-text {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--gold);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .top-badge {
-      font-size: 0.74rem;
-      background-color: var(--gold-soft);
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hdr-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #102d1f;
+      border: 1.5px solid var(--gold);
       color: var(--gold);
-      border: 1px solid var(--border-gold);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
     }
 
     main {
@@ -108,19 +125,19 @@
       padding: 0 12px;
     }
 
-    /* ===== Bottom 5-Tab Navigation Bar ===== */
+    /* ===== Bottom 5-Tab Navigation Bar (ลายเส้นในเกม ไม่มีอิโมติคอน) ===== */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 95;
-      background: linear-gradient(180deg, #0c2218 0%, #07150e 100%);
-      border-top: 1px solid var(--gold-dark);
+      background: linear-gradient(180deg, #0b2217 0%, #06140d 100%);
+      border-top: 1.5px solid var(--gold-dark);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px 8px;
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.72);
     }
 
     .bnav-item {
@@ -131,53 +148,74 @@
       text-decoration: none;
       color: var(--text-muted);
       font-size: 0.72rem;
-      gap: 2px;
-      padding: 4px 2px;
-      border-radius: 8px;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 9px;
       transition: 0.2s;
     }
 
-    .bnav-item .b-icon {
-      font-size: 1.15rem;
-      line-height: 1;
+    .bnav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
     }
 
     .bnav-item.active {
-      color: var(--gold);
-      font-weight: 600;
-      background-color: rgba(245, 184, 46, 0.12);
+      color: #07140e;
+      font-weight: 700;
+      background: linear-gradient(180deg, #f7c348 0%, #d99b1e 100%);
     }
 
-    /* ===== Floating Back-to-Top & Quick Element Jump ===== */
+    /* ===== Floating Tools (ด้านขวาล่างเหมือนภาพตัวอย่าง) ===== */
     .float-tools {
       position: fixed;
       right: 12px;
-      bottom: 74px;
+      bottom: 76px;
       z-index: 85;
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
       gap: 8px;
     }
 
-    .float-btn {
+    .float-top-btn {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: radial-gradient(circle, #26563f 0%, #0e261b 100%);
+      background: radial-gradient(circle, #285a42 0%, #0e261b 100%);
       border: 1.5px solid var(--gold);
       color: var(--gold);
-      font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+    }
+
+    .float-elem-pair {
+      display: flex;
+      gap: 6px;
+    }
+
+    .float-mini-orb {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #091d14;
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.65);
     }
 
     /* ===== Sections & Typography ===== */
     .page-section {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.2s ease;
     }
 
     .page-section.active {
@@ -185,7 +223,7 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -196,45 +234,43 @@
     }
 
     .section-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       font-weight: 600;
     }
 
     .section-title {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       color: var(--text-main);
       line-height: 1.25;
     }
 
     .section-subtitle {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    /* ===== Hero & Quick Menu Grid ===== */
+    /* ===== Hero Banner & Quick Menu Grid ===== */
     .hero-banner {
-      background: linear-gradient(135deg, #133626 0%, #091c13 70%);
-      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, #133827 0%, #091c13 72%);
+      border: 1.5px solid var(--border-gold);
       border-radius: 14px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-banner h1 {
-      font-size: 1.42rem;
+      font-size: 1.38rem;
       color: var(--gold);
       margin-bottom: 6px;
       line-height: 1.3;
     }
 
     .hero-banner p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-bottom: 14px;
     }
@@ -250,16 +286,16 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 6px;
+      padding: 12px 6px;
       text-align: center;
       text-decoration: none;
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 500;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       transition: 0.2s;
     }
 
@@ -269,19 +305,27 @@
       transform: translateY(-2px);
     }
 
-    .qmenu-card .q-ico {
-      font-size: 1.25rem;
+    .qmenu-ico-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--bg-dark-box);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
     }
 
     /* ===== Search & Filter Chips ===== */
     .search-box {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background-color: var(--bg-dark-box);
       color: var(--text-main);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 10px;
     }
 
@@ -305,11 +349,14 @@
       background-color: var(--bg-card);
       color: var(--text-muted);
       border: 1px solid var(--border);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: 0.2s;
     }
 
@@ -320,7 +367,41 @@
       font-weight: 700;
     }
 
-    /* ===== Character Visual Cards with Dual Tier (Main vs Bot/AI) ===== */
+    /* ===== In-Game Element Badges (ไอคอนธาตุแบบในเกมจริง) ===== */
+    .el-inline-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .elem-pill {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.75);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .elem-fire { background: #991b1b; border-color: #f87171; }
+    .elem-water { background: #1e40af; border-color: #60a5fa; }
+    .elem-thunder { background: #854d0e; border-color: #facc15; color: #fef08a; }
+    .elem-ice { background: #075985; border-color: #38bdf8; }
+    .elem-dragon { background: #581c87; border-color: #c084fc; }
+    .elem-all { background: #14532d; border-color: #f5b82e; color: #fde047; }
+
+    /* ===== Character & Monster Visual Grid ===== */
     .visual-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -360,22 +441,17 @@
       overflow: hidden;
     }
 
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .art-frame svg {
       width: 100%;
       height: 100%;
       display: block;
-    }
-
-    .elem-pill {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.65);
     }
 
     .role-pill-top {
@@ -386,7 +462,7 @@
       border-radius: 6px;
       font-size: 0.68rem;
       font-weight: 600;
-      background-color: rgba(7, 20, 14, 0.85);
+      background-color: rgba(7, 20, 14, 0.88);
       color: var(--gold);
       border: 1px solid var(--border-gold);
     }
@@ -400,10 +476,10 @@
     }
 
     .char-name {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.2;
+      line-height: 1.22;
     }
 
     .char-weapon {
@@ -411,7 +487,6 @@
       color: var(--text-muted);
     }
 
-    /* Dual Tier Box (ตัวหลัก vs บอทในทีม) */
     .dual-tier-box {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -431,25 +506,20 @@
     }
 
     .dt-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       margin-top: 2px;
       padding: 1px 7px;
       border-radius: 4px;
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #fff;
     }
 
     .tier-ss { background-color: var(--tier-ss); }
     .tier-s { background-color: var(--tier-s); color: #000; }
     .tier-a { background-color: var(--tier-a); }
-
-    .elem-fire { background: var(--fire); }
-    .elem-water { background: var(--water); }
-    .elem-thunder { background: var(--thunder); color: #000; }
-    .elem-ice { background: var(--ice); color: #000; }
-    .elem-dragon { background: var(--dragon); }
-    .elem-all { background: linear-gradient(135deg, #f5b82e, #ec4899); color: #000; }
 
     .card-footer-cta {
       margin-top: auto;
@@ -461,9 +531,9 @@
       justify-content: space-between;
     }
 
-    /* ===== In-Game Build Card UI (สไตล์เดียวกับภาพตัวอย่างทั้ง 3 ใบ) ===== */
+    /* ===== In-Game Build Card UI (ตรงตามภาพ 1000030990.jpg) ===== */
     .ingame-build-card {
-      background: linear-gradient(180deg, #112e20 0%, #0b2016 100%);
+      background: linear-gradient(180deg, #102d1f 0%, #091d13 100%);
       border: 1.5px solid var(--gold-dark);
       border-radius: 14px;
       padding: 14px;
@@ -471,22 +541,15 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
 
-    .build-card-top {
+    .build-elem-banner {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
+      gap: 8px;
       margin-bottom: 10px;
-    }
-
-    .build-card-title {
-      font-size: 1.12rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--gold);
-    }
-
-    .build-card-author {
-      font-size: 0.75rem;
-      color: var(--text-muted);
     }
 
     .weapon-showcase {
@@ -494,28 +557,56 @@
       align-items: center;
       gap: 12px;
       background-color: var(--bg-dark-box);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .equip-icon-box {
-      width: 46px;
-      height: 46px;
+    .weapon-thumb-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
       border-radius: 8px;
-      background: radial-gradient(circle, #2a4d3b 0%, #0d1f16 100%);
+      background: radial-gradient(circle, #223b30 0%, #0b1812 100%);
+      border: 1.5px solid var(--gold-dark);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .weapon-thumb-wrap img, .weapon-thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Diamond Element Badge มุมซ้ายบนของอาวุธเหมือนในภาพ 1000030990.jpg */
+    .diamond-elem-badge {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      transform: rotate(45deg);
+      background-color: #111827;
       border: 1.5px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      z-index: 2;
     }
 
-    .weapon-stats-line {
-      font-size: 0.8rem;
-      color: var(--emerald-bright);
-      margin-top: 2px;
+    .diamond-elem-badge svg {
+      width: 11px;
+      height: 11px;
+      transform: rotate(-45deg);
+    }
+
+    .gold-divider {
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(245,184,46,0.2) 100%);
+      margin: 10px 0;
     }
 
     .armor-slot-list {
@@ -529,9 +620,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background-color: rgba(7, 20, 14, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background-color: rgba(7, 20, 14, 0.72);
+      border-bottom: 1px solid rgba(30, 70, 51, 0.55);
+      border-radius: 7px;
       padding: 6px 10px;
     }
 
@@ -540,199 +631,147 @@
       text-align: center;
       font-size: 0.74rem;
       font-weight: 600;
-      background-color: #173c2b;
+      background-color: #163a29;
       color: var(--emerald);
       padding: 2px 4px;
       border-radius: 5px;
       flex-shrink: 0;
     }
 
-    .armor-mini-ico {
-      width: 30px;
-      height: 30px;
+    .armor-thumb-box {
+      width: 34px;
+      height: 34px;
       border-radius: 6px;
-      border: 1px solid var(--gold-dark);
-      background-color: #102a1d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid #2b5440;
+      background: radial-gradient(circle, #1e3b2e 0%, #091710 100%);
+      overflow: hidden;
       flex-shrink: 0;
     }
 
+    .armor-thumb-box img, .armor-thumb-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .armor-name {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--text-main);
       font-weight: 500;
     }
 
-    /* Segmented Skill Bars (เหมือนภาพ 1000030717.jpg) */
-    .skill-bar-box {
+    /* CORE VISAGE Box (ตรงตามภาพ 1000030990.jpg) */
+    .core-visage-panel {
+      display: flex;
+      gap: 12px;
+      align-items: center;
       background-color: var(--bg-dark-box);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .skill-bar-row {
-      margin-bottom: 9px;
-    }
-
-    .skill-bar-row:last-child { margin-bottom: 0; }
-
-    .sb-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      margin-bottom: 4px;
-    }
-
-    .sb-name {
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .sb-lv {
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 0.82rem;
-    }
-
-    .sb-lv.maxed {
-      color: var(--emerald-bright);
-    }
-
-    .segments {
-      display: flex;
-      gap: 4px;
-    }
-
-    .seg {
-      height: 7px;
-      flex: 1;
-      border-radius: 3px;
-      background-color: #193b2b;
-    }
-
-    .seg.filled-green { background-color: var(--emerald-bright); box-shadow: 0 0 6px rgba(74, 222, 128, 0.4); }
-    .seg.filled-gold { background-color: var(--gold); }
-
-    /* Skill Chips with MAX badge (เหมือนภาพ 1000030453.jpg) */
-    .skill-chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .sk-chip {
-      background-color: #133324;
-      border: 1px solid #265c42;
-      color: var(--text-main);
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .sk-chip.is-max {
-      background-color: #451a10;
-      border-color: #ea580c;
-      color: #ffedd5;
-      font-weight: 600;
-    }
-
-    .max-tag {
-      background-color: #ef4444;
-      color: #fff;
-      font-size: 0.62rem;
-      padding: 0 4px;
-      border-radius: 3px;
-      font-weight: 700;
-    }
-
-    /* Set Bonus Box (เหมือนภาพ 1000030734.jpg) */
-    .set-bonus-box {
-      background-color: rgba(10, 28, 19, 0.9);
       border: 1px solid var(--border-gold);
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 12px;
     }
 
-    .set-title {
-      color: var(--emerald-bright);
-      font-weight: 700;
+    .core-visage-card {
+      width: 54px;
+      height: 64px;
+      border-radius: 6px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #b89446 0%, #5c4619 100%);
+      padding: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(245, 184, 46, 0.3);
+    }
+
+    .core-visage-inner {
+      width: 100%;
+      height: 100%;
+      background-color: #111815;
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .core-visage-inner img, .core-visage-inner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Set & Ink Bonus Rows (ตรงตามภาพ 1000030990.jpg) */
+    .ink-bonus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ink-bonus-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background-color: rgba(7, 20, 14, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .ink-badge-sq {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ink-title {
       font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .ink-lines {
+      font-size: 0.81rem;
+      color: var(--text-main);
+      margin-top: 2px;
+      padding-left: 4px;
+    }
+
+    /* Segmented Skill Bars */
+    .skill-bar-box {
+      background-color: var(--bg-dark-box);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .skill-bar-row { margin-bottom: 8px; }
+    .skill-bar-row:last-child { margin-bottom: 0; }
+
+    .sb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
       margin-bottom: 4px;
     }
 
-    .set-line {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
+    .sb-lv { font-weight: 700; color: var(--gold); font-size: 0.8rem; }
+    .sb-lv.maxed { color: var(--emerald-bright); }
 
-    .set-line span {
-      color: var(--gold);
-      font-weight: 600;
-    }
+    .segments { display: flex; gap: 4px; }
+    .seg { height: 7px; flex: 1; border-radius: 3px; background-color: #193b2b; }
+    .seg.filled-green { background-color: var(--emerald-bright); }
+    .seg.filled-gold { background-color: var(--gold); }
 
-    /* 5 Visage Slots (เหมือนภาพ 1000030453.jpg) */
-    .visage-strip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .visage-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-    }
-
-    .visage-slot {
-      width: 48px;
-      height: 54px;
-      border-radius: 7px;
-      background: linear-gradient(180deg, #1b3f2e 0%, #0b1e15 100%);
-      border: 1.5px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.62rem;
-      text-align: center;
-      padding: 2px;
-      color: var(--text-main);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .visage-slot.core {
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 10px rgba(245, 184, 46, 0.35);
-    }
-
-    .core-tag {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: var(--gold);
-      color: #000;
-      font-weight: 800;
-      font-size: 0.56rem;
-    }
-
-    /* ===== Insights 1-6 List (เหมือนภาพ 1000030452.jpg) ===== */
+    /* ===== Insights 1-6 List ===== */
     .insight-item {
       display: flex;
       gap: 11px;
@@ -759,19 +798,10 @@
       margin-top: 2px;
     }
 
-    .insight-title {
-      font-weight: 700;
-      color: #fb923c;
-      font-size: 0.92rem;
-    }
+    .insight-title { font-weight: 700; color: #fb923c; font-size: 0.92rem; }
+    .insight-desc { font-size: 0.83rem; color: var(--text-main); margin-top: 2px; }
 
-    .insight-desc {
-      font-size: 0.83rem;
-      color: var(--text-main);
-      margin-top: 2px;
-    }
-
-    /* ===== Standard Cards & Tables ===== */
+    /* ===== Cards & Tables ===== */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -786,22 +816,9 @@
       padding: 15px;
     }
 
-    .card h3 {
-      color: var(--gold);
-      font-size: 1.04rem;
-      margin-bottom: 6px;
-    }
-
-    .card p, .card li {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .card ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
+    .card h3 { color: var(--gold); font-size: 1.02rem; margin-bottom: 6px; }
+    .card p, .card li { color: var(--text-muted); font-size: 0.86rem; }
+    .card ul { padding-left: 18px; margin-top: 6px; }
     .card li { margin-bottom: 4px; }
 
     .table-wrap {
@@ -812,35 +829,19 @@
       margin-bottom: 20px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 560px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-    }
-
-    th {
-      background-color: #091a12;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { background-color: #091a12; color: var(--gold); font-weight: 600; }
     td { color: var(--text-muted); }
     td strong { color: var(--text-main); }
 
-    /* ===== Character & Monster Full Modal ===== */
+    /* ===== Modal ===== */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 200;
-      background-color: rgba(3, 10, 7, 0.9);
+      background-color: rgba(3, 10, 7, 0.92);
       backdrop-filter: blur(6px);
       overflow-y: auto;
       padding: 10px;
@@ -855,8 +856,7 @@
       border: 1.5px solid var(--gold-dark);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-      animation: fadeIn 0.2s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
     }
 
     .modal-header {
@@ -871,11 +871,7 @@
       align-items: center;
     }
 
-    .modal-title-bar {
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 1rem;
-    }
+    .modal-title-bar { font-weight: 700; color: var(--gold); font-size: 0.98rem; }
 
     .close-btn {
       background-color: #183d2c;
@@ -909,15 +905,15 @@
       .modal-hero-art { aspect-ratio: auto; height: 100%; }
     }
 
-    .modal-hero-art svg {
+    .modal-hero-art img, .modal-hero-art svg {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
     }
 
     .modal-hero-info { padding: 14px; }
 
-    /* Sub-tabs inside Character Modal */
     .modal-tabs {
       display: flex;
       gap: 6px;
@@ -951,7 +947,7 @@
     .modal-body { padding: 14px; }
 
     .m-sec-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--gold);
       margin: 16px 0 8px;
       padding-bottom: 4px;
@@ -999,10 +995,26 @@
   <header>
     <div class="top-bar">
       <a href="#home" class="brand">
-        <div class="brand-icon">⚔️</div>
+        <div class="brand-emblem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2.2">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>
+            <path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/>
+          </svg>
+        </div>
         <span class="brand-text">MHOUTLANDERTHGUILD</span>
       </a>
-      <span class="top-badge">Aesoland DB</span>
+      <div class="header-actions">
+        <a href="#characters" class="hdr-circle-btn" title="ค้นหาตัวละครและมอนสเตอร์">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </a>
+        <a href="#builds" class="hdr-circle-btn" title="จัดบิลด์ชุดเกราะ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -1013,10 +1025,11 @@
     <section id="home" class="page-section">
       <div class="hero-banner">
         <h1>ศูนย์รวมฐานข้อมูล Monster Hunter Outlanders</h1>
-        <p>รวมข้อมูลตัวละครแยกธาตุ (เทียร์ตัวหลัก vs เทียร์ให้บอทเล่น) สกิล Insights 1–6 ตารางจัดบิลชุดเกราะและอาวุธตั้งแต่ต้นเกมถึงเอ็นเกม การ์ด Visage และฐานข้อมูลมอนสเตอร์</p>
+        <p>รวมข้อมูลตัวละครครบทั้ง 13 ตัว (เทียร์ตัวหลัก vs เทียร์ให้บอทคุมในทีม) สกิล Insights 1–6 ตารางจัดบิลชุดเกราะและอาวุธตั้งแต่ต้นเกมถึงเอ็นเกม การ์ด Core Visage โบนัส Ink และฐานข้อมูลมอนสเตอร์ครบทั้ง 32 สายพันธุ์</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="#characters" style="background:var(--gold); color:#07140e; font-weight:700; padding:8px 16px; border-radius:8px; text-decoration:none; font-size:0.86rem;">🔥 ดูตัวละคร & บิลรายตัว</a>
-          <a href="#builds" style="background:transparent; color:var(--text-main); border:1px solid var(--border-gold); font-weight:500; padding:8px 16px; border-radius:8px; text-decoration:none; font-size:0.86rem;">🛡️ คลังจัดบิลชุดเกราะ</a>
+          <a href="#characters" style="background:var(--gold); color:#07140e; font-weight:700; padding:8px 16px; border-radius:8px; text-decoration:none; font-size:0.86rem;">ตัวละครทั้งหมด (13 ตัว)</a>
+          <a href="#builds" style="background:transparent; color:var(--text-main); border:1px solid var(--border-gold); font-weight:500; padding:8px 16px; border-radius:8px; text-decoration:none; font-size:0.86rem;">คลังจัดบิลด์ & เซ็ตเกราะ</a>
+          <a href="#monsters" style="background:transparent; color:var(--text-main); border:1px solid var(--border-gold); font-weight:500; padding:8px 16px; border-radius:8px; text-decoration:none; font-size:0.86rem;">มอนสเตอร์ทั้งหมด (32 ตัว)</a>
         </div>
       </div>
 
@@ -1025,69 +1038,33 @@
         <h2 class="section-title">เลือกหมวดหมู่ข้อมูลทั้งหมด</h2>
       </div>
 
-      <div class="quick-grid-9">
-        <a href="#characters" class="qmenu-card">
-          <span class="q-ico">🔥</span>ตัวละคร (แยกธาตุ)
-        </a>
-        <a href="#builds" class="qmenu-card">
-          <span class="q-ico">🛡️</span>จัดบิลด์ & เซ็ตเกราะ
-        </a>
-        <a href="#monsters" class="qmenu-card">
-          <span class="q-ico">🐉</span>มอนสเตอร์ทั้งหมด
-        </a>
-        <a href="#endemic" class="qmenu-card">
-          <span class="q-ico">🐱</span>สัตว์ท้องถิ่น & คู่หู
-        </a>
-        <a href="#weapons" class="qmenu-card">
-          <span class="q-ico">⚔️</span>เทียร์อาวุธ 7 ชนิด
-        </a>
-        <a href="#teams" class="qmenu-card">
-          <span class="q-ico">⚡</span>ธาตุ & จัดทีมเมต้า
-        </a>
-        <a href="#guide" class="qmenu-card">
-          <span class="q-ico">🧭</span>คู่มือต้น–เอ็นเกม
-        </a>
-        <a href="#codes" class="qmenu-card">
-          <span class="q-ico">🎁</span>โค้ดไอเทมฟรี
-        </a>
-        <a href="#guild" class="qmenu-card">
-          <span class="q-ico">🏰</span>ข้อมูลกิลด์ไทย
-        </a>
-      </div>
+      <div class="quick-grid-9" id="homeQuickGrid"></div>
 
       <div class="grid-2">
         <div class="card">
-          <h3>ระบบเทียร์คู่: ตัวหลัก vs บอท (AI Companion)</h3>
-          <p>ในปาร์ตี้ 4 คน คุณสามารถบังคับเอง 1 ตัว และให้บอท AI คุมอีก 3 ตัว บางตัวละครเก่งมากเมื่อบังคับเอง (เช่น <strong>Midori</strong> ที่ต้องหลบเคาน์เตอร์) ขณะที่บางตัวเก่งระดับ SS เมื่อให้บอทคุม (เช่น <strong>Freya, Arkaya, Haze</strong>) เพราะบอทกดสกิลบัฟและกางโล่ให้ตรงจังหวะอัตโนมัติ</p>
+          <h3>ระบบเทียร์คู่: ตัวหลัก (Main) vs บอทในทีม (AI Companion)</h3>
+          <p>ในปาร์ตี้ 4 คน คุณบังคับตัวหลัก 1 ตัว และให้บอท AI คุมอีก 3 ตัว ตัวละครบางตัวเก่งระดับ SS เมื่อบังคับเอง (เช่น <strong>Midori, Stylia</strong>) ขณะที่บางตัวเก่งระดับ SS เมื่อให้บอทคุม (เช่น <strong>Freya, Arkaya, Haze</strong>) เพราะบอทกดสกิลแปะดีบัฟ กางโล่ และเร่งเกจอัลติให้ตรงจังหวะอัตโนมัติ</p>
         </div>
         <div class="card">
-          <h3>ระบบแร่ Radiantite & อุปกรณ์ระดับ VI</h3>
-          <p>ช่วงท้ายเกม (Endgame) ผู้เล่นจะต้องล่ามอนสเตอร์กลายพันธุ์ <strong>Radiant Species</strong> และมังกรโบราณเพื่อคราฟต์อาวุธและชุดเกราะระดับ V–VI พร้อมปลดล็อกโบนัสเซ็ตเช่น <strong>Ink of Might (4/4)</strong> และ <strong>Kushala Daora's Tempest (2/2)</strong></p>
+          <h3>ระบบอุปกรณ์ระดับ VI, Core Visage และโบนัส Ink</h3>
+          <p>ช่วงเอ็นเกมผู้เล่นจะล่ามอนสเตอร์ <strong>Radiant Species</strong> และ <strong>Elder Dragon</strong> เพื่อคราฟต์อาวุธและชุดเกราะระดับ V–VI คู่กับการ์ด <strong>CORE VISAGE</strong> (เช่น <em>Kushala Daora</em>) และเปิดโบนัสเซ็ต <strong>Ink of Thunder / Ink of Might / Ink of Guidance / Ink of Grace</strong></p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         หน้า 2: ตัวละครแยกธาตุ + Dual Tier (#characters)
+         หน้า 2: ตัวละครทั้งหมด 13 ตัว (#characters)
     ========================================================== -->
     <section id="characters" class="page-section">
       <div class="section-header">
-        <div class="section-tag">ADVENTURERS DATABASE</div>
-        <h1 class="section-title">ตัวละครทั้งหมด (แยกตามธาตุ & เทียร์คู่)</h1>
-        <p class="section-subtitle">กดเลือกธาตุ แล้ว <strong>แตะที่รูปตัวละคร</strong> เพื่อเปิดดูข้อมูลสกิล Insights 1–6 บิลชุดต้นเกม–เอ็นเกม และการ์ด Visage ครบในหน้าเดียว</p>
+        <div class="section-tag">ADVENTURERS DATABASE (13 CHARACTERS)</div>
+        <h1 class="section-title">ตัวละครทั้งหมดในเกม (แยกธาตุ & เทียร์ตัวหลัก/บอท)</h1>
+        <p class="section-subtitle">กดเลือกธาตุ แล้ว <strong>แตะที่การ์ดตัวละคร</strong> เพื่อเปิดดูข้อมูลสกิล Insights 1–6 บิลชุดต้นเกม–เอ็นเกม การ์ด Visage และของขวัญครบในหน้าเดียว</p>
       </div>
 
-      <input type="text" id="charSearch" class="search-box" placeholder="ค้นหาชื่อตัวละคร (เช่น เฟรย่า, Freya, มิโดริ, สไตเลีย, อาร์คาย่า, เฮซ)..." onkeyup="renderCharacters()" />
+      <input type="text" id="charSearch" class="search-box" placeholder="ค้นหาชื่อตัวละคร (เช่น Freya, เฟรย่า, Midori, Stylia, Rhodes, Arkaya, Haze, Luka)..." onkeyup="renderCharacters()" />
 
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="setCharElem('all', this)">ทั้งหมด (13)</button>
-        <button class="filter-btn" onclick="setCharElem('fire', this)">🔥 ธาตุไฟ</button>
-        <button class="filter-btn" onclick="setCharElem('ice', this)">❄️ ธาตุน้ำแข็ง</button>
-        <button class="filter-btn" onclick="setCharElem('thunder', this)">⚡ ธาตุสายฟ้า</button>
-        <button class="filter-btn" onclick="setCharElem('water', this)">💧 ธาตุน้ำ</button>
-        <button class="filter-btn" onclick="setCharElem('dragon', this)">🟣 ธาตุมังกร</button>
-        <button class="filter-btn" onclick="setCharElem('all-elem', this)">✨ ทุกธาตุ</button>
-      </div>
+      <div class="filter-bar" id="charFilterBar"></div>
 
       <div class="visual-grid" id="charGrid"></div>
     </section>
@@ -1097,38 +1074,38 @@
     ========================================================== -->
     <section id="builds" class="page-section">
       <div class="section-header">
-        <div class="section-tag">ARMOR & WEAPON BUILDS</div>
-        <h1 class="section-title">คลังบิลด์แนะนำ (ต้นเกม → กลางเกม → เอ็นเกม)</h1>
-        <p class="section-subtitle">รวมเซ็ตชุดเกราะ 5 ส่วน สกิลเลเวลเต็ม (MAX) โบนัสเซ็ต และการ์ด Visage 5 ช่อง</p>
+        <div class="section-tag">ARMOR, WEAPON & CORE VISAGE BUILDS</div>
+        <h1 class="section-title">คลังจัดบิลด์ (ต้นเกม → กลางเกม → เอ็นเกม Radiant VI)</h1>
+        <p class="section-subtitle">แสดงอาวุธพร้อมสัญลักษณ์ธาตุ ชุดเกราะ 5 ส่วน (หัว / อก / แขน / เอว / ขา) การ์ด CORE VISAGE และโบนัสเซ็ต Ink</p>
       </div>
 
       <div class="filter-bar">
         <button class="filter-btn active" onclick="setBuildStage('all', this)">ทั้งหมด</button>
-        <button class="filter-btn" onclick="setBuildStage('early', this)">🌱 บิลต้นเกม</button>
-        <button class="filter-btn" onclick="setBuildStage('mid', this)">⚔️ บิลกลางเกม</button>
-        <button class="filter-btn" onclick="setBuildStage('endgame', this)">👑 บิลเอ็นเกม & Radiant</button>
+        <button class="filter-btn" onclick="setBuildStage('early', this)">บิลต้นเกม (Early)</button>
+        <button class="filter-btn" onclick="setBuildStage('mid', this)">บิลกลางเกม (Mid)</button>
+        <button class="filter-btn" onclick="setBuildStage('endgame', this)">บิลเอ็นเกม & Radiant VI</button>
       </div>
 
       <div id="buildsContainer"></div>
     </section>
 
     <!-- =========================================================
-         หน้า 4: ฐานข้อมูลมอนสเตอร์ทั้งหมด (#monsters)
+         หน้า 4: ฐานข้อมูลมอนสเตอร์ทั้งหมด 32 ตัว (#monsters)
     ========================================================== -->
     <section id="monsters" class="page-section">
       <div class="section-header">
-        <div class="section-tag">MONSTERS ENCYCLOPEDIA</div>
-        <h1 class="section-title">มอนสเตอร์ทั้งหมดในเกม (กดเพื่อดูจุดอ่อน & ดรอป)</h1>
-        <p class="section-subtitle">แยกหมวดมอนสเตอร์ทั่วไป, สายพันธุ์กลายพันธุ์ Radiant และมังกรโบราณ Elder Dragon</p>
+        <div class="section-tag">MONSTERS ENCYCLOPEDIA (32 MONSTERS)</div>
+        <h1 class="section-title">มอนสเตอร์ทั้งหมดในเกม (กดเพื่อดูจุดอ่อน & ไอเทมดรอป)</h1>
+        <p class="section-subtitle">ครบทั้ง 3 Elder Dragon, 11 มอนสเตอร์กลายพันธุ์ Radiant และ 18 มอนสเตอร์ขนาดใหญ่/สายพันธุ์ย่อย</p>
       </div>
 
-      <input type="text" id="monsterSearch" class="search-box" placeholder="ค้นหาชื่อมอนสเตอร์ (เช่น Ruger Aidal, Nergigante, Kadachi, Rathalos) หรือธาตุที่แพ้..." onkeyup="renderMonsters()" />
+      <input type="text" id="monsterSearch" class="search-box" placeholder="ค้นหาชื่อมอนสเตอร์ (เช่น Ruger Aidal, Nergigante, Kushala, Rathalos, Diablos, Lumu)..." onkeyup="renderMonsters()" />
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="setMonsterCat('all', this)">ทั้งหมด (15)</button>
-        <button class="filter-btn" onclick="setMonsterCat('elder', this)">👑 Elder Dragon</button>
-        <button class="filter-btn" onclick="setMonsterCat('radiant', this)">✨ มอน Radiant</button>
-        <button class="filter-btn" onclick="setMonsterCat('normal', this)">🦖 มอนสเตอร์ทั่วไป</button>
+        <button class="filter-btn active" onclick="setMonsterCat('all', this)">ทั้งหมด (32)</button>
+        <button class="filter-btn" onclick="setMonsterCat('elder', this)">Elder Dragon (3)</button>
+        <button class="filter-btn" onclick="setMonsterCat('radiant', this)">มอน Radiant (11)</button>
+        <button class="filter-btn" onclick="setMonsterCat('normal', this)">มอนสเตอร์ทั่วไป & ย่อย (18)</button>
       </div>
 
       <div class="visual-grid" id="monsterGrid"></div>
@@ -1141,13 +1118,13 @@
       <div class="section-header">
         <div class="section-tag">BUDDIES & ENDEMIC LIFE</div>
         <h1 class="section-title">สัตว์ท้องถิ่นและคู่หูช่วยล่า (Buddies)</h1>
-        <p class="section-subtitle">ข้อมูลคู่หูทั้ง 3 เผ่าและสัตว์ท้องถิ่นในแผนที่เกาะเอโซแลนด์ที่ช่วยเสริมความได้เปรียบในการล่า</p>
+        <p class="section-subtitle">ข้อมูลคู่หูทั้ง 3 เผ่า (Palico, Rutaco, Trillan) และสัตว์ท้องถิ่น/แมลงวัตถุดิบในแผนที่เกาะเอโซแลนด์</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3>🐱 เผ่า Palico (คู่หูสายโจมตี — Assault)</h3>
-          <p>คู่หูนักสู้ประจำตัวนักผจญภัย เน้นทำดาเมจเสริมธาตุและวางระเบิดช่วยทำลายชิ้นส่วน</p>
+          <h3>เผ่า Palico (คู่หูสายโจมตี — Assault)</h3>
+          <p>คู่หูนักสู้ประจำตัวนักผจญภัย เน้นทำดาเมจเสริมธาตุและวางระเบิดทำลายชิ้นส่วน</p>
           <ul>
             <li><strong>Kojiro (SSR):</strong> เพิ่มดาเมจไฟ +40% เมื่อทำ Rupture (คู่หู Midori / Freya)</li>
             <li><strong>Pipa (SSR):</strong> เพิ่มดาเมจสายฟ้าและอัตราคริติคอล (คู่หู Luka)</li>
@@ -1157,7 +1134,7 @@
         </div>
 
         <div class="card">
-          <h3>🐒 เผ่า Rutaco (คู่หูนักประดิษฐ์ — Disruptor)</h3>
+          <h3>เผ่า Rutaco (คู่หูนักประดิษฐ์ — Disruptor)</h3>
           <p>สิ่งมีชีวิตพื้นเมืองเกาะเอโซแลนด์ เชี่ยวชาญการสร้างอุปกรณ์ภาคสนามและกับดักแร่ Radiantite</p>
           <ul>
             <li><strong>Devu (SSR):</strong> เพิ่มดาเมจมังกร +20% เมื่อต่อคอมโบต่อเนื่อง (คู่หู Keres)</li>
@@ -1166,7 +1143,7 @@
         </div>
 
         <div class="card">
-          <h3>🐦 เผ่า Trillan (คู่หูสายฟื้นฟู — Support)</h3>
+          <h3>เผ่า Trillan (คู่หูสายฟื้นฟู — Support)</h3>
           <p>ใช้เสียงร้องฟื้นฟูพลังชีวิตและมอบโล่ป้องกันให้ปาร์ตี้ ช่วยให้เล่นคนเดียวได้ปลอดภัย</p>
           <ul>
             <li><strong>Nailu (SSR):</strong> เพิ่มดาเมจมังกร +40% เมื่อตัวละครมีโล่ป้องกัน (คู่หู Arkaya)</li>
@@ -1175,13 +1152,14 @@
         </div>
 
         <div class="card">
-          <h3>🌿 สัตว์ท้องถิ่นในแผนที่ (Endemic Life)</h3>
-          <p>สัตว์ขนาดเล็กตามธรรมชาติบนเกาะเอโซแลนด์ที่กดใช้งานระหว่างสู้บอสได้ทันที</p>
+          <h3>สัตว์ท้องถิ่น & แมลงวัตถุดิบ (Endemic Life)</h3>
+          <p>สัตว์ขนาดเล็กในแผนที่ที่กดใช้งานระหว่างล่าบอสได้ทันที รวมถึงแมลงหายากสำหรับคราฟต์เกราะระดับ VI</p>
           <ul>
-            <li><strong>Healing Vigorwasp (แมลงฮีล):</strong> ปล่อยละอองฟื้นฟูเลือดให้ทั้งทีมทันทีโดยไม่เสียยา</li>
-            <li><strong>Flashfly (หิ่งห้อยแสง):</strong> ระเบิดแสงทำให้มอนสเตอร์ที่บินอยู่ร่วงลงพื้นและมึนงง</li>
-            <li><strong>Nitrotoad / Paratoad (คางคกระเบิด/อัมพาต):</strong> เตะเพื่อสร้างระเบิดทำบอสล้มหรือติดอัมพาต</li>
-            <li><strong>Radiant Beetle (ด้วงพลังงาน):</strong> ฟื้นฟูเกจพลังงานท่าไม้ตาย (Ultimate) ทันที</li>
+            <li><strong>Healing Vigorwasp:</strong> ปล่อยละอองฟื้นฟูเลือดให้ทั้งทีมทันทีโดยไม่เสียยา</li>
+            <li><strong>Flashfly:</strong> ระเบิดแสงทำให้มอนสเตอร์ที่บินอยู่ร่วงลงพื้นและมึนงง</li>
+            <li><strong>Nitrotoad / Paratoad:</strong> สร้างระเบิดทำบอสล้มหรือติดสถานะอัมพาต</li>
+            <li><strong>Radiant Beetle:</strong> ฟื้นฟูเกจพลังงานท่าไม้ตาย (Ultimate) ทันที</li>
+            <li><strong>King Beetle:</strong> แมลงหายากสำหรับคราฟต์เสื้อ <em>King Beetle Thorax VI</em></li>
           </ul>
         </div>
       </div>
@@ -1195,18 +1173,7 @@
         <div class="section-tag">ALL MODES & GUIDES</div>
         <h1 class="section-title">เมนูข้อมูลทั้งหมดในเว็บ</h1>
       </div>
-
-      <div class="quick-grid-9">
-        <a href="#characters" class="qmenu-card"><span class="q-ico">🔥</span>ตัวละคร (แยกธาตุ)</a>
-        <a href="#builds" class="qmenu-card"><span class="q-ico">🛡️</span>จัดบิลด์ & เซ็ตเกราะ</a>
-        <a href="#monsters" class="qmenu-card"><span class="q-ico">🐉</span>มอนสเตอร์ทั้งหมด</a>
-        <a href="#endemic" class="qmenu-card"><span class="q-ico">🐱</span>สัตว์ท้องถิ่น & คู่หู</a>
-        <a href="#weapons" class="qmenu-card"><span class="q-ico">⚔️</span>เทียร์อาวุธ 7 ชนิด</a>
-        <a href="#teams" class="qmenu-card"><span class="q-ico">⚡</span>ธาตุ & จัดทีมเมต้า</a>
-        <a href="#guide" class="qmenu-card"><span class="q-ico">🧭</span>คู่มือต้น–เอ็นเกม</a>
-        <a href="#codes" class="qmenu-card"><span class="q-ico">🎁</span>โค้ดไอเทมฟรี</a>
-        <a href="#guild" class="qmenu-card"><span class="q-ico">🏰</span>ข้อมูลกิลด์ไทย</a>
-      </div>
+      <div class="quick-grid-9" id="menuPageGrid"></div>
     </section>
 
     <!-- =========================================================
@@ -1246,21 +1213,21 @@
     <section id="teams" class="page-section">
       <div class="section-header">
         <div class="section-tag">ELEMENTS & BEST TEAMS</div>
-        <h1 class="section-title">โบนัสธาตุและการจัดทีมยอดนิยม</h1>
+        <h1 class="section-title">โบนัสธาตุและการจัดทีมเมต้ายอดนิยม</h1>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>🔥 ทีมเมต้าธาตุไฟ (Mono-Fire Burst)</h3>
+          <h3>ทีมเมต้าธาตุไฟ (Mono-Fire Burst)</h3>
           <p><strong>ตัวหลัก:</strong> Midori • <strong>บอทในทีม:</strong> Freya + Arkaya + Fated Adventurer</p>
           <p style="margin-top:6px;">Freya แปะดีบัฟลดต้านทานธาตุ 15% + อัลติทำบอสล้ม Arkaya กางโล่ แล้วบังคับ Midori เบิร์สดาเมจปิดฉาก</p>
         </div>
         <div class="card">
-          <h3>❄️ ทีมแช่แข็งเบิร์สคริ (Stylia Ice Carry)</h3>
+          <h3>ทีมแช่แข็งเบิร์สคริ (Stylia Ice Carry)</h3>
           <p><strong>ตัวหลัก:</strong> Stylia • <strong>บอทในทีม:</strong> Rhodes + Haze + Arkaya</p>
           <p style="margin-top:6px;">Haze เร่งเกจอัลติ Rhodes ทุบหัวสตั๊น แล้วบังคับ Stylia ระเบิดดาเมจคริติคอลน้ำแข็งใส่จุดอ่อน</p>
         </div>
         <div class="card">
-          <h3>🆓 ทีมสายฟรี 100% (Starter Friendly)</h3>
+          <h3>ทีมสายฟรี 100% (Starter Friendly)</h3>
           <p><strong>ตัวหลัก:</strong> Fated Adventurer (ปืนหนัก) • <strong>บอทในทีม:</strong> Luka + Luxheart + Madelyn</p>
           <p style="margin-top:6px;">เล่นง่าย ปลอดภัย มี Madelyn คอยฮีลทั้งทีม และ Luka ยิงทำลายชิ้นส่วนมอนสเตอร์ไว</p>
         </div>
@@ -1277,7 +1244,7 @@
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>🌱 ช่วงต้นเกม (Early Game)</h3>
+          <h3>ช่วงต้นเกม (Early Game)</h3>
           <ul>
             <li>เดินเควสต์เนื้อเรื่องหลักเพื่อปลดล็อกระบบพื้นฐานและรับ <strong>Madelyn</strong> กับ <strong>Luka</strong> ฟรี</li>
             <li>สร้างหอคอย <strong>Watchtower ก่อน Camp</strong> เสมอเพื่อเปิดแผนที่และขยายโควต้าสิ่งก่อสร้าง</li>
@@ -1285,17 +1252,17 @@
           </ul>
         </div>
         <div class="card">
-          <h3>⚔️ ช่วงกลางเกม (Mid Game)</h3>
+          <h3>ช่วงกลางเกม (Mid Game)</h3>
           <ul>
             <li>เริ่มฟาร์มเซ็ตเกราะผสมเพื่อให้ได้สกิลโจมตีธาตุระดับสูง (เช่น <em>Fire Damage Up 7 MAX</em>)</li>
-            <li>ใส่การ์ด <strong>Visage</strong> ให้ครบ 5 ช่อง โดยเลือกการ์ด <strong>CORE</strong> ที่ตรงกับสายอาวุธ</li>
+            <li>ใส่การ์ด <strong>CORE VISAGE</strong> ให้ตรงกับสายธาตุและอาวุธที่เล่น</li>
           </ul>
         </div>
         <div class="card">
-          <h3>👑 ช่วงเอ็นเกม (Endgame)</h3>
+          <h3>ช่วงเอ็นเกม (Endgame VI)</h3>
           <ul>
             <li>ล่ามอนสเตอร์ <strong>Radiant Species</strong> และ <strong>Elder Dragon</strong> เพื่อทำอุปกรณ์ระดับ VI</li>
-            <li>จัดเซ็ตเกราะคู่เพื่อเปิดโบนัสเซ็ตเช่น <strong>Ink of Might (4/4)</strong> + <strong>Kushala Daora's Tempest (2/2)</strong></li>
+            <li>จัดเซ็ตเกราะคู่เพื่อเปิดโบนัสเซ็ตเช่น <strong>Ink of Thunder x4</strong> + <strong>Kushala Daora's Tempest x2</strong></li>
           </ul>
         </div>
       </div>
@@ -1344,28 +1311,55 @@
     </section>
   </main>
 
-  <!-- แถบเมนูด้านล่าง 5 ปุ่มหลัก (เหมือนภาพตัวอย่าง) -->
+  <!-- แถบเมนูด้านล่าง 5 ปุ่ม (ตรงตามภาพ 1000030990.jpg ไม่มีอิโมติคอน) -->
   <nav class="bottom-nav">
-    <a href="#home" class="bnav-item" data-bnav="home"><span class="b-icon">🏠</span>หน้าแรก</a>
-    <a href="#characters" class="bnav-item" data-bnav="characters"><span class="b-icon">🔥</span>ตัวละคร</a>
-    <a href="#builds" class="bnav-item" data-bnav="builds"><span class="b-icon">🛡️</span>จัดบิลด์</a>
-    <a href="#monsters" class="bnav-item" data-bnav="monsters"><span class="b-icon">🐉</span>มอนสเตอร์</a>
-    <a href="#menu" class="bnav-item" data-bnav="menu"><span class="b-icon">•••</span>เมนูทั้งหมด</a>
+    <a href="#home" class="bnav-item" data-bnav="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>หน้าแรก</span>
+    </a>
+    <a href="#builds" class="bnav-item" data-bnav="builds">
+      <svg viewBox="0 0 24 24"><path d="M4 10h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M7 10V7h10v3"/><path d="M8 21h8"/></svg>
+      <span>จัดบิลด์</span>
+    </a>
+    <a href="#monsters" class="bnav-item" data-bnav="monsters">
+      <svg viewBox="0 0 24 24"><path d="M6 4c2 5 2 11 0 16"/><path d="M12 4c2 5 2 11 0 16"/><path d="M18 4c2 5 2 11 0 16"/></svg>
+      <span>มอนสเตอร์</span>
+    </a>
+    <a href="#endemic" class="bnav-item" data-bnav="endemic">
+      <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      <span>สัตว์ท้องถิ่น</span>
+    </a>
+    <a href="#menu" class="bnav-item" data-bnav="menu">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span>เมนูทั้งหมด</span>
+    </a>
   </nav>
 
-  <!-- ปุ่มลอยด้านขวา -->
+  <!-- ปุ่มลอยด้านขวาล่าง (ตรงตามภาพ 1000030990.jpg) -->
   <div class="float-tools">
-    <button class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับด้านบน">▲</button>
+    <button class="float-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับด้านบน">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 13H4z"/></svg>
+    </button>
+    <div class="float-elem-pair">
+      <a href="#characters" class="float-mini-orb" title="ตัวละครทั้งหมด">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2.1">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/>
+        </svg>
+      </a>
+      <a href="#builds" class="float-mini-orb" title="จัดบิลด์ธาตุ">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1">
+          <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+        </svg>
+      </a>
+    </div>
   </div>
 
-  <!-- =========================================================
-       Modal แสดงข้อมูลครบจบในที่เดียว (ตัวละคร & มอนสเตอร์)
-  ========================================================== -->
+  <!-- Modal แสดงข้อมูลครบจบในที่เดียว -->
   <div class="modal-overlay" id="detailModal" onclick="if(event.target.id==='detailModal') closeModal()">
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title-bar" id="modalTitle">รายละเอียดข้อมูล</div>
-        <button class="close-btn" onclick="closeModal()">✕ ปิด</button>
+        <button class="close-btn" onclick="closeModal()">ปิดหน้าต่าง</button>
       </div>
       <div id="modalContent"></div>
     </div>
@@ -1373,9 +1367,58 @@
 
   <script>
     // =========================================================================
-    // ไอคอน SVG อุปกรณ์และตัวละครสไตล์ในเกม (คมชัด ไม่แตก 100%)
+    // 1. ไอคอนสัญลักษณ์ธาตุจริงในเกม (Vector SVG คมชัด 100% ไม่มีอิโมติคอน)
     // =========================================================================
-    function getPortraitSVG(name, sub, elem, emoji) {
+    function getElementSVG(elem, size = 14) {
+      const icons = {
+        fire: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#f87171"><path d="M12 2c1.5 4.5 6 6.5 6 11.5a6 6 0 0 1-12 0c0-2.8 1.5-5 3-6.5-.2 2.2 1.2 3.5 2.5 3.5C10.5 8 11 4.5 12 2z"/></svg>`,
+        water: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#60a5fa"><path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z"/></svg>`,
+        thunder: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#facc15"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg>`,
+        ice: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>`,
+        dragon: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#c084fc"><path d="M12 2l4 6 6-2-3 8 3 6-10-3-10 3 3-6-3-8 6 2 4-6z"/></svg>`,
+        'all-elem': `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#fde047"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>`
+      };
+      return icons[elem] || icons['all-elem'];
+    }
+
+    // =========================================================================
+    // 2. ระบบดึงรูปภาพจริงในเกม + ระบบภาพสำรองเรนเดอร์ 3 มิติอัตโนมัติ (GameAssetImage)
+    // =========================================================================
+    const REAL_WIKI_MONSTER_IMAGES = {
+      'nergigante': 'https://static.wikia.nocookie.net/monsterhunter/images/8/87/MHW-Nergigante_Render_001.png',
+      'kushala': 'https://static.wikia.nocookie.net/monsterhunter/images/8/8e/MHW-Kushala_Daora_Render_001.png',
+      'rathalos': 'https://static.wikia.nocookie.net/monsterhunter/images/3/36/MHW-Rathalos_Render_001.png',
+      'rad-rathalos': 'https://static.wikia.nocookie.net/monsterhunter/images/3/36/MHW-Rathalos_Render_001.png',
+      'rathian': 'https://static.wikia.nocookie.net/monsterhunter/images/2/23/MHW-Rathian_Render_001.png',
+      'rad-rathian': 'https://static.wikia.nocookie.net/monsterhunter/images/3/37/MHW-Pink_Rathian_Render_001.png',
+      'pink-rathian': 'https://static.wikia.nocookie.net/monsterhunter/images/3/37/MHW-Pink_Rathian_Render_001.png',
+      'diablos': 'https://static.wikia.nocookie.net/monsterhunter/images/9/9f/MHW-Diablos_Render_001.png',
+      'black-diablos': 'https://static.wikia.nocookie.net/monsterhunter/images/6/6b/MHW-Black_Diablos_Render_001.png',
+      'rad-diablos': 'https://static.wikia.nocookie.net/monsterhunter/images/6/6b/MHW-Black_Diablos_Render_001.png',
+      'anjanath': 'https://static.wikia.nocookie.net/monsterhunter/images/5/59/MHW-Anjanath_Render_001.png',
+      'rad-anjanath': 'https://static.wikia.nocookie.net/monsterhunter/images/5/59/MHW-Anjanath_Render_001.png',
+      'tobi-kadachi': 'https://static.wikia.nocookie.net/monsterhunter/images/0/0a/MHW-Tobi-Kadachi_Render_001.png',
+      'rad-kadachi': 'https://static.wikia.nocookie.net/monsterhunter/images/0/0a/MHW-Tobi-Kadachi_Render_001.png',
+      'barroth': 'https://static.wikia.nocookie.net/monsterhunter/images/4/45/MHW-Barroth_Render_001.png',
+      'rad-barroth': 'https://static.wikia.nocookie.net/monsterhunter/images/4/45/MHW-Barroth_Render_001.png',
+      'great-jagras': 'https://static.wikia.nocookie.net/monsterhunter/images/d/d3/MHW-Great_Jagras_Render_001.png',
+      'great-girros': 'https://static.wikia.nocookie.net/monsterhunter/images/5/5a/MHW-Great_Girros_Render_001.png',
+      'rad-girros': 'https://static.wikia.nocookie.net/monsterhunter/images/5/5a/MHW-Great_Girros_Render_001.png',
+      'tzitzi-ya-ku': 'https://static.wikia.nocookie.net/monsterhunter/images/a/a2/MHW-Tzitzi-Ya-Ku_Render_001.png',
+      'rad-tzitzi': 'https://static.wikia.nocookie.net/monsterhunter/images/a/a2/MHW-Tzitzi-Ya-Ku_Render_001.png',
+      'pukei-pukei': 'https://static.wikia.nocookie.net/monsterhunter/images/2/20/MHW-Pukei-Pukei_Render_001.png',
+      'rad-pukei': 'https://static.wikia.nocookie.net/monsterhunter/images/2/20/MHW-Pukei-Pukei_Render_001.png',
+      'kulu-ya-ku': 'https://static.wikia.nocookie.net/monsterhunter/images/c/c8/MHW-Kulu-Ya-Ku_Render_001.png',
+      'rad-kulu': 'https://static.wikia.nocookie.net/monsterhunter/images/c/c8/MHW-Kulu-Ya-Ku_Render_001.png',
+      'jyuratodus': 'https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHW-Jyuratodus_Render_001.png',
+      'rad-jyura': 'https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHW-Jyuratodus_Render_001.png',
+      'legiana': 'https://static.wikia.nocookie.net/monsterhunter/images/7/75/MHW-Legiana_Render_001.png',
+      'odogaron': 'https://static.wikia.nocookie.net/monsterhunter/images/4/41/MHW-Odogaron_Render_001.png',
+      'paolumu': 'https://static.wikia.nocookie.net/monsterhunter/images/a/a9/MHW-Paolumu_Render_001.png',
+      'radobaan': 'https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHW-Radobaan_Render_001.png'
+    };
+
+    function getPortraitFallbackSVG(name, sub, elem, type = 'char') {
       const themes = {
         fire: { c1: '#450a0a', c2: '#991b1b', glow: '#f97316', gold: '#fbbf24' },
         ice: { c1: '#082f49', c2: '#0284c7', glow: '#38bdf8', gold: '#e0f2fe' },
@@ -1385,49 +1428,208 @@
         'all-elem': { c1: '#143626', c2: '#854d0e', glow: '#f5b82e', gold: '#fef08a' }
       };
       const t = themes[elem] || themes['all-elem'];
-      const code = name.substring(0, 2).toUpperCase();
+      const monogram = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      const crestShape = type === 'monster'
+        ? `<polygon points="160,36 208,72 194,136 160,164 126,136 112,72" fill="#07140e" fill-opacity="0.78" stroke="${t.gold}" stroke-width="2.5"/>`
+        : `<circle cx="160" cy="100" r="46" fill="#07140e" fill-opacity="0.78" stroke="${t.gold}" stroke-width="2.5"/>`;
+
       return `
         <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="bg-${elem}-${code}" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stop-color="${t.glow}" stop-opacity="0.6"/>
+            <radialGradient id="g-${elem}-${monogram}" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="${t.glow}" stop-opacity="0.62"/>
               <stop offset="55%" stop-color="${t.c2}" stop-opacity="0.88"/>
               <stop offset="100%" stop-color="${t.c1}" stop-opacity="1"/>
             </radialGradient>
           </defs>
-          <rect width="320" height="240" fill="url(#bg-${elem}-${code})"/>
-          <polygon points="160,24 235,68 235,152 160,196 85,152 85,68" fill="none" stroke="${t.gold}" stroke-width="1.5" stroke-opacity="0.35"/>
-          <circle cx="160" cy="108" r="46" fill="#07140e" fill-opacity="0.7" stroke="${t.gold}" stroke-width="2.2"/>
-          <text x="160" y="108" text-anchor="middle" font-size="36" dominant-baseline="middle">${emoji}</text>
-          <rect x="0" y="186" width="320" height="54" fill="#07140e" fill-opacity="0.82"/>
-          <text x="160" y="208" text-anchor="middle" fill="#ffffff" font-family="Kanit, sans-serif" font-size="15" font-weight="700">${name}</text>
+          <rect width="320" height="240" fill="url(#g-${elem}-${monogram})"/>
+          <polygon points="160,20 242,68 242,152 160,200 78,152 78,68" fill="none" stroke="${t.gold}" stroke-width="1.4" stroke-opacity="0.35"/>
+          ${crestShape}
+          <text x="160" y="106" text-anchor="middle" fill="${t.gold}" font-family="Kanit, sans-serif" font-size="28" font-weight="700">${monogram}</text>
+          <rect x="0" y="186" width="320" height="54" fill="#07140e" fill-opacity="0.85"/>
+          <text x="160" y="208" text-anchor="middle" fill="#ffffff" font-family="Kanit, sans-serif" font-size="14" font-weight="700">${name}</text>
           <text x="160" y="226" text-anchor="middle" fill="${t.gold}" font-family="Kanit, sans-serif" font-size="11">${sub}</text>
         </svg>
       `;
     }
 
-    function getArmorMiniIcon(slot) {
-      const icons = { 'หัว': '🪖', 'อก': '🦺', 'แขน': '🧤', 'เอว': '🩳', 'ขา': '👢' };
-      return icons[slot] || '🛡️';
+    function renderMonsterImage(m) {
+      const primaryUrl = `https://mhoutlanderthguild.pages.dev/images/monsters/${m.id}.webp`;
+      const wikiUrl = REAL_WIKI_MONSTER_IMAGES[m.id] || '';
+      const fallbackSVG = encodeURIComponent(getPortraitFallbackSVG(m.name, m.catTh, m.elem, 'monster'));
+      return `<img src="${primaryUrl}" alt="${m.name}" loading="lazy"
+        style="background: radial-gradient(circle, #183a2a 0%, #07140e 100%);"
+        onerror="if(!this.dataset.triedWiki && '${wikiUrl}'){this.dataset.triedWiki='1'; this.src='${wikiUrl}'; this.style.objectFit='contain'; this.style.padding='10px';}else{this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSVG}'; this.style.objectFit='cover'; this.style.padding='0';}" />`;
+    }
+
+    function renderCharacterImage(c) {
+      const primaryUrl = `https://mhoutlanderthguild.pages.dev/images/characters/${c.id}.webp`;
+      const fallbackSVG = encodeURIComponent(getPortraitFallbackSVG(c.name, c.weaponType, c.element, 'char'));
+      return `<img src="${primaryUrl}" alt="${c.name}" loading="lazy"
+        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSVG}';" />`;
+    }
+
+    // ไอคอนเรนเดอร์อุปกรณ์ 3 มิติ (อาวุธ + เกราะ 5 ส่วน) สไตล์ในเกมจริง
+    function getEquipShadedSVG(slot, elem = 'thunder') {
+      const colors = {
+        fire: '#f87171', water: '#60a5fa', thunder: '#facc15', ice: '#38bdf8', dragon: '#c084fc', 'all-elem': '#f5b82e'
+      };
+      const accent = colors[elem] || '#f5b82e';
+      const paths = {
+        weapon: `<path d="M18 46L44 14l4 4-26 32-4-4z" fill="#94a3b8" stroke="${accent}" stroke-width="1.5"/><path d="M14 42l8 8" stroke="#f5b82e" stroke-width="3"/><circle cx="38" cy="22" r="4" fill="${accent}"/>`,
+        'หัว': `<path d="M16 12c6-4 14-4 20 0l3 14-7 10H20l-7-10 3-14z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/><path d="M18 22h16l-3 7H21l-3-7z" fill="#1e293b"/>`,
+        'อก': `<path d="M12 14l8-4h12l8 4-3 22H15l-3-22z" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/><path d="M21 12h10v16H21z" fill="${accent}" fill-opacity="0.45"/>`,
+        'แขน': `<path d="M15 14h10l4 18-6 6-8-4V14z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/><path d="M27 14h10v20l-8 4-6-6 4-18z" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>`,
+        'เอว': `<path d="M14 16h24l4 16-10 4H20l-10-4 4-16z" fill="#475569" stroke="#f5b82e" stroke-width="1.5"/><rect x="22" y="16" width="8" height="18" fill="${accent}" fill-opacity="0.5"/>`,
+        'ขา': `<path d="M16 12h8l1 26h-7l-2-26zM28 12h8l-2 26h-7l1-26z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>`
+      };
+      return `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">${paths[slot] || paths['อก']}</svg>`;
+    }
+
+    function renderEquipImage(itemName, slot, elem = 'thunder') {
+      const slug = itemName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const primaryUrl = `https://mhoutlanderthguild.pages.dev/images/equip/${slug}.webp`;
+      const fallbackSVG = encodeURIComponent(getEquipShadedSVG(slot, elem));
+      return `<img src="${primaryUrl}" alt="${itemName}" loading="lazy"
+        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSVG}';" />`;
     }
 
     // =========================================================================
-    // ฐานข้อมูลตัวละครทั้งหมด (รวม Dual Tier + Trait + Insights 1-6 + บิล 4 ช่วง + การ์ด)
+    // 3. ฐานข้อมูลตัวละครทั้งหมด 13 ตัว (ตามรายการที่ทวนเรียบร้อย)
     // =========================================================================
     const CHARACTERS = [
       {
-        id: 'freya',
-        name: 'Freya',
-        thName: 'เฟรย่า (Freya)',
-        element: 'fire',
-        elemTh: '🔥 ธาตุไฟ',
-        elemClass: 'elem-fire',
-        role: 'Assault / Sub-DPS',
-        weaponType: 'อาวุธเทคนิคไฟ (Flame Tech)',
-        emoji: '🔥',
-        mainTier: 'S',
-        botTier: 'SS',
-        botNote: 'เก่งระดับ SS เมื่อให้บอทคุมในทีม เพราะบอทกดสกิลแปะดีบัฟธาตุ 15% และอัลติล้มบอสให้อัตโนมัติ',
+        id: 'fated', name: 'Fated Adventurer', thName: 'Fated Adventurer (ตัวละครหลัก)',
+        element: 'all-elem', elemTh: 'เปลี่ยนได้ทุกธาตุ', elemClass: 'elem-all',
+        role: 'Flexible / Main DPS', weaponType: 'ทุกอาวุธ (แนะนำปืนหนัก Heavy Bowgun)',
+        mainTier: 'S', botTier: 'S',
+        botNote: 'ตัวละครหลักเริ่มต้นที่เปลี่ยนอาวุธและธาตุได้อิสระ 100% แนะนำถือปืนหนัก (Heavy Bowgun) เพราะมี Auto-Guard กันดาเมจอัตโนมัติ',
+        trait: 'Master of Aesoland — ใช้อาวุธได้ทุกธาตุโดยไม่เสียโบนัสพลังโจมตี',
+        gift: 'ตัวละครผู้เล่น (ปลดล็อกสกิลตามเนื้อเรื่องหลักและแร่ Radiantite)',
+        summary: 'ตัวละครผู้เล่นที่ได้รับตั้งแต่เริ่มเกม สามารถสลับใช้อาวุธและธาตุได้ทุกชนิดตามมอนสเตอร์ที่ล่า แนะนำใส่ปืนหนักเป็นหลักเพราะยิงต่อเนื่องปลอดภัยและมีระบบตั้งโล่อัตโนมัติ',
+        skills: [
+          { type: 'โจมตีปกติ', name: 'Adaptive Combat', desc: 'เปลี่ยนรูปแบบการโจมตีตามอาวุธและธาตุที่สวมใส่' },
+          { type: 'สกิลใช้งาน', name: 'Outlander Gadget', desc: 'ใช้อุปกรณ์แร่ Radiantite โจมตีเสริมธาตุตามอาวุธที่ถืออยู่' },
+          { type: 'ท่าไม้ตาย', name: 'Aeon Overdrive', desc: 'ปลดปล่อยพลังแร่ Radiantite ยิง/ฟันกระหน่ำใส่จุดอ่อนมอนสเตอร์' },
+          { type: 'สกิลติดตัว', name: 'Master of Aesoland', desc: 'ได้รับโบนัสค่าสถานะจากอาวุธทุกธาตุเต็ม 100%' }
+        ],
+        insights: [
+          { num: 1, title: 'Radiant Awakening', desc: 'พลังโจมตีพื้นฐาน +15% ทุกอาวุธ' },
+          { num: 2, title: 'Adaptive Resonance', desc: 'นับเป็นธาตุเดียวกับอาวุธที่ถือเพื่อเปิดโบนัส Elemental Resonance ในทีม' },
+          { num: 3, title: 'Gadget Overdrive', desc: 'เลเวลสกิล Outlander Gadget และ Aeon Overdrive +3' },
+          { num: 4, title: 'Hunter Instinct', desc: 'เพิ่มความแรงเมื่อโจมตีจุดอ่อน +20%' },
+          { num: 5, title: 'Aeon Mastery', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
+          { num: 6, title: 'Hero of Aesoland', desc: 'หลังกดท่าไม้ตาย เพิ่มพลังโจมตีและอัตราคริติคอล +20% นาน 15 วิ' }
+        ],
+        builds: {
+          early: {
+            label: 'บิลต้นเกม (Early Game — ปืนหนักแนะนำ)', elem: 'all-elem',
+            weapon: { name: 'Iron Assault HBG II', stats: 'ATK 420 • Auto-Guard' },
+            armor: [
+              { slot: 'หัว', name: 'Great Jagras Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Great Jagras Braces I' }, { slot: 'เอว', name: 'Great Jagras Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
+            ],
+            coreVisage: { name: 'Great Jagras', desc: 'พลังโจมตีพื้นฐาน +6% และเพิ่มพลังชีวิตสูงสุด' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['2 ชิ้น: ดาเมจกายภาพ +5%', '4 ชิ้น: หลังติดคริติคอล ดาเมจกายภาพ +12% นาน 60 วินาที'] }],
+            skills: [{ name: 'Attack Boost', th: 'เพิ่มพลังโจมตี', lv: 3, max: 7 }]
+          },
+          mid: {
+            label: 'บิลกลางเกม (Mid Game)', elem: 'fire',
+            weapon: { name: 'Rathalos HBG IV', stats: 'ATK 1060 • ธาตุไฟ 520' },
+            armor: [
+              { slot: 'หัว', name: 'Rath Heart Helm IV' }, { slot: 'อก', name: 'Rathalos Mail IV' },
+              { slot: 'แขน', name: 'Odogaron Braces IV' }, { slot: 'เอว', name: 'Anja Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
+            ],
+            coreVisage: { name: 'Rathalos', desc: 'ดาเมจธาตุไฟ +10% และเพิ่มอัตราคริติคอลเมื่อโจมตีจุดอ่อน' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['2 ชิ้น: ดาเมจกายภาพ +5%', '4 ชิ้น: หลังติดคริติคอล ดาเมจกายภาพ +12% นาน 60 วินาที'] }],
+            skills: [{ name: 'Capacity Boost', th: 'เพิ่มความจุพลังงาน', lv: 5, max: 7 }, { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 4, max: 7 }]
+          },
+          endgame: {
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'thunder',
+            weapon: { name: 'Radiant Lightning Punisher VI', stats: 'ATK 1019' },
+            armor: [
+              { slot: 'หัว', name: 'Kadachi Helm VI' }, { slot: 'อก', name: 'Lumu Mail VI' },
+              { slot: 'แขน', name: 'Girros Vambraces VI' }, { slot: 'เอว', name: 'Radiant Girros Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
+            ],
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว (เฉพาะ Season 0)' },
+            inks: [
+              { name: "Kushala Daora's Tempest x2 (พายุ Kushala)", color: '#38bdf8', lines: ['1 ชิ้น: ดาเมจธาตุ +2% (เฉพาะ Season 0)', '2 ชิ้น: ดาเมจธาตุ +3% และเพิ่มเป็น 10% เมื่อมอนสเตอร์กดข่ม (เฉพาะ Season 0)'] },
+              { name: 'Ink of Thunder x4 (อัสนี)', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%', '4 ชิ้น: หลังทำดาเมจใส่มอนสเตอร์ ดาเมจสายฟ้า +5% นาน 12 วินาที (สูงสุด 5 ชั้น)'] },
+              { name: 'Ink of Guidance x4 (นำทาง)', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%'] },
+              { name: 'Ink of Grace x2 (เมตตา)', color: '#94a3b8', lines: ['2 ชิ้น: ประสิทธิภาพการฟื้นฟูและป้องกัน +5%'] }
+            ],
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 7, max: 7 }, { name: 'Capacity Boost', th: 'เพิ่มความจุพลังงาน', lv: 7, max: 7 }]
+          }
+        }
+      },
+      {
+        id: 'midori', name: 'Midori', thName: 'Midori (มิโดริ)',
+        element: 'fire', elemTh: 'ธาตุไฟ', elemClass: 'elem-fire',
+        role: 'Assault (Main Carry)', weaponType: 'ดาบยาว (Long Sword)',
+        mainTier: 'SS', botTier: 'A',
+        botNote: 'เก่งระดับ SS เมื่อผู้เล่นบังคับเป็นตัวหลักเอง เพราะกดเคาน์เตอร์ Spiral Sheathe และชาร์จ Dragonbreaker Slash ได้แม่นยำ',
+        trait: 'Fire Damage Up — ดาเมจไฟ +10%',
+        gift: 'ของขวัญที่ชอบ: Crimson Whetstone, Sunlit Tea (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
+        summary: 'สุดยอดนักดาบยาวธาตุไฟสายเบิร์สดาเมจเดี่ยว โดดเด่นเรื่องท่า Spiral Sheathe และท่าชาร์จ Dragonbreaker Slash ที่รุนแรงที่สุดในสายประชิด',
+        skills: [
+          { type: 'โจมตีปกติ', name: 'Crimson Slash Combo', desc: 'ฟันดาบยาวต่อเนื่อง 4 จังหวะ สะสมเกจ Spirit อย่างรวดเร็ว' },
+          { type: 'สกิลใช้งาน', name: 'Spiral Sheathe & Flame Dance', desc: 'เก็บดาบเข้าฝักเพื่อตั้งท่าสวนกลับ หากเคาน์เตอร์สำเร็จจะปลดล็อกท่าฟัน Flame Dance' },
+          { type: 'ท่าไม้ตาย', name: 'Dragonbreaker Slash', desc: 'กระโดดชาร์จฟันผ่าอากาศด้วยเปลวเพลิง สร้างความเสียหายธาตุไฟมหาศาลใส่จุดอ่อนบอส' },
+          { type: 'สกิลติดตัว', name: 'Blazing Soul', desc: 'เมื่อเกจอยู่ในขั้นสีแดง พลังโจมตีไฟและอัตราคริติคอลเพิ่มขึ้นอย่างมาก' }
+        ],
+        insights: [
+          { num: 1, title: 'Flames of Verdict', desc: 'อัลติโดน → มอนรับดาเมจ +25% 15 วิ' },
+          { num: 2, title: 'Everlasting Flames', desc: 'ดาเมจไฟ +20% • อัลติทำให้มอนติด Suppression ได้ → Suppression นานขึ้นอีก 2 วิ' },
+          { num: 3, title: 'Blazing Surge', desc: 'เวลาชาร์จ Dragonbreaker Slash และ Blazing Anchor -20% • ดาเมจสกิล Flame Dance และ Dragonbreaker Slash +20%' },
+          { num: 4, title: 'Spirit Igniter', desc: 'อัลติโดน → Blazing Soul อยู่นานขึ้น 10 วิ' },
+          { num: 5, title: 'Supremacy', desc: 'หลังเปิด Spiral Sheathe ดาเมจสกิล +17% 10 วิ ระหว่าง Spiral Sheathe รับดาเมจ -80%' },
+          { num: 6, title: 'Absolute Suppression', desc: 'หลังเปิด Spiral Sheathe ความเร็วเคลื่อนที่ +10% และดาเมจไฟ +20% 5 วิ' }
+        ],
+        builds: {
+          early: {
+            label: 'บิลต้นเกม (Early Game)', elem: 'fire',
+            weapon: { name: 'Iron Katana / Pukei Edge II', stats: 'ATK 410 • คริ 5%' },
+            armor: [
+              { slot: 'หัว', name: 'Odogaron Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Odogaron Braces I' }, { slot: 'เอว', name: 'Anja Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
+            ],
+            coreVisage: { name: 'Anjanath', desc: 'เพิ่มดาเมจธาตุไฟ +8% เมื่อโจมตีต่อเนื่อง' },
+            inks: [{ name: 'Ink of Might x2', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%'] }],
+            skills: [{ name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 3, max: 7 }, { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 2, max: 7 }]
+          },
+          mid: {
+            label: 'บิลกลางเกม (Mid Game)', elem: 'fire',
+            weapon: { name: 'Wyvern Blade Fall IV', stats: 'ATK 1080 • ไฟ 520' },
+            armor: [
+              { slot: 'หัว', name: 'Rath Heart Helm IV' }, { slot: 'อก', name: 'Rathalos Mail IV' },
+              { slot: 'แขน', name: 'Odogaron Braces IV' }, { slot: 'เอว', name: 'Anja Coil IV' }, { slot: 'ขา', name: 'Rathalos Greaves IV' }
+            ],
+            coreVisage: { name: 'Rathalos', desc: 'ดาเมจไฟ +12% และเพิ่มความแรงคริติคอลเมื่อฟันจุดอ่อน' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%', '4 ชิ้น: หลังติดคริติคอล Physical damage +12% นาน 60 วิ'] }],
+            skills: [{ name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 }]
+          },
+          endgame: {
+            label: 'บิลเอ็นเกม & Radiant VI (ตามภาพตัวอย่าง)', elem: 'fire',
+            weapon: { name: 'Radiant Rathalos Katana VI', stats: 'ATK 1560 • ไฟ 780' },
+            armor: [
+              { slot: 'หัว', name: 'Radiant Barroth Helm V' }, { slot: 'อก', name: 'King Beetle Thorax VI' },
+              { slot: 'แขน', name: 'Rath Heart Braces V' }, { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' }, { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
+            ],
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว (เฉพาะ Season 0)' },
+            inks: [
+              { name: 'Ink of Might (4/4)', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%', '4 ชิ้น: After landing a critical hit, physical damage +12% for 60s.'] },
+              { name: "Kushala Daora's Tempest (2/2)", color: '#38bdf8', lines: ['1 ชิ้น: Elemental Damage +2% (Season 0 only)', '2 ชิ้น: Elemental Damage +3%, increased to 10% when the monster is suppressed. (Season 0 only)'] }
+            ],
+            skills: [{ name: 'Capacity Boost', th: 'เพิ่มความจุพลังงาน', lv: 7, max: 7 }, { name: 'Radiant Power Surge', th: 'ปลุกพลังเรเดียนท์', lv: 3, max: 3 }, { name: 'Desperation', th: 'แลกเลือดเพิ่มดาเมจ', lv: 1, max: 1 }]
+          }
+        }
+      },
+      {
+        id: 'freya', name: 'Freya', thName: 'Freya (เฟรย่า)',
+        element: 'fire', elemTh: 'ธาตุไฟ', elemClass: 'elem-fire',
+        role: 'Assault / Sub-DPS', weaponType: 'อาวุธเทคนิคไฟ / ระยะไกล',
+        mainTier: 'S', botTier: 'SS',
+        botNote: 'เก่งระดับ SS เมื่อให้บอทคุมในทีม เพราะบอทกดสกิลแปะดีบัฟลดต้านทานธาตุ 15% และอัลติทำบอสล้มให้อัตโนมัติ',
         trait: 'Fire Damage Up — ดาเมจไฟ +10% และเพิ่มความแรงดีบัฟธาตุ',
         gift: 'ของขวัญที่ชอบ: Ember Rose, Fire Opal (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
         summary: 'ตัวละครธาตุไฟที่ขาดไม่ได้ในทีมเมต้า สามารถแปะดีบัฟทำให้มอนสเตอร์รับดาเมจทุกธาตุแรงขึ้น 15% และท่าไม้ตายช่วยทำให้บอสล้มเปิดจังหวะรุมโจมตี',
@@ -1447,164 +1649,49 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Anja Flame Tech I', stats: 'ATK 380 • ไฟ 190 • คริ 0%', icon: '🔥' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'fire',
+            weapon: { name: 'Anja Flame Tech I', stats: 'ATK 380 • ไฟ 190' },
             armor: [
-              { slot: 'หัว', name: 'Anja Helm I' },
-              { slot: 'อก', name: 'Great Jagras Mail I' },
-              { slot: 'แขน', name: 'Anja Vambraces I' },
-              { slot: 'เอว', name: 'Great Jagras Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Anja Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Anja Vambraces I' }, { slot: 'เอว', name: 'Great Jagras Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [
-              { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 3, max: 7 },
-              { name: 'Health Boost', th: 'เพิ่มพลังชีวิต', lv: 2, max: 3 }
-            ],
-            sets: [{ title: 'Anjanath Power (2/4)', lines: ['[ 2-Piece Set ] พลังโจมตีธาตุไฟ +5%'] }],
-            visages: ['Anja Core (CORE)', 'Jagras', 'Fire Orb', 'Ember', 'Vitality']
+            coreVisage: { name: 'Anjanath', desc: 'พลังโจมตีธาตุไฟ +8%' },
+            inks: [{ name: 'Ink of Guidance x2', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%'] }],
+            skills: [{ name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game — แนะนำ)',
-            weapon: { name: 'Brilliant Hippogriff (Fire)', stats: 'ATK 1040 • ไฟ 570 • คริ 0%', icon: '🏹' },
+            label: 'บิลกลางเกม (Mid Game — แนะนำ)', elem: 'fire',
+            weapon: { name: 'Brilliant Hippogriff (Fire)', stats: 'ATK 1040 • ไฟ 570 • คริ 0%' },
             armor: [
-              { slot: 'หัว', name: 'Rath Heart Helm' },
-              { slot: 'อก', name: 'Rathalos Mail' },
-              { slot: 'แขน', name: 'Radiant Kadachi Vambraces' },
-              { slot: 'เอว', name: 'Anja Coil' },
-              { slot: 'ขา', name: 'Radiant Pukei Greaves' }
+              { slot: 'หัว', name: 'Rath Heart Helm' }, { slot: 'อก', name: 'Rathalos Mail' },
+              { slot: 'แขน', name: 'Radiant Kadachi Vambraces' }, { slot: 'เอว', name: 'Anja Coil' }, { slot: 'ขา', name: 'Radiant Pukei Greaves' }
             ],
-            skills: [
-              { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 },
-              { name: 'Bow / Tech Skill Boost', th: 'เพิ่มดาเมจสกิลอาวุธ', lv: 4, max: 4 },
-              { name: 'Hunting Instinct', th: 'สัญชาตญาณนักล่า', lv: 2, max: 3 }
-            ],
-            sets: [{ title: 'Rathalos Flames (2/4)', lines: ['[ 2-Piece Set ] ดาเมจธาตุไฟ +8% และเพิ่มอัตราคริติคอลเมื่อโจมตีจุดอ่อน'] }],
-            visages: ['Rathalos (CORE)', 'Anjanath', 'Pukei', 'Kadachi', 'Rathian']
+            coreVisage: { name: 'Rathalos', desc: 'เสริมดาเมจธาตุไฟ +12% และเพิ่มโบนัสจุดอ่อน' },
+            inks: [{ name: 'Ink of Guidance x4', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%', '4 ชิ้น: หลังกด Ultimate เพิ่มพลังโจมตีให้ทีม +10%'] }],
+            skills: [{ name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 }, { name: 'Bow Skill Boost', th: 'เพิ่มดาเมจสกิล', lv: 4, max: 4 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Radiant Rathalos Blaster VI', stats: 'ATK 1480 • ไฟ 740 • คริ 15%', icon: '🔥' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'fire',
+            weapon: { name: 'Radiant Rathalos Blaster VI', stats: 'ATK 1480 • ไฟ 740' },
             armor: [
-              { slot: 'หัว', name: 'Radiant Rathalos Helm VI' },
-              { slot: 'อก', name: 'Rathalos Mail VI' },
-              { slot: 'แขน', name: 'Rath Heart Braces V' },
-              { slot: 'เอว', name: 'Radiant Anja Coil VI' },
-              { slot: 'ขา', name: 'Kushala Crus VI' }
+              { slot: 'หัว', name: 'Radiant Rathalos Helm VI' }, { slot: 'อก', name: 'Rathalos Mail VI' },
+              { slot: 'แขน', name: 'Rath Heart Braces V' }, { slot: 'เอว', name: 'Radiant Anja Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
             ],
-            skills: [
-              { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 },
-              { name: 'Radiant Power Surge', th: 'ปลุกพลังแร่เรเดียนท์', lv: 3, max: 3 },
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 5, max: 7 }
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว (เฉพาะ Season 0)' },
+            inks: [
+              { name: "Kushala Daora's Tempest x2", color: '#38bdf8', lines: ['2 ชิ้น: ดาเมจธาตุ +3% และเพิ่มเป็น 10% เมื่อมอนสเตอร์กดข่ม'] },
+              { name: 'Ink of Guidance x4', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%', '4 ชิ้น: เร่งเกจอัลติทั้งปาร์ตี้ +15%'] }
             ],
-            sets: [
-              { title: 'Rathalos Sovereign (4/4)', lines: ['[ 2-Piece Set ] ดาเมจไฟ +10%', '[ 4-Piece Set ] หลังติดคริติคอล ดาเมจธาตุไฟ +18% นาน 60 วิ'] },
-              { title: "Kushala Daora's Tempest (2/2)", lines: ['[ 2-Piece Set ] Elemental Damage +3%, เพิ่มเป็น 10% เมื่อมอนติดสถานะ Suppressed'] }
-            ],
-            visages: ['Blazing Sovereign (CORE)', 'Radiant Rath', 'Kojiro', 'Kushala', 'Insight+']
+            skills: [{ name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 }, { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 6, max: 7 }]
           }
         }
       },
       {
-        id: 'midori',
-        name: 'Midori',
-        thName: 'มิโดริ (Midori)',
-        element: 'fire',
-        elemTh: '🔥 ธาตุไฟ',
-        elemClass: 'elem-fire',
-        role: 'Assault (Main Carry)',
-        weaponType: 'ดาบยาว (Long Sword)',
-        emoji: '🗡️',
-        mainTier: 'SS',
-        botTier: 'A',
-        botNote: 'เก่งระดับ SS เมื่อผู้เล่นบังคับเป็นตัวหลักเอง (กดเคาน์เตอร์ Spiral Sheathe และชาร์จ Dragonbreaker Slash ได้แม่นยำ)',
-        trait: 'Fire Damage Up — ดาเมจไฟ +10%',
-        gift: 'ของขวัญที่ชอบ: Crimson Whetstone, Sunlit Tea (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
-        summary: 'สุดยอดนักดาบยาวธาตุไฟสายเบิร์สดาเมจเดี่ยว โดดเด่นเรื่องท่า Spiral Sheathe และท่าชาร์จ Dragonbreaker Slash ที่รุนแรงที่สุดในสายประชิด',
-        skills: [
-          { type: 'โจมตีปกติ', name: 'Crimson Slash Combo', desc: 'ฟันดาบยาวต่อเนื่อง 4 จังหวะ สะสมเกจ Spirit อย่างรวดเร็ว' },
-          { type: 'สกิลใช้งาน', name: 'Spiral Sheathe & Flame Dance', desc: 'เก็บดาบเข้าฝักเพื่อตั้งท่าสวนกลับ หากหลบหรือเคาน์เตอร์สำเร็จจะปลดล็อกท่าฟัน Flame Dance' },
-          { type: 'ท่าไม้ตาย', name: 'Dragonbreaker Slash', desc: 'กระโดดชาร์จฟันผ่าอากาศด้วยเปลวเพลิง สร้างความเสียหายธาตุไฟมหาศาลใส่จุดอ่อนบอส' },
-          { type: 'สกิลติดตัว', name: 'Blazing Soul', desc: 'เมื่อเกจอยู่ในขั้นสีแดง พลังโจมตีไฟและอัตราคริติคอลเพิ่มขึ้นอย่างมาก' }
-        ],
-        insights: [
-          { num: 1, title: 'Flames of Verdict', desc: 'อัลติโดน → มอนรับดาเมจ +25% 15 วิ' },
-          { num: 2, title: 'Everlasting Flames', desc: 'ดาเมจไฟ +20% • อัลติทำให้มอนติด Suppression ได้ → Suppression นานขึ้นอีก 2 วิ' },
-          { num: 3, title: 'Blazing Surge', desc: 'เวลาชาร์จ Dragonbreaker Slash และ Blazing Anchor -20% • ดาเมจสกิล Flame Dance และ Dragonbreaker Slash +20%' },
-          { num: 4, title: 'Spirit Igniter', desc: 'อัลติโดน → Blazing Soul อยู่นานขึ้น 10 วิ' },
-          { num: 5, title: 'Supremacy', desc: 'หลังเปิด Spiral Sheathe ดาเมจสกิล +17% 10 วิ ระหว่าง Spiral Sheathe รับดาเมจ -80%' },
-          { num: 6, title: 'Absolute Suppression', desc: 'หลังเปิด Spiral Sheathe ความเร็วเคลื่อนที่ +10% และดาเมจไฟ +20% 5 วิ' }
-        ],
-        builds: {
-          early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Iron Katana / Pukei Edge II', stats: 'ATK 410 • พิษ/กายภาพ • คริ 5%', icon: '🗡️' },
-            armor: [
-              { slot: 'หัว', name: 'Odogaron Helm I' },
-              { slot: 'อก', name: 'Great Jagras Mail I' },
-              { slot: 'แขน', name: 'Odogaron Braces I' },
-              { slot: 'เอว', name: 'Anja Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
-            ],
-            skills: [
-              { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 3, max: 7 },
-              { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 2, max: 7 }
-            ],
-            sets: [{ title: 'Odogaron Speed (2/4)', lines: ['[ 2-Piece Set ] อัตราคริติคอล +6%'] }],
-            visages: ['Odogaron (CORE)', 'Jagras', 'Anja', 'Crit+', 'Focus']
-          },
-          mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Wyvern Blade "Fall" IV', stats: 'ATK 1080 • ไฟ 520 • คริ 10%', icon: '🗡️' },
-            armor: [
-              { slot: 'หัว', name: 'Rath Heart Helm IV' },
-              { slot: 'อก', name: 'Rathalos Mail IV' },
-              { slot: 'แขน', name: 'Odogaron Braces IV' },
-              { slot: 'เอว', name: 'Anja Coil IV' },
-              { slot: 'ขา', name: 'Rathalos Greaves IV' }
-            ],
-            skills: [
-              { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 },
-              { name: 'Weakness Exploit', th: 'เจาะจุดอ่อนคริติคอล', lv: 3, max: 3 }
-            ],
-            sets: [{ title: 'Rathalos Flames (4/4)', lines: ['[ 2-Piece Set ] ดาเมจไฟ +8%', '[ 4-Piece Set ] ฟันจุดอ่อนติดคริติคอลแรงขึ้น 15%'] }],
-            visages: ['Crimson Counter (CORE)', 'Rathalos', 'Anja', 'Odogaron', 'Kojiro']
-          },
-          endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Radiant Rathalos Katana VI', stats: 'ATK 1560 • ไฟ 780 • คริ 20%', icon: '🗡️' },
-            armor: [
-              { slot: 'หัว', name: 'Radiant Barroth Helm V' },
-              { slot: 'อก', name: 'King Beetle Thorax VI' },
-              { slot: 'แขน', name: 'Rath Heart Braces V' },
-              { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' },
-              { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
-            ],
-            skills: [
-              { name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 },
-              { name: 'Radiant Power Surge', th: 'ปลุกพลังแร่เรเดียนท์', lv: 3, max: 3 },
-              { name: 'Desperation', th: 'แลกเลือดเพิ่มพลังโจมตี', lv: 1, max: 1 }
-            ],
-            sets: [
-              { title: 'Ink of Might (4/4)', lines: ['[ 2-Piece Set ] Physical damage +5%', '[ 4-Piece Set ] หลังติดคริติคอล Physical damage +12% นาน 60 วิ'] },
-              { title: "Kushala Daora's Tempest (2/2)", lines: ['[ 2-Piece Set ] Elemental Damage +3%, เพิ่มเป็น 10% เมื่อมอนติด Suppressed'] }
-            ],
-            visages: ['Crimson Counter (CORE)', 'Kojiro', 'Ink Might', 'Rath Heart', 'Kushala']
-          }
-        }
-      },
-      {
-        id: 'stylia',
-        name: 'Stylia',
-        thName: 'สไตเลีย (Stylia)',
-        element: 'ice',
-        elemTh: '❄️ ธาตุน้ำแข็ง',
-        elemClass: 'elem-ice',
-        role: 'Assault (Main Carry)',
-        weaponType: 'ดาบคู่น้ำแข็ง (Frost Dual Blades)',
-        emoji: '❄️',
-        mainTier: 'SS',
-        botTier: 'S',
-        botNote: 'เก่งมากทั้งตัวหลักและบอท เพราะรัวคอมโบธาตุน้ำแข็งเร็วมากและเบิร์สช่วงบอสล้มได้รุนแรง',
+        id: 'stylia', name: 'Stylia', thName: 'Stylia (สไตเลีย)',
+        element: 'ice', elemTh: 'ธาตุน้ำแข็ง', elemClass: 'elem-ice',
+        role: 'Assault (Main Carry)', weaponType: 'ดาบคู่ (Dual Blades)',
+        mainTier: 'SS', botTier: 'S',
+        botNote: 'ตัวทำดาเมจธาตุน้ำแข็งอันดับ 1 เก่งทั้งบังคับเองและให้บอทเล่น รัวคอมโบน้ำแข็งเร็วมาก',
         trait: 'Ice Damage Up — ดาเมจน้ำแข็ง +10% และเพิ่มความแรงคริเมื่อมอนติดสถานะผิดปกติ',
         gift: 'ของขวัญที่ชอบ: Frost Crystal, Glacier Lily (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
         summary: 'ตัวทำดาเมจธาตุน้ำแข็งอันดับ 1 ของเมต้า เชี่ยวชาญการสะสมสถานะเยือกแข็งและระเบิดดาเมจคริติคอลใส่จุดอ่อนมอนสเตอร์',
@@ -1624,159 +1711,104 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Frost Dual Daggers II', stats: 'ATK 395 • น้ำแข็ง 180 • คริ 5%', icon: '❄️' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'ice',
+            weapon: { name: 'Frost Dual Daggers II', stats: 'ATK 395 • น้ำแข็ง 180' },
             armor: [
-              { slot: 'หัว', name: 'Odogaron Helm I' },
-              { slot: 'อก', name: 'Great Jagras Mail I' },
-              { slot: 'แขน', name: 'Odogaron Braces I' },
-              { slot: 'เอว', name: 'Great Jagras Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Odogaron Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Odogaron Braces I' }, { slot: 'เอว', name: 'Great Jagras Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [
-              { name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 3, max: 7 },
-              { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 3, max: 7 }
-            ],
-            sets: [{ title: 'Odogaron Speed (2/4)', lines: ['[ 2-Piece Set ] อัตราคริติคอล +6%'] }],
-            visages: ['Odogaron (CORE)', 'Frost Orb', 'Jagras', 'Crit+', 'Swift']
+            coreVisage: { name: 'Odogaron', desc: 'เพิ่มอัตราคริติคอล +8%' },
+            inks: [{ name: 'Ink of Might x2', color: '#dc2626', lines: ['2 ชิ้น: ดาเมจกายภาพ +5%'] }],
+            skills: [{ name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Legiana Twin Blades IV', stats: 'ATK 1020 • น้ำแข็ง 560 • คริ 12%', icon: '❄️' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'ice',
+            weapon: { name: 'Legiana Twin Blades IV', stats: 'ATK 1020 • น้ำแข็ง 560' },
             armor: [
-              { slot: 'หัว', name: 'Legiana Helm IV' },
-              { slot: 'อก', name: 'Legiana Mail IV' },
-              { slot: 'แขน', name: 'Odogaron Braces IV' },
-              { slot: 'เอว', name: 'Legiana Coil IV' },
-              { slot: 'ขา', name: 'Odogaron Greaves IV' }
+              { slot: 'หัว', name: 'Legiana Helm IV' }, { slot: 'อก', name: 'Legiana Mail IV' },
+              { slot: 'แขน', name: 'Odogaron Braces IV' }, { slot: 'เอว', name: 'Legiana Coil IV' }, { slot: 'ขา', name: 'Odogaron Greaves IV' }
             ],
-            skills: [
-              { name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 7, max: 7 },
-              { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 5, max: 7 }
-            ],
-            sets: [{ title: 'Legiana Grace (4/4)', lines: ['[ 2-Piece Set ] ดาเมจน้ำแข็ง +10%', '[ 4-Piece Set ] เพิ่มความแรงคริธาตุน้ำแข็ง 20%'] }],
-            visages: ['Frozen Mirror (CORE)', 'Legiana', 'Odogaron', 'Ro', 'Crit+']
+            coreVisage: { name: 'Legiana', desc: 'ดาเมจธาตุน้ำแข็ง +12% และเพิ่มความแรงคริติคอล' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['2 ชิ้น: ดาเมจกายภาพ +5%', '4 ชิ้น: หลังติดคริติคอล ดาเมจ +12%'] }],
+            skills: [{ name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 7, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Kushala / Radiant Frost Blades VI', stats: 'ATK 1510 • น้ำแข็ง 790 • คริ 22%', icon: '❄️' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'ice',
+            weapon: { name: 'Kushala Frost Blades VI', stats: 'ATK 1510 • น้ำแข็ง 790' },
             armor: [
-              { slot: 'หัว', name: 'Legiana Helm VI' },
-              { slot: 'อก', name: 'Kushala Cista VI' },
-              { slot: 'แขน', name: 'Radiant Odogaron Braces VI' },
-              { slot: 'เอว', name: 'Kushala Cocoon VI' },
-              { slot: 'ขา', name: 'Radiant Diablos Greaves VI' }
+              { slot: 'หัว', name: 'Legiana Helm VI' }, { slot: 'อก', name: 'Kushala Cista VI' },
+              { slot: 'แขน', name: 'Radiant Odogaron Braces VI' }, { slot: 'เอว', name: 'Kushala Cocoon VI' }, { slot: 'ขา', name: 'Radiant Diablos Greaves VI' }
             ],
-            skills: [
-              { name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 7, max: 7 },
-              { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 7, max: 7 },
-              { name: 'Radiant Power Surge', th: 'ปลุกพลังแร่เรเดียนท์', lv: 3, max: 3 }
-            ],
-            sets: [
-              { title: "Kushala Daora's Tempest (2/2)", lines: ['[ 2-Piece Set ] Elemental Damage +3%, เพิ่มเป็น 10% เมื่อมอนติด Suppressed'] },
-              { title: 'Legiana Sovereign (2/4)', lines: ['[ 2-Piece Set ] Ice Damage +12%'] }
-            ],
-            visages: ['Frozen Mirror (CORE)', 'Kushala', 'Legiana', 'Ro', 'Ink Might']
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว (เฉพาะ Season 0)' },
+            inks: [{ name: "Kushala Daora's Tempest x2", color: '#38bdf8', lines: ['2 ชิ้น: ดาเมจธาตุ +3% และเพิ่มเป็น 10% เมื่อมอนสเตอร์กดข่ม'] }],
+            skills: [{ name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 7, max: 7 }, { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 7, max: 7 }]
           }
         }
       },
       {
-        id: 'arkaya',
-        name: 'Arkaya',
-        thName: 'อาร์คาย่า (Arkaya)',
-        element: 'dragon',
-        elemTh: '🟣 ธาตุมังกร',
-        elemClass: 'elem-dragon',
-        role: 'Support (Shield & Crit)',
-        weaponType: 'หอก (Lance)',
-        emoji: '🛡️',
-        mainTier: 'A',
-        botTier: 'SS',
-        botNote: 'ตัวซัพพอร์ตที่เก่งที่สุดเมื่อให้บอทคุมในทีม เพราะบอทตั้งโล่และแจกเกราะป้องกันให้ทั้งปาร์ตี้ได้แม่นยำไม่พลาด',
-        trait: 'Defense & Shield Boost — เพิ่มความหนาโล่ +15% และเพิ่มอัตราคริติคอลให้เพื่อนที่มีโล่',
-        gift: 'ของขวัญที่ชอบ: Dragonite Ore, Royal Crest (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
-        summary: 'ตัวซัพพอร์ตสายป้องกันอันดับ 1 กางโล่หนาให้ทั้งทีมพร้อมเพิ่มค่าคริติคอล (Affinity) ช่วยให้ผ่านบอสยากๆ ได้อย่างมั่นคง',
+        id: 'rhodes', name: 'Rhodes', thName: 'Rhodes (โรดส์)',
+        element: 'ice', elemTh: 'ธาตุน้ำแข็ง', elemClass: 'elem-ice',
+        role: 'Assault / Stun', weaponType: 'ค้อน (Hammer)',
+        mainTier: 'S', botTier: 'S',
+        botNote: 'ทุบส่วนหัวสะสมค่ามึนงง (Stun) ได้ไวมาก ช่วยเปิดจังหวะให้ Stylia หรือตัวหลักในทีมรุมทำดาเมจ',
+        trait: 'Slugger & Ice Boost — เพิ่มพลังทุบมึนงง +20% และดาเมจน้ำแข็ง +10%',
+        gift: 'ของขวัญที่ชอบ: Rime Iron, Mountain Mead (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
+        summary: 'นักรบค้อนธาตุน้ำแข็งสายทุบมึนงง (Stun) เชี่ยวชาญการชาร์จค้อนกระแทกส่วนหัวมอนสเตอร์ให้ล้มลงกับพื้นบ่อยครั้ง',
         skills: [
-          { type: 'โจมตีปกติ', name: 'Dragon Thrust', desc: 'แทงหอกธาตุมังกรแม่นยำ สะสมค่า Resolve ทุกครั้งที่โจมตีหรือตั้งโล่' },
-          { type: 'สกิลใช้งาน', name: 'Aegis Bastion', desc: 'กางโล่พลังงานมังกรให้สมาชิกทุกคนในทีม (ความหนาของโล่คิดตามค่า DEF ของ Arkaya)' },
-          { type: 'ท่าไม้ตาย', name: 'Draconic Sanctuary', desc: 'ปักหอกสร้างเขตแดนศักดิ์สิทธิ์ รีเฟรชโล่ทั้งทีมและเพิ่มอัตราคริติคอล (Affinity) 20%' },
-          { type: 'สกิลติดตัว', name: 'Unbreakable Vow', desc: 'ตราบใดที่ตัวละครยังมีโล่ป้องกันอยู่ ความเสียหายทั้งหมดที่ทำได้จะเพิ่มขึ้น 15%' }
+          { type: 'โจมตีปกติ', name: 'Glacier Smash', desc: 'เหวี่ยงค้อนน้ำแข็งฟาดต่อเนื่อง สะสมค่า Stun สูงเมื่อโดนส่วนหัว' },
+          { type: 'สกิลใช้งาน', name: 'Avalanche Impact', desc: 'กระโดดหมุนตัวทุบพื้นสร้างคลื่นน้ำแข็งกระแทกบอสเสียหลัก' },
+          { type: 'ท่าไม้ตาย', name: 'Permafrost Crater', desc: 'ชาร์จค้อนยักษ์ทุบเต็มแรง ทำให้มอนสเตอร์ติดสถานะ Stun ทันที' },
+          { type: 'สกิลติดตัว', name: 'Heavy Breaker', desc: 'เพิ่มความเสียหาย 20% เมื่อโจมตีบริเวณส่วนหัวของมอนสเตอร์' }
         ],
         insights: [
-          { num: 1, title: 'Sovereign Aegis', desc: 'ความหนาของโล่ทั้งทีม +25% และป้องกันสถานะกระเด็น' },
-          { num: 2, title: 'Dragon Guardian', desc: 'พลังป้องกัน (DEF) +20% • เพิ่มดาเมจธาตุมังกร +15%' },
-          { num: 3, title: 'Sanctuary Oath', desc: 'เลเวลสกิล Aegis Bastion และ Draconic Sanctuary +3' },
-          { num: 4, title: 'Resolve Surge', desc: 'ฟื้นฟูค่า Resolve และพลังงานไม้ตายเร็วขึ้น 20%' },
-          { num: 5, title: 'Bastion Master', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
-          { num: 6, title: 'Immortal Bulwark', desc: 'สมาชิกที่มีโล่ป้องกันจะได้รับความแรงคริติคอลเพิ่มอีก +25%' }
+          { num: 1, title: 'Concussive Blow', desc: 'สะสมค่ามึนงง (Stun) แรงขึ้น +25%' },
+          { num: 2, title: 'Frost Hammer', desc: 'ดาเมจน้ำแข็ง +20% • ลดเวลาชาร์จค้อนลง 15%' },
+          { num: 3, title: 'Crater Mastery', desc: 'เลเวลสกิล Avalanche Impact และ Permafrost Crater +3' },
+          { num: 4, title: 'Shatter Guard', desc: 'ขณะชาร์จค้อนได้รับดาเมจลดลง 30% และไม่กระเด็น' },
+          { num: 5, title: 'Titan Strength', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
+          { num: 6, title: 'Glacial Rupture', desc: 'มอนสเตอร์ที่ติด Stun จะรับดาเมจจากทั้งทีมแรงขึ้น +20%' }
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Barroth Lance II', stats: 'ATK 370 • DEF +25 • คริ 0%', icon: '🛡️' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'ice',
+            weapon: { name: 'Iron Hammer II', stats: 'ATK 430 • Stun +' },
             armor: [
-              { slot: 'หัว', name: 'Barroth Helm I' },
-              { slot: 'อก', name: 'Barroth Mail I' },
-              { slot: 'แขน', name: 'Barroth Vambraces I' },
-              { slot: 'เอว', name: 'Barroth Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Barroth Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Barroth Vambraces I' }, { slot: 'เอว', name: 'Great Jagras Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [
-              { name: 'Defense Boost', th: 'เพิ่มพลังป้องกัน', lv: 4, max: 7 },
-              { name: 'Guard Technique', th: 'เทคนิคตั้งโล่', lv: 2, max: 5 }
-            ],
-            sets: [{ title: 'Barroth Wall (4/4)', lines: ['[ 4-Piece Set ] พลังป้องกัน +15%'] }],
-            visages: ['Barroth (CORE)', 'Guard+', 'Vitality', 'Iron Skin', 'Nailu']
+            coreVisage: { name: 'Barroth', desc: 'เพิ่มค่า Stun และพลังป้องกัน' },
+            inks: [{ name: 'Ink of Might x2', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%'] }],
+            skills: [{ name: 'Slugger', th: 'เพิ่มพลังทุบมึนงง', lv: 2, max: 3 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Dragonbone Lance IV', stats: 'ATK 950 • มังกร 420 • DEF +50', icon: '🛡️' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'ice',
+            weapon: { name: 'Legiana Hammer IV', stats: 'ATK 1090 • น้ำแข็ง 510' },
             armor: [
-              { slot: 'หัว', name: 'Barroth Helm IV' },
-              { slot: 'อก', name: 'Rathian Mail IV' },
-              { slot: 'แขน', name: 'Barroth Braces IV' },
-              { slot: 'เอว', name: 'Rathian Coil IV' },
-              { slot: 'ขา', name: 'Ingot Greaves IV' }
+              { slot: 'หัว', name: 'Legiana Helm IV' }, { slot: 'อก', name: 'Barroth Mail IV' },
+              { slot: 'แขน', name: 'Legiana Braces IV' }, { slot: 'เอว', name: 'Barroth Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
             ],
-            skills: [
-              { name: 'Defense Boost', th: 'เพิ่มพลังป้องกัน', lv: 7, max: 7 },
-              { name: 'Guard Technique', th: 'เทคนิคตั้งโล่', lv: 4, max: 5 }
-            ],
-            sets: [{ title: 'Fortress Guard (2/2)', lines: ['[ 2-Piece Set ] ประสิทธิภาพโล่ป้องกันทั้งทีม +20%'] }],
-            visages: ['Sovereign Shield (CORE)', 'Barroth', 'Rathian', 'Nailu', 'Guard+']
+            coreVisage: { name: 'Legiana', desc: 'ดาเมจน้ำแข็ง +12%' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['4 ชิ้น: หลังติดคริติคอล ดาเมจกายภาพ +12%'] }],
+            skills: [{ name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 6, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Nergigante / Elder Lance VI', stats: 'ATK 1420 • มังกร 680 • DEF +90', icon: '🛡️' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'ice',
+            weapon: { name: 'Radiant Frost Crusher VI', stats: 'ATK 1590 • น้ำแข็ง 750' },
             armor: [
-              { slot: 'หัว', name: 'Radiant Barroth Helm VI' },
-              { slot: 'อก', name: 'Radiant Barroth Mail VI' },
-              { slot: 'แขน', name: 'Nergigante Vambraces VI' },
-              { slot: 'เอว', name: 'Radiant Diablos Coil VI' },
-              { slot: 'ขา', name: 'Ingot Greaves VI' }
+              { slot: 'หัว', name: 'Radiant Barroth Helm V' }, { slot: 'อก', name: 'Kushala Cista VI' },
+              { slot: 'แขน', name: 'Rath Heart Braces V' }, { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' }, { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
             ],
-            skills: [
-              { name: 'Defense Boost', th: 'เพิ่มพลังป้องกัน', lv: 7, max: 7 },
-              { name: 'Guard Technique', th: 'เทคนิคตั้งโล่', lv: 5, max: 5 },
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 5, max: 7 }
-            ],
-            sets: [{ title: 'Radiant Bastion (4/4)', lines: ['[ 4-Piece Set ] พลังป้องกัน +25% และเพิ่มอัตราคริให้เพื่อนที่มีโล่ +15%'] }],
-            visages: ['Sovereign Shield (CORE)', 'Nailu', 'Radiant Barroth', 'Nergigante', 'Insight+']
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว' },
+            inks: [{ name: 'Ink of Might (4/4)', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%', '4 ชิ้น: หลังติดคริติคอล Physical damage +12% นาน 60 วิ'] }],
+            skills: [{ name: 'Ice Damage Up', th: 'เสริมดาเมจธาตุน้ำแข็ง', lv: 7, max: 7 }, { name: 'Slugger', th: 'เพิ่มพลังทุบมึนงง', lv: 3, max: 3 }]
           }
         }
       },
       {
-        id: 'haze',
-        name: 'Haze',
-        thName: 'เฮซ (Haze)',
-        element: 'thunder',
-        elemTh: '⚡ ธาตุสายฟ้า',
-        elemClass: 'elem-thunder',
-        role: 'Support (Energy & Crit)',
-        weaponType: 'ดาบคู่ (Dual Blades)',
-        emoji: '⚡',
-        mainTier: 'A',
-        botTier: 'SS',
+        id: 'haze', name: 'Haze', thName: 'Haze (เฮซ)',
+        element: 'thunder', elemTh: 'ธาตุสายฟ้า', elemClass: 'elem-thunder',
+        role: 'Support (เร่งอัลติ/คริ)', weaponType: 'ดาบคู่ (Dual Blades)',
+        mainTier: 'A', botTier: 'SS',
         botNote: 'สุดยอดตัวบัฟสายฟรี (แลกในร้านค้ากิลด์) เมื่อให้บอทคุมจะคอยเร่งเกจท่าไม้ตายและเพิ่มอัตราคริให้ทีมตลอดเวลา',
         trait: 'Energy Recharge — ฟื้นฟูพลังงานสกิลทั้งทีม +12%',
         gift: 'ของขวัญที่ชอบ: Thunder Sac, Guild Medallion (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
@@ -1797,70 +1829,48 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Kadachi Claws II', stats: 'ATK 385 • สายฟ้า 190 • คริ 5%', icon: '⚡' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'thunder',
+            weapon: { name: 'Kadachi Claws II', stats: 'ATK 385 • สายฟ้า 190' },
             armor: [
-              { slot: 'หัว', name: 'Kadachi Helm I' },
-              { slot: 'อก', name: 'Rathian Mail I' },
-              { slot: 'แขน', name: 'Kadachi Vambraces I' },
-              { slot: 'เอว', name: 'Rathian Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Kadachi Helm I' }, { slot: 'อก', name: 'Rathian Mail I' },
+              { slot: 'แขน', name: 'Kadachi Vambraces I' }, { slot: 'เอว', name: 'Rathian Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 3, max: 7 },
-              { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 2, max: 7 }
-            ],
-            sets: [{ title: 'Kadachi Spark (2/4)', lines: ['[ 2-Piece Set ] ความเร็วฟื้นฟูพลังงาน +10%'] }],
-            visages: ['Kadachi (CORE)', 'Insight+', 'Rathian', 'Pheasant', 'Swift']
+            coreVisage: { name: 'Tobi-Kadachi', desc: 'เร่งความเร็วฟื้นฟูพลังงาน +10%' },
+            inks: [{ name: 'Ink of Guidance x2', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%'] }],
+            skills: [{ name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Kadachi Claws IV', stats: 'ATK 980 • สายฟ้า 480 • คริ 10%', icon: '⚡' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'thunder',
+            weapon: { name: 'Kadachi Claws IV', stats: 'ATK 980 • สายฟ้า 480' },
             armor: [
-              { slot: 'หัว', name: 'Kadachi Helm IV' },
-              { slot: 'อก', name: 'Tzitzi Mail IV' },
-              { slot: 'แขน', name: 'Tzitzi Vambraces IV' },
-              { slot: 'เอว', name: 'Rathian Coil IV' },
-              { slot: 'ขา', name: 'Ingot Greaves IV' }
+              { slot: 'หัว', name: 'Kadachi Helm IV' }, { slot: 'อก', name: 'Tzitzi Mail IV' },
+              { slot: 'แขน', name: 'Tzitzi Vambraces IV' }, { slot: 'เอว', name: 'Rathian Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
             ],
-            skills: [
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 6, max: 7 },
-              { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 4, max: 7 }
-            ],
-            sets: [{ title: 'Storm Support (2/2)', lines: ['[ 2-Piece Set ] เมื่อกดใช้ท่าไม้ตาย เพิ่มพลังโจมตีให้เพื่อนร่วมทีม +12%'] }],
-            visages: ['Lightning Baton (CORE)', 'Pheasant', 'Kadachi', 'Tzitzi', 'Insight+']
+            coreVisage: { name: 'Tzitzi-Ya-Ku', desc: 'เพิ่มดาเมจสายฟ้า +10% และเร่งเกจสกิล' },
+            inks: [{ name: 'Ink of Guidance x4', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%', '4 ชิ้น: เพิ่มพลังโจมตีให้ทีมหลังกดอัลติ'] }],
+            skills: [{ name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 6, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Radiant Kadachi Claws VI', stats: 'ATK 1410 • สายฟ้า 710 • คริ 18%', icon: '⚡' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'thunder',
+            weapon: { name: 'Radiant Kadachi Claws VI', stats: 'ATK 1410 • สายฟ้า 710' },
             armor: [
-              { slot: 'หัว', name: 'Radiant Kadachi Helm VI' },
-              { slot: 'อก', name: 'Radiant Girros Mail VI' },
-              { slot: 'แขน', name: 'Tzitzi Vambraces VI' },
-              { slot: 'เอว', name: 'Radiant Tzitzi Coil VI' },
-              { slot: 'ขา', name: 'Ingot Greaves VI' }
+              { slot: 'หัว', name: 'Kadachi Helm VI' }, { slot: 'อก', name: 'Lumu Mail VI' },
+              { slot: 'แขน', name: 'Girros Vambraces VI' }, { slot: 'เอว', name: 'Radiant Girros Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
             ],
-            skills: [
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 7, max: 7 },
-              { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 7, max: 7 }
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว' },
+            inks: [
+              { name: 'Ink of Thunder x4 (อัสนี)', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%', '4 ชิ้น: หลังทำดาเมจใส่มอนสเตอร์ ดาเมจสายฟ้า +5% นาน 12 วินาที (สูงสุด 5 ชั้น)'] },
+              { name: 'Ink of Guidance x4 (นำทาง)', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%'] }
             ],
-            sets: [{ title: 'Radiant Storm (4/4)', lines: ['[ 4-Piece Set ] เร่งเกจอัลติทั้งทีม +20% และเพิ่มดาเมจคริติคอลธาตุ +15%'] }],
-            visages: ['Lightning Baton (CORE)', 'Pheasant', 'Radiant Kadachi', 'Tzitzi', 'Insight+']
+            skills: [{ name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 7, max: 7 }, { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 7, max: 7 }]
           }
         }
       },
       {
-        id: 'luka',
-        name: 'Luka',
-        thName: 'ลูก้า (Luka)',
-        element: 'thunder',
-        elemTh: '⚡ ธาตุสายฟ้า',
-        elemClass: 'elem-thunder',
-        role: 'Assault (Ranged Pierce)',
-        weaponType: 'ธนู (Bow)',
-        emoji: '🏹',
-        mainTier: 'S',
-        botTier: 'S',
+        id: 'luka', name: 'Luka', thName: 'Luka (ลูก้า)',
+        element: 'thunder', elemTh: 'ธาตุสายฟ้า', elemClass: 'elem-thunder',
+        role: 'Assault (ยิงเจาะเกราะ)', weaponType: 'ธนู (Bow)',
+        mainTier: 'S', botTier: 'S',
         botNote: 'ตัวสายฟรีที่เก่งทั้งบังคับเองและให้บอทเล่น ยิงทะลุลำตัวบอสทำลายชิ้นส่วนไวและรักษาระยะปลอดภัย',
         trait: 'Piercing Strike — เพิ่มความแรงลูกธนูเจาะเกราะ +15%',
         gift: 'ของขวัญที่ชอบ: Electro Sac, Hawk Feather (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
@@ -1881,71 +1891,107 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Pulsar Bow II', stats: 'ATK 390 • สายฟ้า 210 • คริ 5%', icon: '🏹' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'thunder',
+            weapon: { name: 'Pulsar Bow II', stats: 'ATK 390 • สายฟ้า 210' },
             armor: [
-              { slot: 'หัว', name: 'Kadachi Helm I' },
-              { slot: 'อก', name: 'Great Jagras Mail I' },
-              { slot: 'แขน', name: 'Kadachi Vambraces I' },
-              { slot: 'เอว', name: 'Odogaron Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Kadachi Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Kadachi Vambraces I' }, { slot: 'เอว', name: 'Odogaron Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [
-              { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 3, max: 7 },
-              { name: 'Piercing Strike', th: 'ยิงทะลุเจาะเกราะ', lv: 2, max: 6 }
-            ],
-            sets: [{ title: 'Kadachi Spark (2/4)', lines: ['[ 2-Piece Set ] ดาเมจสายฟ้า +8%'] }],
-            visages: ['Kadachi (CORE)', 'Pipa', 'Pierce+', 'Odogaron', 'Focus']
+            coreVisage: { name: 'Tobi-Kadachi', desc: 'ดาเมจสายฟ้า +8%' },
+            inks: [{ name: 'Ink of Thunder x2', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%'] }],
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Kadachi Strikebow IV', stats: 'ATK 780 • สายฟ้า 390 • คริ 3%', icon: '🏹' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'thunder',
+            weapon: { name: 'Kadachi Strikebow IV', stats: 'ATK 780 • สายฟ้า 390' },
             armor: [
-              { slot: 'หัว', name: 'Kadachi Helm IV' },
-              { slot: 'อก', name: 'Tzitzi Mail IV' },
-              { slot: 'แขน', name: 'Tzitzi Vambraces IV' },
-              { slot: 'เอว', name: 'Odogaron Coil IV' },
-              { slot: 'ขา', name: 'Ingot Greaves IV' }
+              { slot: 'หัว', name: 'Kadachi Helm IV' }, { slot: 'อก', name: 'Tzitzi Mail IV' },
+              { slot: 'แขน', name: 'Tzitzi Vambraces IV' }, { slot: 'เอว', name: 'Odogaron Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
             ],
-            skills: [
-              { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 5, max: 7 },
-              { name: 'Piercing Strike', th: 'ยิงทะลุเจาะเกราะ', lv: 4, max: 6 }
-            ],
-            sets: [{ title: 'Tzitzi Flash (2/4)', lines: ['[ 2-Piece Set ] เพิ่มดาเมจธาตุสายฟ้า +10%'] }],
-            visages: ['Piercing Bolt (CORE)', 'Pipa', 'Kadachi', 'Tzitzi', 'Odogaron']
+            coreVisage: { name: 'Tzitzi-Ya-Ku', desc: 'ดาเมจสายฟ้า +10%' },
+            inks: [{ name: 'Ink of Thunder x4', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%', '4 ชิ้น: สะสมดาเมจสายฟ้าสูงสุด 5 ชั้น'] }],
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 5, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม Radiant (ตามภาพตัวอย่าง VI)',
-            weapon: { name: 'Radiant Kadachi Strikebow VI', stats: 'ATK 997 • สายฟ้า 498 • คริ 3%', icon: '🏹' },
+            label: 'บิลเอ็นเกม Radiant VI (ตามภาพตัวอย่าง)', elem: 'thunder',
+            weapon: { name: 'Radiant Kadachi Strikebow VI', stats: 'ATK 997 • สายฟ้า 498 • คริ 3%' },
             armor: [
-              { slot: 'หัว', name: 'Kadachi Helm VI' },
-              { slot: 'อก', name: 'Radiant Girros Mail VI' },
-              { slot: 'แขน', name: 'Tzitzi Vambraces VI' },
-              { slot: 'เอว', name: 'Radiant Tzitzi Coil VI' },
-              { slot: 'ขา', name: 'Ingot Greaves VI' }
+              { slot: 'หัว', name: 'Kadachi Helm VI' }, { slot: 'อก', name: 'Radiant Girros Mail VI' },
+              { slot: 'แขน', name: 'Tzitzi Vambraces VI' }, { slot: 'เอว', name: 'Radiant Tzitzi Coil VI' }, { slot: 'ขา', name: 'Ingot Greaves VI' }
             ],
-            skills: [
-              { name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 7, max: 7 },
-              { name: 'Piercing Strike', th: 'ยิงทะลุเจาะเกราะ', lv: 6, max: 6 },
-              { name: 'Iron Skin', th: 'ผิวเหล็ก', lv: 1, max: 3 }
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว (เฉพาะ Season 0)' },
+            inks: [
+              { name: 'Ink of Thunder x4 (อัสนี)', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%', '4 ชิ้น: หลังทำดาเมจใส่มอนสเตอร์ ดาเมจสายฟ้า +5% นาน 12 วินาที (สูงสุด 5 ชั้น)'] },
+              { name: "Kushala Daora's Tempest x2", color: '#38bdf8', lines: ['2 ชิ้น: ดาเมจธาตุ +3% และเพิ่มเป็น 10% เมื่อมอนสเตอร์กดข่ม'] }
             ],
-            sets: [{ title: 'Radiant Thunder Arc (4/4)', lines: ['[ 2-Piece Set ] ดาเมจสายฟ้า +12%', '[ 4-Piece Set ] ลูกธนูยิงทะลุสร้างความเสียหายธาตุสายฟ้าแรงขึ้น +20%'] }],
-            visages: ['Piercing Bolt (CORE)', 'Pipa', 'Radiant Kadachi', 'Radiant Tzitzi', 'Girros']
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 7, max: 7 }, { name: 'Piercing Strike', th: 'ยิงทะลุเจาะเกราะ', lv: 6, max: 6 }]
           }
         }
       },
       {
-        id: 'pepper',
-        name: 'Pepper',
-        thName: 'เปปเปอร์ (Pepper)',
-        element: 'water',
-        elemTh: '💧 ธาตุน้ำ',
-        elemClass: 'elem-water',
-        role: 'Disruptor (Paralysis & Water)',
-        weaponType: 'ปืนหนัก (Heavy Bowgun)',
-        emoji: '💧',
-        mainTier: 'S',
-        botTier: 'S',
+        id: 'luxheart', name: 'Luxheart', thName: 'Luxheart (ลักซ์ฮาร์ต)',
+        element: 'thunder', elemTh: 'ธาตุสายฟ้า', elemClass: 'elem-thunder',
+        role: 'Disruptor', weaponType: 'ดาบใหญ่ (Great Sword)',
+        mainTier: 'A', botTier: 'A',
+        botNote: 'ตัวสายฟรีปลดล็อกในเกม ใช้ดาบใหญ่สายฟ้าฟันทำลายชิ้นส่วนและขัดจังหวะบอสได้ดีในช่วงต้น–กลางเกม',
+        trait: 'Part-Breaker & Thunder — เพิ่มพลังทำลายชิ้นส่วน +15% และดาเมจสายฟ้า +10%',
+        gift: 'ของขวัญที่ชอบ: Volt Crystal, Knight Medal (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
+        summary: 'นักรบดาบใหญ่ธาตุสายฟ้าสายฟรี โดดเด่นเรื่องการฟันทำลายชิ้นส่วนเกราะมอนสเตอร์และการตั้งรับด้วยดาบใหญ่',
+        skills: [
+          { type: 'โจมตีปกติ', name: 'Thunder Cleave', desc: 'ฟันดาบใหญ่สายฟ้าหนักหน่วง ทำลายเกราะและชิ้นส่วนมอนสเตอร์' },
+          { type: 'สกิลใช้งาน', name: 'Arc Guard & Slash', desc: 'ยกดาบใหญ่กันการโจมตีแล้วสวนกลับด้วยคลื่นสายฟ้า' },
+          { type: 'ท่าไม้ตาย', name: 'Stormbreaker Judgment', desc: 'ชาร์จดาบใหญ่สายฟ้าฟาดลงพื้น สร้างความเสียหายวงกว้าง' },
+          { type: 'สกิลติดตัว', name: 'Resolute Heart', desc: 'ลดความเสียหายที่ได้รับลง 15% ขณะกำลังชาร์จโจมตี' }
+        ],
+        insights: [
+          { num: 1, title: 'Breaker Edge', desc: 'ทำลายชิ้นส่วนมอนสเตอร์แรงขึ้น +20%' },
+          { num: 2, title: 'Thunder Blade', desc: 'ดาเมจสายฟ้า +20%' },
+          { num: 3, title: 'Judgment Mastery', desc: 'เลเวลสกิล Arc Guard และ Stormbreaker Judgment +3' },
+          { num: 4, title: 'Iron Will', desc: 'ต้านทานการกระเด็นระหว่างชาร์จโจมตี' },
+          { num: 5, title: 'Valiant Slash', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
+          { num: 6, title: 'Lightning Cleaver', desc: 'ฟันโดนส่วนที่แตกแล้วสร้างดาเมจสายฟ้าเพิ่มอีก +25%' }
+        ],
+        builds: {
+          early: {
+            label: 'บิลต้นเกม (Early Game)', elem: 'thunder',
+            weapon: { name: 'Buster Sword / Kadachi GS II', stats: 'ATK 435 • สายฟ้า 180' },
+            armor: [
+              { slot: 'หัว', name: 'Barroth Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Kadachi Vambraces I' }, { slot: 'เอว', name: 'Barroth Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
+            ],
+            coreVisage: { name: 'Barroth', desc: 'เพิ่มพลังป้องกันและทำลายชิ้นส่วน' },
+            inks: [{ name: 'Ink of Thunder x2', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%'] }],
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 3, max: 7 }]
+          },
+          mid: {
+            label: 'บิลกลางเกม (Mid Game)', elem: 'thunder',
+            weapon: { name: 'Kadachi Great Sword IV', stats: 'ATK 1070 • สายฟ้า 490' },
+            armor: [
+              { slot: 'หัว', name: 'Kadachi Helm IV' }, { slot: 'อก', name: 'Girros Mail IV' },
+              { slot: 'แขน', name: 'Tzitzi Vambraces IV' }, { slot: 'เอว', name: 'Girros Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
+            ],
+            coreVisage: { name: 'Great Girros', desc: 'ดาเมจสายฟ้า +10%' },
+            inks: [{ name: 'Ink of Thunder x4', color: '#eab308', lines: ['4 ชิ้น: หลังทำดาเมจใส่มอนสเตอร์ ดาเมจสายฟ้า +5% (สูงสุด 5 ชั้น)'] }],
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 6, max: 7 }]
+          },
+          endgame: {
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'thunder',
+            weapon: { name: 'Radiant Lightning Punisher VI', stats: 'ATK 1019' },
+            armor: [
+              { slot: 'หัว', name: 'Kadachi Helm VI' }, { slot: 'อก', name: 'Lumu Mail VI' },
+              { slot: 'แขน', name: 'Girros Vambraces VI' }, { slot: 'เอว', name: 'Radiant Girros Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
+            ],
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว' },
+            inks: [{ name: 'Ink of Thunder x4 (อัสนี)', color: '#eab308', lines: ['2 ชิ้น: ดาเมจสายฟ้า +5%', '4 ชิ้น: ดาเมจสายฟ้า +5% สูงสุด 5 ชั้น'] }],
+            skills: [{ name: 'Thunder Damage Up', th: 'เสริมดาเมจธาตุสายฟ้า', lv: 7, max: 7 }]
+          }
+        }
+      },
+      {
+        id: 'pepper', name: 'Pepper', thName: 'Pepper (เปปเปอร์)',
+        element: 'water', elemTh: 'ธาตุน้ำ', elemClass: 'elem-water',
+        role: 'Disruptor (อัมพาต/น้ำ)', weaponType: 'ปืนหนัก (Heavy Bowgun)',
+        mainTier: 'S', botTier: 'S',
         botNote: 'เก่งมากในการยิงกระสุนอัมพาต (Paralysis) หยุดบอสและล้างเกราะโคลนของมอนสเตอร์',
         trait: 'Water & Paralysis Boost — เพิ่มดาเมจน้ำ +12% และสะสมสถานะอัมพาตไวขึ้น',
         gift: 'ของขวัญที่ชอบ: Aqua Sac, Pearl Shell (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
@@ -1966,68 +2012,45 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Jyura Shooter II', stats: 'ATK 400 • น้ำ 200 • คริ 0%', icon: '🔫' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'water',
+            weapon: { name: 'Jyura Shooter II', stats: 'ATK 400 • น้ำ 200' },
             armor: [
-              { slot: 'หัว', name: 'Jyuratodus Helm I' },
-              { slot: 'อก', name: 'Jyuratodus Mail I' },
-              { slot: 'แขน', name: 'Great Jagras Braces I' },
-              { slot: 'เอว', name: 'Jyuratodus Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Jyuratodus Helm I' }, { slot: 'อก', name: 'Jyuratodus Mail I' },
+              { slot: 'แขน', name: 'Great Jagras Braces I' }, { slot: 'เอว', name: 'Jyuratodus Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [{ name: 'Water Damage Up', th: 'เสริมดาเมจธาตุน้ำ', lv: 3, max: 7 }],
-            sets: [{ title: 'Jyura Tide (2/4)', lines: ['[ 2-Piece Set ] ดาเมจธาตุน้ำ +8%'] }],
-            visages: ['Jyuratodus (CORE)', 'Hoppy', 'Status+', 'Jagras', 'Ammo+']
+            coreVisage: { name: 'Jyuratodus', desc: 'ดาเมจธาตุน้ำ +8%' },
+            inks: [{ name: 'Ink of Might x2', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%'] }],
+            skills: [{ name: 'Water Damage Up', th: 'เสริมดาเมจธาตุน้ำ', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Jyura Blaster IV', stats: 'ATK 1010 • น้ำ 510 • คริ 5%', icon: '🔫' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'water',
+            weapon: { name: 'Jyura Blaster IV', stats: 'ATK 1010 • น้ำ 510' },
             armor: [
-              { slot: 'หัว', name: 'Jyuratodus Helm IV' },
-              { slot: 'อก', name: 'Jyuratodus Mail IV' },
-              { slot: 'แขน', name: 'Odogaron Braces IV' },
-              { slot: 'เอว', name: 'Jyuratodus Coil IV' },
-              { slot: 'ขา', name: 'Odogaron Greaves IV' }
+              { slot: 'หัว', name: 'Jyuratodus Helm IV' }, { slot: 'อก', name: 'Jyuratodus Mail IV' },
+              { slot: 'แขน', name: 'Odogaron Braces IV' }, { slot: 'เอว', name: 'Jyuratodus Coil IV' }, { slot: 'ขา', name: 'Odogaron Greaves IV' }
             ],
-            skills: [
-              { name: 'Water Damage Up', th: 'เสริมดาเมจธาตุน้ำ', lv: 6, max: 7 },
-              { name: 'Part-Breaker', th: 'ทำลายชิ้นส่วน', lv: 3, max: 3 }
-            ],
-            sets: [{ title: 'Jyura Tide (4/4)', lines: ['[ 4-Piece Set ] ดาเมจน้ำ +15% และสะสมสถานะผิดปกติไวขึ้น'] }],
-            visages: ['Tidal Lock (CORE)', 'Hoppy', 'Jyuratodus', 'Odogaron', 'Aerial+']
+            coreVisage: { name: 'Jyuratodus', desc: 'ดาเมจธาตุน้ำ +12%' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['4 ชิ้น: หลังติดคริติคอล ดาเมจ +12%'] }],
+            skills: [{ name: 'Water Damage Up', th: 'เสริมดาเมจธาตุน้ำ', lv: 6, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Radiant Jyura Cannon VI', stats: 'ATK 1460 • น้ำ 740 • คริ 12%', icon: '🔫' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'water',
+            weapon: { name: 'Radiant Jyura Cannon VI', stats: 'ATK 1460 • น้ำ 740' },
             armor: [
-              { slot: 'หัว', name: 'Radiant Jyura Helm VI' },
-              { slot: 'อก', name: 'Radiant Jyura Mail VI' },
-              { slot: 'แขน', name: 'Rath Heart Braces V' },
-              { slot: 'เอว', name: 'Radiant Diablos Coil VI' },
-              { slot: 'ขา', name: 'Odogaron Greaves VI' }
+              { slot: 'หัว', name: 'Radiant Jyura Helm VI' }, { slot: 'อก', name: 'Radiant Jyura Mail VI' },
+              { slot: 'แขน', name: 'Rath Heart Braces V' }, { slot: 'เอว', name: 'Radiant Diablos Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
             ],
-            skills: [
-              { name: 'Water Damage Up', th: 'เสริมดาเมจธาตุน้ำ', lv: 7, max: 7 },
-              { name: 'Part-Breaker', th: 'ทำลายชิ้นส่วน', lv: 3, max: 3 },
-              { name: 'Radiant Power Surge', th: 'ปลุกพลังแร่เรเดียนท์', lv: 3, max: 3 }
-            ],
-            sets: [{ title: 'Radiant Torrent (4/4)', lines: ['[ 4-Piece Set ] ดาเมจน้ำ +20% และทำลายชิ้นส่วนแรงขึ้น +30%'] }],
-            visages: ['Tidal Lock (CORE)', 'Hoppy', 'Radiant Jyura', 'Rath Heart', 'Status+']
+            coreVisage: { name: 'Kushala Daora', desc: 'ดาเมจธาตุ +10% และเพิ่มเป็น 18% เมื่อตีส่วนที่แตกแล้ว' },
+            inks: [{ name: "Kushala Daora's Tempest x2", color: '#38bdf8', lines: ['2 ชิ้น: ดาเมจธาตุ +3% และเพิ่มเป็น 10% เมื่อมอนสเตอร์กดข่ม'] }],
+            skills: [{ name: 'Water Damage Up', th: 'เสริมดาเมจธาตุน้ำ', lv: 7, max: 7 }, { name: 'Part-Breaker', th: 'ทำลายชิ้นส่วน', lv: 3, max: 3 }]
           }
         }
       },
       {
-        id: 'madelyn',
-        name: 'Madelyn',
-        thName: 'แมเดลีน (Madelyn)',
-        element: 'water',
-        elemTh: '💧 ธาตุน้ำ',
-        elemClass: 'elem-water',
-        role: 'Support (Healer)',
-        weaponType: 'ธนู (Bow)',
-        emoji: '💧',
-        mainTier: 'A',
-        botTier: 'S',
+        id: 'madelyn', name: 'Madelyn', thName: 'Madelyn (แมเดลีน)',
+        element: 'water', elemTh: 'ธาตุน้ำ', elemClass: 'elem-water',
+        role: 'Support (ตัวฮีลหลัก)', weaponType: 'ธนู (Bow)',
+        mainTier: 'A', botTier: 'S',
         botNote: 'ตัวฮีลสายฟรีที่ดีที่สุด ปลดล็อกฟรีตั้งแต่ต้นเกม บอทจะคอยยิงละอองน้ำฟื้นฟูเลือดให้ทีมอัตโนมัติ',
         trait: 'Healing Boost — เพิ่มประสิทธิภาพการฮีล +15%',
         gift: 'ของขวัญที่ชอบ: Dewdrop Herb, Coral Pearl (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
@@ -2048,67 +2071,110 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Aqua Bow I', stats: 'ATK 360 • น้ำ 170 • HP +100', icon: '🏹' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'water',
+            weapon: { name: 'Aqua Bow I', stats: 'ATK 360 • น้ำ 170' },
             armor: [
-              { slot: 'หัว', name: 'Rathian Helm I' },
-              { slot: 'อก', name: 'Rathian Mail I' },
-              { slot: 'แขน', name: 'Great Jagras Braces I' },
-              { slot: 'เอว', name: 'Rathian Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Rathian Helm I' }, { slot: 'อก', name: 'Rathian Mail I' },
+              { slot: 'แขน', name: 'Great Jagras Braces I' }, { slot: 'เอว', name: 'Rathian Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [{ name: 'Recovery Booster', th: 'เพิ่มประสิทธิภาพการฮีล', lv: 2, max: 3 }],
-            sets: [{ title: 'Rathian Heart (2/4)', lines: ['[ 2-Piece Set ] พลังชีวิตสูงสุด +12%'] }],
-            visages: ['Rathian (CORE)', 'Heal+', 'Insight+', 'Trillan', 'Vitality']
+            coreVisage: { name: 'Rathian', desc: 'เพิ่มพลังชีวิตสูงสุดและประสิทธิภาพการฮีล' },
+            inks: [{ name: 'Ink of Grace x2 (เมตตา)', color: '#94a3b8', lines: ['2 ชิ้น: ประสิทธิภาพการฟื้นฟู +5%'] }],
+            skills: [{ name: 'Recovery Booster', th: 'เพิ่มประสิทธิภาพการฮีล', lv: 2, max: 3 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Jyura Bow IV', stats: 'ATK 920 • น้ำ 440 • HP +300', icon: '🏹' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'water',
+            weapon: { name: 'Jyura Bow IV', stats: 'ATK 920 • น้ำ 440' },
             armor: [
-              { slot: 'หัว', name: 'Rathian Helm IV' },
-              { slot: 'อก', name: 'Rathian Mail IV' },
-              { slot: 'แขน', name: 'Tzitzi Vambraces IV' },
-              { slot: 'เอว', name: 'Rathian Coil IV' },
-              { slot: 'ขา', name: 'Ingot Greaves IV' }
+              { slot: 'หัว', name: 'Rathian Helm IV' }, { slot: 'อก', name: 'Rathian Mail IV' },
+              { slot: 'แขน', name: 'Tzitzi Vambraces IV' }, { slot: 'เอว', name: 'Rathian Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
             ],
-            skills: [
-              { name: 'Recovery Booster', th: 'เพิ่มประสิทธิภาพการฮีล', lv: 3, max: 3 },
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 5, max: 7 }
-            ],
-            sets: [{ title: 'Rathian Heart (4/4)', lines: ['[ 4-Piece Set ] ประสิทธิภาพการฟื้นฟูเลือดทั้งทีม +25%'] }],
-            visages: ['Healing Spring (CORE)', 'Rathian', 'Insight+', 'Trillan', 'Jyura']
+            coreVisage: { name: 'Rathian', desc: 'เพิ่มประสิทธิภาพการฟื้นฟูเลือดทั้งทีม +20%' },
+            inks: [{ name: 'Ink of Grace x4', color: '#94a3b8', lines: ['2 ชิ้น: ประสิทธิภาพการฟื้นฟู +5%', '4 ชิ้น: ฮีลแรงขึ้น +15%'] }],
+            skills: [{ name: 'Recovery Booster', th: 'เพิ่มประสิทธิภาพการฮีล', lv: 3, max: 3 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม (Endgame VI)',
-            weapon: { name: 'Radiant Aqua Bow VI', stats: 'ATK 1350 • น้ำ 650 • HP +550', icon: '🏹' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'water',
+            weapon: { name: 'Radiant Aqua Bow VI', stats: 'ATK 1350 • น้ำ 650' },
             armor: [
-              { slot: 'หัว', name: 'Radiant Rathian Helm VI' },
-              { slot: 'อก', name: 'Radiant Rathian Mail VI' },
-              { slot: 'แขน', name: 'Tzitzi Vambraces VI' },
-              { slot: 'เอว', name: 'Radiant Tzitzi Coil VI' },
-              { slot: 'ขา', name: 'Ingot Greaves VI' }
+              { slot: 'หัว', name: 'Radiant Rathian Helm VI' }, { slot: 'อก', name: 'Lumu Mail VI' },
+              { slot: 'แขน', name: 'Tzitzi Vambraces VI' }, { slot: 'เอว', name: 'Radiant Tzitzi Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
             ],
-            skills: [
-              { name: 'Recovery Booster', th: 'เพิ่มประสิทธิภาพการฮีล', lv: 3, max: 3 },
-              { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 7, max: 7 }
+            coreVisage: { name: 'Kushala Daora', desc: 'เสริมพลังธาตุและบัฟทีม' },
+            inks: [
+              { name: 'Ink of Grace x4 (เมตตา)', color: '#94a3b8', lines: ['2 ชิ้น: ประสิทธิภาพการฟื้นฟู +5%'] },
+              { name: 'Ink of Guidance x4 (นำทาง)', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%'] }
             ],
-            sets: [{ title: 'Radiant Sanctuary (4/4)', lines: ['[ 4-Piece Set ] ฮีลแรงขึ้น +30% และเร่งเกจอัลติ +20%'] }],
-            visages: ['Healing Spring (CORE)', 'Radiant Rathian', 'Insight+', 'Trillan', 'Vitality+']
+            skills: [{ name: 'Recovery Booster', th: 'เพิ่มประสิทธิภาพการฮีล', lv: 3, max: 3 }, { name: 'Insight', th: 'เร่งเกจท่าไม้ตาย', lv: 7, max: 7 }]
           }
         }
       },
       {
-        id: 'keres',
-        name: 'Keres',
-        thName: 'เคเรส (Keres)',
-        element: 'dragon',
-        elemTh: '🟣 ธาตุมังกร',
-        elemClass: 'elem-dragon',
-        role: 'Disruptor (Dragon Combo)',
-        weaponType: 'ดาบคู่ (Dual Blades)',
-        emoji: '🟣',
-        mainTier: 'S',
-        botTier: 'S',
+        id: 'arkaya', name: 'Arkaya', thName: 'Arkaya (อาร์คาย่า)',
+        element: 'dragon', elemTh: 'ธาตุมังกร', elemClass: 'elem-dragon',
+        role: 'Support (กางโล่/คริ)', weaponType: 'หอก (Lance)',
+        mainTier: 'A', botTier: 'SS',
+        botNote: 'ตัวซัพพอร์ตที่เก่งที่สุดเมื่อให้บอทคุมในทีม เพราะบอทตั้งโล่และแจกเกราะป้องกันให้ทั้งปาร์ตี้ได้แม่นยำไม่พลาด',
+        trait: 'Defense & Shield Boost — เพิ่มความหนาโล่ +15% และเพิ่มอัตราคริติคอลให้เพื่อนที่มีโล่',
+        gift: 'ของขวัญที่ชอบ: Dragonite Ore, Royal Crest (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
+        summary: 'ตัวซัพพอร์ตสายป้องกันอันดับ 1 กางโล่หนาให้ทั้งทีมพร้อมเพิ่มค่าคริติคอล (Affinity) ช่วยให้ผ่านบอสยากๆ ได้อย่างมั่นคง',
+        skills: [
+          { type: 'โจมตีปกติ', name: 'Dragon Thrust', desc: 'แทงหอกธาตุมังกรแม่นยำ สะสมค่า Resolve ทุกครั้งที่โจมตีหรือตั้งโล่' },
+          { type: 'สกิลใช้งาน', name: 'Aegis Bastion', desc: 'กางโล่พลังงานมังกรให้สมาชิกทุกคนในทีม (ความหนาของโล่คิดตามค่า DEF ของ Arkaya)' },
+          { type: 'ท่าไม้ตาย', name: 'Draconic Sanctuary', desc: 'ปักหอกสร้างเขตแดนศักดิ์สิทธิ์ รีเฟรชโล่ทั้งทีมและเพิ่มอัตราคริติคอล (Affinity) 20%' },
+          { type: 'สกิลติดตัว', name: 'Unbreakable Vow', desc: 'ตราบใดที่ตัวละครยังมีโล่ป้องกันอยู่ ความเสียหายทั้งหมดที่ทำได้จะเพิ่มขึ้น 15%' }
+        ],
+        insights: [
+          { num: 1, title: 'Sovereign Aegis', desc: 'ความหนาของโล่ทั้งทีม +25% และป้องกันสถานะกระเด็น' },
+          { num: 2, title: 'Dragon Guardian', desc: 'พลังป้องกัน (DEF) +20% • เพิ่มดาเมจธาตุมังกร +15%' },
+          { num: 3, title: 'Sanctuary Oath', desc: 'เลเวลสกิล Aegis Bastion และ Draconic Sanctuary +3' },
+          { num: 4, title: 'Resolve Surge', desc: 'ฟื้นฟูค่า Resolve และพลังงานไม้ตายเร็วขึ้น 20%' },
+          { num: 5, title: 'Bastion Master', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
+          { num: 6, title: 'Immortal Bulwark', desc: 'สมาชิกที่มีโล่ป้องกันจะได้รับความแรงคริติคอลเพิ่มอีก +25%' }
+        ],
+        builds: {
+          early: {
+            label: 'บิลต้นเกม (Early Game)', elem: 'dragon',
+            weapon: { name: 'Barroth Lance II', stats: 'ATK 370 • DEF +25' },
+            armor: [
+              { slot: 'หัว', name: 'Barroth Helm I' }, { slot: 'อก', name: 'Barroth Mail I' },
+              { slot: 'แขน', name: 'Barroth Vambraces I' }, { slot: 'เอว', name: 'Barroth Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
+            ],
+            coreVisage: { name: 'Barroth', desc: 'พลังป้องกัน +15%' },
+            inks: [{ name: 'Ink of Grace x2 (เมตตา)', color: '#94a3b8', lines: ['2 ชิ้น: ประสิทธิภาพโล่และฟื้นฟู +5%'] }],
+            skills: [{ name: 'Defense Boost', th: 'เพิ่มพลังป้องกัน', lv: 4, max: 7 }]
+          },
+          mid: {
+            label: 'บิลกลางเกม (Mid Game)', elem: 'dragon',
+            weapon: { name: 'Dragonbone Lance IV', stats: 'ATK 950 • มังกร 420' },
+            armor: [
+              { slot: 'หัว', name: 'Barroth Helm IV' }, { slot: 'อก', name: 'Rathian Mail IV' },
+              { slot: 'แขน', name: 'Barroth Braces IV' }, { slot: 'เอว', name: 'Rathian Coil IV' }, { slot: 'ขา', name: 'Ingot Greaves IV' }
+            ],
+            coreVisage: { name: 'Barroth', desc: 'ความหนาโล่ทั้งทีม +20%' },
+            inks: [{ name: 'Ink of Grace x4', color: '#94a3b8', lines: ['4 ชิ้น: เสริมความทนทานโล่ +20%'] }],
+            skills: [{ name: 'Defense Boost', th: 'เพิ่มพลังป้องกัน', lv: 7, max: 7 }]
+          },
+          endgame: {
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'dragon',
+            weapon: { name: 'Nergigante Lance VI', stats: 'ATK 1420 • มังกร 680' },
+            armor: [
+              { slot: 'หัว', name: 'Radiant Barroth Helm V' }, { slot: 'อก', name: 'Lumu Mail VI' },
+              { slot: 'แขน', name: 'Nergigante Vambraces VI' }, { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' }, { slot: 'ขา', name: 'Lumu Greaves VI' }
+            ],
+            coreVisage: { name: 'Nergigante', desc: 'พลังป้องกันและดาเมจมังกร +15%' },
+            inks: [
+              { name: 'Ink of Grace x2 (เมตตา)', color: '#94a3b8', lines: ['2 ชิ้น: ประสิทธิภาพการป้องกัน +5%'] },
+              { name: 'Ink of Guidance x4 (นำทาง)', color: '#f59e0b', lines: ['2 ชิ้น: ความเร็วชาร์จ Ultimate +5%'] }
+            ],
+            skills: [{ name: 'Defense Boost', th: 'เพิ่มพลังป้องกัน', lv: 7, max: 7 }, { name: 'Guard Technique', th: 'เทคนิคตั้งโล่', lv: 5, max: 5 }]
+          }
+        }
+      },
+      {
+        id: 'keres', name: 'Keres', thName: 'Keres (เคเรส)',
+        element: 'dragon', elemTh: 'ธาตุมังกร', elemClass: 'elem-dragon',
+        role: 'Disruptor (คอมโบมังกร)', weaponType: 'ดาบคู่ (Dual Blades)',
+        mainTier: 'S', botTier: 'S',
         botNote: 'รัวคอมโบธาตุมังกรในโหมด Demon Mode โดยไม่ถูกขัดจังหวะ ช่วยลดต้านทานมังกรเวลาล่า Elder Dragon',
         trait: 'Dragon Damage Up — ดาเมจมังกร +12%',
         gift: 'ของขวัญที่ชอบ: Dragon Blood, Obsidian Fang (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
@@ -2129,176 +2195,196 @@
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game)',
-            weapon: { name: 'Dragonbone Blades II', stats: 'ATK 405 • มังกร 190 • คริ 5%', icon: '🔪' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'dragon',
+            weapon: { name: 'Dragonbone Blades II', stats: 'ATK 405 • มังกร 190' },
             armor: [
-              { slot: 'หัว', name: 'Odogaron Helm I' },
-              { slot: 'อก', name: 'Odogaron Mail I' },
-              { slot: 'แขน', name: 'Great Jagras Braces I' },
-              { slot: 'เอว', name: 'Odogaron Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Odogaron Helm I' }, { slot: 'อก', name: 'Odogaron Mail I' },
+              { slot: 'แขน', name: 'Great Jagras Braces I' }, { slot: 'เอว', name: 'Odogaron Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 3, max: 7 }],
-            sets: [{ title: 'Odogaron Speed (2/4)', lines: ['[ 2-Piece Set ] อัตราคริติคอล +6%'] }],
-            visages: ['Odogaron (CORE)', 'Devu', 'Dragon Orb', 'Crit+', 'Swift']
+            coreVisage: { name: 'Odogaron', desc: 'อัตราคริติคอล +8%' },
+            inks: [{ name: 'Ink of Might x2', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%'] }],
+            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Abyssal Blades IV', stats: 'ATK 1030 • มังกร 520 • คริ 12%', icon: '🔪' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'dragon',
+            weapon: { name: 'Abyssal Blades IV', stats: 'ATK 1030 • มังกร 520' },
             armor: [
-              { slot: 'หัว', name: 'Odogaron Helm IV' },
-              { slot: 'อก', name: 'Rathalos Mail IV' },
-              { slot: 'แขน', name: 'Odogaron Braces IV' },
-              { slot: 'เอว', name: 'Odogaron Coil IV' },
-              { slot: 'ขา', name: 'Rathalos Greaves IV' }
+              { slot: 'หัว', name: 'Odogaron Helm IV' }, { slot: 'อก', name: 'Rathalos Mail IV' },
+              { slot: 'แขน', name: 'Odogaron Braces IV' }, { slot: 'เอว', name: 'Odogaron Coil IV' }, { slot: 'ขา', name: 'Rathalos Greaves IV' }
             ],
-            skills: [
-              { name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 6, max: 7 },
-              { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 5, max: 7 }
-            ],
-            sets: [{ title: 'Odogaron Frenzy (4/4)', lines: ['[ 4-Piece Set ] เพิ่มอัตราคริ +15% และความเร็วคอมโบ'] }],
-            visages: ['Demon Frenzy (CORE)', 'Devu', 'Odogaron', 'Rathalos', 'Crit+']
+            coreVisage: { name: 'Odogaron', desc: 'ดาเมจมังกร +12% และอัตราคริ +10%' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['4 ชิ้น: หลังติดคริติคอล Physical damage +12%'] }],
+            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 6, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (Endgame VI)',
-            weapon: { name: 'Nergigante Decimation Claws VI', stats: 'ATK 1530 • มังกร 760 • คริ 20%', icon: '🔪' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'dragon',
+            weapon: { name: 'Nergigante Decimation Claws VI', stats: 'ATK 1530 • มังกร 760' },
             armor: [
-              { slot: 'หัว', name: 'Nergigante Helm VI' },
-              { slot: 'อก', name: 'Nergigante Mail VI' },
-              { slot: 'แขน', name: 'Rath Heart Braces V' },
-              { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' },
-              { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
+              { slot: 'หัว', name: 'Nergigante Helm VI' }, { slot: 'อก', name: 'Nergigante Mail VI' },
+              { slot: 'แขน', name: 'Rath Heart Braces V' }, { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' }, { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
             ],
-            skills: [
-              { name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 7, max: 7 },
-              { name: 'Radiant Power Surge', th: 'ปลุกพลังแร่เรเดียนท์', lv: 3, max: 3 }
-            ],
-            sets: [{ title: 'Nergigante Hunger (4/4)', lines: ['[ 4-Piece Set ] ดาเมจธาตุมังกร +22% และดูดเลือดเล็กน้อยเมื่อโจมตีต่อเนื่อง'] }],
-            visages: ['Demon Frenzy (CORE)', 'Devu', 'Nergigante', 'Rath Heart', 'Ink Might']
+            coreVisage: { name: 'Nergigante', desc: 'ดาเมจมังกร +18% เมื่อโจมตีต่อเนื่อง' },
+            inks: [{ name: 'Ink of Might (4/4)', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%', '4 ชิ้น: หลังติดคริติคอล Physical damage +12% นาน 60 วิ'] }],
+            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 7, max: 7 }]
           }
         }
       },
       {
-        id: 'fated',
-        name: 'Fated Adventurer',
-        thName: 'ตัวละครหลัก (Fated Adventurer)',
-        element: 'all-elem',
-        elemTh: '✨ เปลี่ยนได้ทุกธาตุ',
-        elemClass: 'elem-all',
-        role: 'Flexible / Main Carry',
-        weaponType: 'ปืนหนัก (Heavy Bowgun) / ทุกอาวุธ',
-        emoji: '✨',
-        mainTier: 'S',
-        botTier: 'S',
-        botNote: 'ตัวละครหลักที่เปลี่ยนอาวุธและธาตุได้อิสระ 100% แนะนำถือปืนหนัก (Heavy Bowgun) เพราะมี Auto-Guard กันดาเมจอัตโนมัติ',
-        trait: 'Master of Aesoland — ใช้อาวุธได้ทุกธาตุโดยไม่เสียโบนัสพลังโจมตี',
-        gift: 'ตัวละครผู้เล่น (ปลดล็อกสกิลตามเนื้อเรื่องหลักและแร่ Radiantite)',
-        summary: 'ตัวละครผู้เล่นที่ได้รับตั้งแต่เริ่มเกม สามารถสลับใช้อาวุธและธาตุได้ทุกชนิดตามบอสที่เจอ แนะนำให้ใส่ปืนหนักเป็นหลักเพราะยิงแรงและมีระบบตั้งโล่อัตโนมัติ',
+        id: 'pyro', name: 'Pyro', thName: 'Pyro (ไพโร)',
+        element: 'dragon', elemTh: 'ธาตุมังกร', elemClass: 'elem-dragon',
+        role: 'Assault (ชาร์จฟันหนัก)', weaponType: 'ดาบใหญ่ (Great Sword)',
+        mainTier: 'A', botTier: 'A',
+        botNote: 'ดาบใหญ่ธาตุมังกรสายชาร์จฟันหนัก เหมาะตัดหางและฟันซ้ำช่วงมอนสเตอร์ล้ม',
+        trait: 'Dragon Charge Boost — เพิ่มความแรงท่าชาร์จโจมตี +18%',
+        gift: 'ของขวัญที่ชอบ: Elder Dragon Bone, Crimson Cinder (Bond x1.5 • ส่งได้ 5 ชิ้น/วัน)',
+        summary: 'นักล่าดาบใหญ่ธาตุมังกรที่เน้นท่าชาร์จฟันหนักระดับ 3 เหมาะสำหรับตัดหางมอนสเตอร์และปะทะบอสธาตุมังกร',
         skills: [
-          { type: 'โจมตีปกติ', name: 'Adaptive Combat', desc: 'เปลี่ยนรูปแบบการโจมตีตามอาวุธและธาตุที่สวมใส่' },
-          { type: 'สกิลใช้งาน', name: 'Outlander Gadget', desc: 'ใช้อุปกรณ์แร่ Radiantite โจมตีเสริมธาตุตามอาวุธที่ถืออยู่' },
-          { type: 'ท่าไม้ตาย', name: 'Aeon Overdrive', desc: 'ปลดปล่อยพลังแร่ Radiantite ยิง/ฟันกระหน่ำใส่จุดอ่อนมอนสเตอร์' },
-          { type: 'สกิลติดตัว', name: 'Master of Aesoland', desc: 'ได้รับโบนัสค่าสถานะจากอาวุธทุกธาตุเต็ม 100%' }
+          { type: 'โจมตีปกติ', name: 'Draconic Slash', desc: 'เหวี่ยงดาบใหญ่ธาตุมังกรฟันหนักหน่วง' },
+          { type: 'สกิลใช้งาน', name: 'Tackle & True Charge', desc: 'ใช้ไหล่กระแทกกันการโจมตีเพื่อข้ามขั้นไปชาร์จฟันระดับสูงสุด' },
+          { type: 'ท่าไม้ตาย', name: 'Wyvern Annihilator', desc: 'กระโดดฟาดดาบใหญ่ระเบิดพลังมังกรใส่จุดอ่อน' },
+          { type: 'สกิลติดตัว', name: 'Dragon Might', desc: 'เพิ่มความแรงท่าชาร์จระดับ 3 ขึ้น 25%' }
         ],
         insights: [
-          { num: 1, title: 'Radiant Awakening', desc: 'พลังโจมตีพื้นฐาน +15% ทุกอาวุธ' },
-          { num: 2, title: 'Adaptive Resonance', desc: 'นับเป็นธาตุเดียวกับอาวุธที่ถือเพื่อเปิดโบนัส Elemental Resonance ในทีม' },
-          { num: 3, title: 'Gadget Overdrive', desc: 'เลเวลสกิล Outlander Gadget และ Aeon Overdrive +3' },
-          { num: 4, title: 'Hunter Instinct', desc: 'เพิ่มความแรงเมื่อโจมตีจุดอ่อน +20%' },
-          { num: 5, title: 'Aeon Mastery', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
-          { num: 6, title: 'Hero of Aesoland', desc: 'หลังกดท่าไม้ตาย เพิ่มพลังโจมตีและอัตราคริติคอล +20% นาน 15 วิ' }
+          { num: 1, title: 'True Charge', desc: 'ความแรงท่าชาร์จระดับ 3 +20%' },
+          { num: 2, title: 'Dragon Surge', desc: 'ดาเมจมังกร +20% • ลดเวลาชาร์จลง 15%' },
+          { num: 3, title: 'Annihilator Mastery', desc: 'เลเวลสกิล Tackle & True Charge และ Wyvern Annihilator +3' },
+          { num: 4, title: 'Armored Shoulder', desc: 'ระหว่างใช้ไหล่กระแทก (Tackle) ลดความเสียหายที่ได้รับ 70%' },
+          { num: 5, title: 'Colossal Blade', desc: 'เลเวลสกิลโจมตีปกติและสกิลติดตัว +3' },
+          { num: 6, title: 'Cataclysmic Cleave', desc: 'โจมตีจุดอ่อนที่แตกแล้วสร้างดาเมจมังกรแรงขึ้น +30%' }
         ],
         builds: {
           early: {
-            label: '🌱 บิลต้นเกม (Early Game — ปืนหนักแนะนำ)',
-            weapon: { name: 'Iron Assault HBG II', stats: 'ATK 420 • Auto-Guard • คริ 0%', icon: '🔫' },
+            label: 'บิลต้นเกม (Early Game)', elem: 'dragon',
+            weapon: { name: 'Dragonbone Great Sword II', stats: 'ATK 440 • มังกร 190' },
             armor: [
-              { slot: 'หัว', name: 'Great Jagras Helm I' },
-              { slot: 'อก', name: 'Great Jagras Mail I' },
-              { slot: 'แขน', name: 'Great Jagras Braces I' },
-              { slot: 'เอว', name: 'Great Jagras Coil I' },
-              { slot: 'ขา', name: 'Ingot Greaves I' }
+              { slot: 'หัว', name: 'Anja Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
+              { slot: 'แขน', name: 'Odogaron Braces I' }, { slot: 'เอว', name: 'Anja Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
             ],
-            skills: [{ name: 'Attack Boost', th: 'เพิ่มพลังโจมตี', lv: 3, max: 7 }],
-            sets: [{ title: 'Jagras Survivor (4/4)', lines: ['[ 4-Piece Set ] พลังโจมตี +8% และเลือดสูงสุด +10%'] }],
-            visages: ['Outlander (CORE)', 'Jagras', 'Pipa', 'Guard+', 'Vitality']
+            coreVisage: { name: 'Anjanath', desc: 'พลังโจมตีพื้นฐาน +8%' },
+            inks: [{ name: 'Ink of Might x2', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%'] }],
+            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 3, max: 7 }]
           },
           mid: {
-            label: '⚔️ บิลกลางเกม (Mid Game)',
-            weapon: { name: 'Rathalos / Kadachi HBG IV', stats: 'ATK 1060 • ธาตุ 520 • คริ 10%', icon: '🔫' },
+            label: 'บิลกลางเกม (Mid Game)', elem: 'dragon',
+            weapon: { name: 'Abyssal Great Sword IV', stats: 'ATK 1120 • มังกร 500' },
             armor: [
-              { slot: 'หัว', name: 'Rath Heart Helm IV' },
-              { slot: 'อก', name: 'Rathalos Mail IV' },
-              { slot: 'แขน', name: 'Odogaron Braces IV' },
-              { slot: 'เอว', name: 'Anja Coil IV' },
-              { slot: 'ขา', name: 'Ingot Greaves IV' }
+              { slot: 'หัว', name: 'Rath Heart Helm IV' }, { slot: 'อก', name: 'Rathalos Mail IV' },
+              { slot: 'แขน', name: 'Odogaron Braces IV' }, { slot: 'เอว', name: 'Anja Coil IV' }, { slot: 'ขา', name: 'Rathalos Greaves IV' }
             ],
-            skills: [
-              { name: 'Capacity Boost', th: 'เพิ่มจำนวนกระสุนในรังเพลิง', lv: 5, max: 7 },
-              { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 4, max: 7 }
-            ],
-            sets: [{ title: 'Rathalos + Odogaron (2+2)', lines: ['[ 2-Piece Set ] อัตราคริติคอล +8% และยิงจุดอ่อนแรงขึ้น'] }],
-            visages: ['Outlander Heart (CORE)', 'Rathalos', 'Odogaron', 'Kojiro', 'Capacity+']
+            coreVisage: { name: 'Rathalos', desc: 'ดาเมจคริติคอลจุดอ่อน +15%' },
+            inks: [{ name: 'Ink of Might x4', color: '#dc2626', lines: ['4 ชิ้น: หลังติดคริติคอล Physical damage +12%'] }],
+            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 6, max: 7 }]
           },
           endgame: {
-            label: '👑 บิลเอ็นเกม & Radiant (ตามภาพตัวอย่าง VI)',
-            weapon: { name: 'Radiant Great Sword / HBG VI', stats: 'ATK 1580 • ธาตุ 750 • คริ 18%', icon: '⚔️' },
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'dragon',
+            weapon: { name: 'Nergigante Purgation GS VI', stats: 'ATK 1620 • มังกร 780' },
             armor: [
-              { slot: 'หัว', name: 'Radiant Barroth Helm V' },
-              { slot: 'อก', name: 'King Beetle Thorax VI' },
-              { slot: 'แขน', name: 'Rath Heart Braces V' },
-              { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' },
-              { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
+              { slot: 'หัว', name: 'Radiant Barroth Helm V' }, { slot: 'อก', name: 'King Beetle Thorax VI' },
+              { slot: 'แขน', name: 'Rath Heart Braces V' }, { slot: 'เอว', name: 'Radiant Diablos Nero Coil VI' }, { slot: 'ขา', name: 'Radiant Diablos Nero Greaves VI' }
             ],
-            skills: [
-              { name: 'Capacity Boost', th: 'เพิ่มความจุพลังงาน/กระสุน', lv: 7, max: 7 },
-              { name: 'Radiant Power Surge', th: 'ปลุกพลังแร่เรเดียนท์', lv: 3, max: 3 },
-              { name: 'Desperation', th: 'ปลุกพลังสู้ตาย', lv: 1, max: 1 }
-            ],
-            sets: [
-              { title: 'Ink of Might (4/4)', lines: ['[ 2-Piece Set ] Physical damage +5%', '[ 4-Piece Set ] หลังติดคริติคอล Physical damage +12% นาน 60 วิ'] },
-              { title: "Kushala Daora's Tempest (2/2)", lines: ['[ 2-Piece Set ] Elemental Damage +3%, เพิ่มเป็น 10% เมื่อมอนติด Suppressed'] }
-            ],
-            visages: ['Outlander Heart (CORE)', 'Radiant Diablos', 'King Beetle', 'Kushala', 'Rath Heart']
+            coreVisage: { name: 'Nergigante', desc: 'เพิ่มพลังโจมตีมังกรและพลังชาร์จสูงสุด' },
+            inks: [{ name: 'Ink of Might (4/4)', color: '#dc2626', lines: ['2 ชิ้น: Physical damage +5%', '4 ชิ้น: หลังติดคริติคอล Physical damage +12% นาน 60 วิ'] }],
+            skills: [{ name: 'Dragon Damage Up', th: 'เสริมดาเมจธาตุมังกร', lv: 7, max: 7 }]
           }
         }
       }
     ];
 
     // =========================================================================
-    // ฐานข้อมูลมอนสเตอร์ทั้งหมดในเกม (Normal / Radiant / Elder Dragon)
+    // 4. ฐานข้อมูลมอนสเตอร์ทั้งหมด 32 ตัว (3 Elder + 11 Radiant + 18 Normal/Subspecies)
     // =========================================================================
     const MONSTERS = [
-      { id: 'ruger-aidal', name: 'Ruger Aidal', thName: 'รูเกอร์ ไอดัล (Ruger Aidal)', cat: 'elder', catTh: '👑 Elder Dragon (บอสประจำภาค)', elem: 'dragon', weak: [{ n: '🔥 ไฟ', c: 'elem-fire' }, { n: '❄️ น้ำแข็ง', c: 'elem-ice' }], parts: 'หาง (จุดอ่อนหลัก) > หัว > ปีกคริสตัล', drops: 'Radiantite Core, Ruger Crystal Horn, วัตถุดิบอาวุธระดับ VI', tips: 'มังกรโบราณประจำเกาะเอโซแลนด์ ดูดซับแร่ Radiantite สร้างหอกคริสตัล ใช้ Stylia (น้ำแข็ง) หรือ Midori/Freya (ไฟ) เล็งทำลายส่วนหางและคริสตัลบนหลัง' },
-      { id: 'nergigante', name: 'Nergigante', thName: 'เนอร์กิกันเต้ (Nergigante)', cat: 'elder', catTh: '👑 Elder Dragon', elem: 'dragon', weak: [{ n: '⚡ สายฟ้า', c: 'elem-thunder' }, { n: '🟣 มังกร', c: 'elem-dragon' }], parts: 'หัว > ขาหน้า (ช่วงหนามสีขาว)', drops: 'Nergigante Horn+, Tail, วัตถุดิบเซ็ต Nergigante VI', tips: 'รีบระดมตีหนามสีขาวให้แตกก่อนที่จะแข็งตัวเป็นสีดำ เพื่อทำให้บอสล้มและขัดจังหวะท่าพุ่งชน Divebomb' },
-      { id: 'kushala', name: 'Kushala Daora', thName: 'คุชาล่า ดาโอร่า (Kushala Daora)', cat: 'elder', catTh: '👑 Elder Dragon', elem: 'ice', weak: [{ n: '⚡ สายฟ้า', c: 'elem-thunder' }, { n: '🟣 มังกร', c: 'elem-dragon' }], parts: 'หัว > หาง', drops: 'Daora Dragon Scale+, วัตถุดิบเซ็ต Kushala Daora Tempest', tips: 'ควบคุมพายุหมุนรอบสนามรบ ใช้ธนูสายฟ้าอย่าง Luka ยิงเล็งที่หัวหรือรอจังหวะบอสลงพื้น' },
-      { id: 'rad-rathalos', name: 'Radiant Rathalos', thName: 'เรเดียนท์ ลิโอเลอุส (Radiant Rathalos)', cat: 'radiant', catTh: '✨ มอน Radiant', elem: 'fire', weak: [{ n: '🟣 มังกร', c: 'elem-dragon' }, { n: '⚡ สายฟ้า', c: 'elem-thunder' }], parts: 'หัว > ปีก > หาง', drops: 'Radiant Rathalos Ruby, วัตถุดิบอาวุธไฟระดับ VI', tips: 'เปลวไฟร้อนแรงระดับแมกมา ใช้หิ่งห้อยแสง (Flashfly) สกัดจังหวะบินขึ้นฟ้า' },
-      { id: 'rad-diablos', name: 'Radiant Diablos Nero', thName: 'เรเดียนท์ เดียโบลส เนโร (Radiant Diablos)', cat: 'radiant', catTh: '✨ มอน Radiant', elem: 'fire', weak: [{ n: '❄️ น้ำแข็ง', c: 'elem-ice' }, { n: '💧 น้ำ', c: 'elem-water' }], parts: 'ท้อง > หัว > ปีก', drops: 'Radiant Diablos Nero Coil/Greaves VI Materials', tips: 'เขาเสริมคริสตัลพุ่งทะลุพื้นดินอย่างรวดเร็ว ให้แดชหลบออกด้านข้างแนวเฉียงและเล็งตีใต้ท้อง' },
-      { id: 'rad-kadachi', name: 'Radiant Tobi-Kadachi', thName: 'เรเดียนท์ โทบิ-คาดาจิ (Radiant Kadachi)', cat: 'radiant', catTh: '✨ มอน Radiant', elem: 'thunder', weak: [{ n: '💧 น้ำ', c: 'elem-water' }, { n: '🔥 ไฟ', c: 'elem-fire' }], parts: 'หาง > หัว', drops: 'Radiant Kadachi Strikebow VI Materials', tips: 'สะสมไฟฟ้าสถิตแรงสูงตามขน ให้โจมตีส่วนหางเพื่อตัดการชาร์จไฟฟ้า' },
-      { id: 'rad-barroth', name: 'Radiant Barroth', thName: 'เรเดียนท์ โบรอส (Radiant Barroth)', cat: 'radiant', catTh: '✨ มอน Radiant', elem: 'water', weak: [{ n: '💧 น้ำ', c: 'elem-water' }, { n: '🔥 ไฟ', c: 'elem-fire' }], parts: 'ขาหน้า > หัว', drops: 'Radiant Barroth Helm V/VI Materials', tips: 'ใช้อาวุธธาตุน้ำยิงล้างเกราะโคลนออกก่อน จากนั้นใช้ธาตุไฟโจมตีซ้ำ' },
-      { id: 'rad-girros', name: 'Radiant Great Girros', thName: 'เรเดียนท์ เกรทกิร์รอส (Radiant Girros)', cat: 'radiant', catTh: '✨ มอน Radiant', elem: 'thunder', weak: [{ n: '💧 น้ำ', c: 'elem-water' }, { n: '❄️ น้ำแข็ง', c: 'elem-ice' }], parts: 'หัว > หาง', drops: 'Radiant Girros Mail VI Materials', tips: 'ระวังเขี้ยวอัมพาตและลูกน้องในฝูง ให้กำจัดตัวลูกน้องรอบๆ ก่อน' },
-      { id: 'rad-tzitzi', name: 'Radiant Tzitzi-Ya-Ku', thName: 'เรเดียนท์ ซิทซิ-ยา-คู (Radiant Tzitzi)', cat: 'radiant', catTh: '✨ มอน Radiant', elem: 'thunder', weak: [{ n: '⚡ สายฟ้า', c: 'elem-thunder' }, { n: '❄️ น้ำแข็ง', c: 'elem-ice' }], parts: 'หัว (แผงแสง)', drops: 'Radiant Tzitzi Coil VI Materials', tips: 'รีบตีทำลายแผงแสงที่หัวเพื่อหยุดท่าปล่อยแฟลชทำให้มึนงง' },
-      { id: 'rathalos', name: 'Rathalos & Rathian', thName: 'ลิโอเลอุส & ลิโอเลอา (Rathalos / Rathian)', cat: 'normal', catTh: '🦖 มอนสเตอร์ทั่วไป', elem: 'fire', weak: [{ n: '🟣 มังกร', c: 'elem-dragon' }, { n: '⚡ สายฟ้า', c: 'elem-thunder' }], parts: 'หัว > ปีก > หาง', drops: 'Rathalos Plate, Rathian Spike (ทำเซ็ตเกราะไฟและฮีล)', tips: 'ตัดหาง Rathian เพื่อลดระยะพิษ และยิงแฟลชสกัด Rathalos ตอนบิน' },
-      { id: 'anjanath', name: 'Anjanath', thName: 'แอนจานัฟ (Anjanath)', cat: 'normal', catTh: '🦖 มอนสเตอร์ทั่วไป', elem: 'water', weak: [{ n: '💧 น้ำ', c: 'elem-water' }, { n: '❄️ น้ำแข็ง', c: 'elem-ice' }], parts: 'หัว > ลำคอ > ขา', drops: 'Anja Coil, Flame Sac', tips: 'ตีขาให้เสียหลักล้มแล้วซ้ำที่หัวและลำคอตอนเตรียมพ่นไฟ' },
-      { id: 'legiana', name: 'Legiana', thName: 'เลเจียน่า (Legiana)', cat: 'normal', catTh: '🦖 มอนสเตอร์ทั่วไป', elem: 'ice', weak: [{ n: '⚡ สายฟ้า', c: 'elem-thunder' }, { n: '🔥 ไฟ', c: 'elem-fire' }], parts: 'หัว > ปีก', drops: 'Legiana Helm/Mail/Coil (เซ็ตน้ำแข็งของ Stylia)', tips: 'บินปล่อยคลื่นน้ำแข็ง ใช้แฟลชสกัดตอนบินสูง' },
-      { id: 'odogaron', name: 'Odogaron', thName: 'โอโดการอน (Odogaron)', cat: 'normal', catTh: '🦖 มอนสเตอร์ทั่วไป', elem: 'dragon', weak: [{ n: '❄️ น้ำแข็ง', c: 'elem-ice' }, { n: '⚡ สายฟ้า', c: 'elem-thunder' }], parts: 'หัว > ขาหน้า', drops: 'Odogaron Helm/Braces (เซ็ตเพิ่มอัตราคริ)', tips: 'ระวังสถานะเลือดออก (Bleeding) เตรียมยาแก้หรือเนื้อไว้' },
-      { id: 'pukei', name: 'Pukei-Pukei', thName: 'พูเคพูเค (Pukei-Pukei)', cat: 'normal', catTh: '🦖 มอนสเตอร์ทั่วไป', elem: 'water', weak: [{ n: '⚡ สายฟ้า', c: 'elem-thunder' }, { n: '❄️ น้ำแข็ง', c: 'elem-ice' }], parts: 'หัว > หาง', drops: 'Pukei Greaves, Poison Sac', tips: 'ตัดหางเพื่อลดวงกว้างของการพ่นหมอกพิษ' },
-      { id: 'jagras', name: 'Great Jagras', thName: 'โดสจากรัส (Great Jagras)', cat: 'normal', catTh: '🦖 มอนสเตอร์ทั่วไป', elem: 'fire', weak: [{ n: '🔥 ไฟ', c: 'elem-fire' }, { n: '⚡ สายฟ้า', c: 'elem-thunder' }], parts: 'ท้อง > หัว', drops: 'Great Jagras Mail/Coil (เซ็ตเริ่มต้นยอดนิยม)', tips: 'ตีช่วงท้องตอนพองเพื่อให้คายเหยื่อและล้มลงทันที' }
+      // หมวด A: Elder Dragons (3 ตัว)
+      { id: 'ruger-aidal', name: 'Ruger Aidal', thName: 'Ruger Aidal (รูเกอร์ ไอดัล)', cat: 'elder', catTh: 'Elder Dragon (บอสหลัก)', elem: 'dragon', weak: ['fire', 'ice'], parts: 'หาง (จุดอ่อนหลัก) > หัว > ปีกคริสตัล', drops: 'Radiantite Core, Ruger Crystal Horn, วัตถุดิบอาวุธระดับ VI', tips: 'มังกรโบราณประจำเกาะเอโซแลนด์ ดูดซับแร่ Radiantite สร้างหอกคริสตัล ใช้ Stylia (น้ำแข็ง) หรือ Midori/Freya (ไฟ) เล็งทำลายส่วนหางและคริสตัลบนหลัง' },
+      { id: 'nergigante', name: 'Nergigante', thName: 'Nergigante (เนอร์กิกันเต้)', cat: 'elder', catTh: 'Elder Dragon', elem: 'dragon', weak: ['thunder', 'dragon'], parts: 'หัว > ขาหน้า (หนามสีขาว)', drops: 'Nergigante Horn+, Tail, วัตถุดิบเซ็ต Nergigante VI', tips: 'รีบระดมตีหนามสีขาวให้แตกก่อนที่จะแข็งตัวเป็นสีดำ เพื่อทำให้บอสล้มและขัดจังหวะท่าพุ่งชน Divebomb' },
+      { id: 'kushala', name: 'Kushala Daora', thName: 'Kushala Daora (คุชาล่า ดาโอร่า)', cat: 'elder', catTh: 'Elder Dragon', elem: 'ice', weak: ['thunder', 'dragon'], parts: 'หัว > หาง', drops: 'Daora Dragon Scale+, วัตถุดิบเซ็ต Kushala Daora Tempest & Core Visage', tips: 'ควบคุมพายุหมุนรอบสนามรบ ใช้ธนูสายฟ้าอย่าง Luka ยิงเล็งที่หัวหรือรอจังหวะบอสลงพื้น' },
+
+      // หมวด B: Radiant Species (11 ตัว)
+      { id: 'rad-rathalos', name: 'Radiant Rathalos', thName: 'Radiant Rathalos (เรเดียนท์ ลิโอเลอุส)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Radiant Rathalos Ruby, วัตถุดิบอาวุธไฟระดับ VI', tips: 'เปลวไฟร้อนแรงระดับแมกมา ใช้หิ่งห้อยแสง (Flashfly) สกัดจังหวะบินขึ้นฟ้า' },
+      { id: 'rad-rathian', name: 'Radiant Rathian / Pink Rathian', thName: 'Radiant Rathian (เรเดียนท์ ลิโอเลอา)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Rath Heart Braces V, Radiant Rathian Spike', tips: 'เน้นตัดส่วนหางเพื่อลดระยะท่าฟาดหางพิษ' },
+      { id: 'rad-diablos', name: 'Radiant Diablos Nero', thName: 'Radiant Diablos Nero (เรเดียนท์ เดียโบลส เนโร)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['ice', 'water'], parts: 'ท้อง > หัว > ปีก', drops: 'Radiant Diablos Nero Coil VI / Greaves VI Materials', tips: 'เขาเสริมคริสตัลพุ่งทะลุพื้นดินอย่างรวดเร็ว ให้แดชหลบออกด้านข้างแนวเฉียงและเล็งตีใต้ท้อง' },
+      { id: 'rad-anjanath', name: 'Radiant Anjanath', thName: 'Radiant Anjanath (เรเดียนท์ แอนจานัฟ)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['water', 'ice'], parts: 'หัว > ลำคอ > ขา', drops: 'Radiant Anja Coil VI, Radiant Flame Sac', tips: 'ตีขาให้เสียหลักล้มแล้วซ้ำที่หัวและลำคอตอนเตรียมพ่นไฟ' },
+      { id: 'rad-kadachi', name: 'Radiant Tobi-Kadachi', thName: 'Radiant Tobi-Kadachi (เรเดียนท์ คาดาจิ)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'thunder', weak: ['water', 'fire'], parts: 'หาง > หัว', drops: 'Radiant Kadachi Strikebow VI / Vambraces Materials', tips: 'สะสมไฟฟ้าสถิตแรงสูงตามขน ให้โจมตีส่วนหางเพื่อตัดการชาร์จไฟฟ้า' },
+      { id: 'rad-barroth', name: 'Radiant Barroth', thName: 'Radiant Barroth (เรเดียนท์ โบรอส)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'water', weak: ['water', 'fire'], parts: 'ขาหน้า > หัว', drops: 'Radiant Barroth Helm V / VI Materials', tips: 'ใช้อาวุธธาตุน้ำยิงล้างเกราะโคลนออกก่อน จากนั้นใช้ธาตุไฟโจมตีซ้ำ' },
+      { id: 'rad-girros', name: 'Radiant Great Girros', thName: 'Radiant Great Girros (เรเดียนท์ เกรทกิร์รอส)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'thunder', weak: ['water', 'ice'], parts: 'หัว > หาง', drops: 'Radiant Girros Mail VI / Coil VI Materials', tips: 'ระวังเขี้ยวอัมพาตและลูกน้องในฝูง ให้กำจัดตัวลูกน้องรอบๆ ก่อน' },
+      { id: 'rad-tzitzi', name: 'Radiant Tzitzi-Ya-Ku', thName: 'Radiant Tzitzi-Ya-Ku (เรเดียนท์ ซิทซิ)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'thunder', weak: ['thunder', 'ice'], parts: 'หัว (แผงแสง)', drops: 'Radiant Tzitzi Coil VI Materials', tips: 'รีบตีทำลายแผงแสงที่หัวเพื่อหยุดท่าปล่อยแฟลชทำให้มึนงง' },
+      { id: 'rad-pukei', name: 'Radiant Pukei-Pukei', thName: 'Radiant Pukei-Pukei (เรเดียนท์ พูเคพูเค)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'thunder', weak: ['thunder', 'ice'], parts: 'หัว > หาง', drops: 'Radiant Pukei Greaves Materials', tips: 'ตัดหางเพื่อลดวงกว้างของการพ่นหมอกพิษ' },
+      { id: 'rad-kulu', name: 'Radiant Kulu-Ya-Ku', thName: 'Radiant Kulu-Ya-Ku (เรเดียนท์ คูลู-ยา-คู)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'water', weak: ['water'], parts: 'หัว > แขน (ตอนถือคริสตัล)', drops: 'Radiant Kulu Plume+, Crystal Shard', tips: 'ใช้ระเบิดแสงหรือการโจมตีหนักทำให้ทำหินคริสตัลหลุดจากมือ' },
+      { id: 'rad-jyura', name: 'Radiant Jyuratodus', thName: 'Radiant Jyuratodus (เรเดียนท์ จูราโทดัส)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'water', weak: ['thunder', 'fire'], parts: 'หัว > ครีบหลัง', drops: 'Radiant Jyura Helm VI / Cannon Materials', tips: 'ใช้ธาตุน้ำล้างเกราะโคลนออกก่อนแล้วระดมยิงด้วยธาตุสายฟ้า' },
+
+      // หมวด C: มอนสเตอร์ขนาดใหญ่ทั่วไป & สายพันธุ์ย่อย (18 ตัว)
+      { id: 'rathalos', name: 'Rathalos', thName: 'Rathalos (ลิโอเลอุส)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Rathalos Mail, Rathalos Plate', tips: 'ยิง Flashfly สกัดตอนบินขึ้นฟ้าและเล็งส่วนหัว' },
+      { id: 'rathian', name: 'Rathian', thName: 'Rathian (ลิโอเลอา)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Rathian Helm/Mail/Coil (เซ็ตฮีล)', tips: 'ตัดหางเพื่อลดระยะท่าฟาดหางติดพิษ' },
+      { id: 'pink-rathian', name: 'Pink Rathian', thName: 'Pink Rathian (พิงก์ลิโอเลอา)', cat: 'normal', catTh: 'สายพันธุ์ย่อย', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > หาง > ปีก', drops: 'Rath Heart Helm / Braces Materials', tips: 'เปลือกแข็งกว่า Rathian ปกติและฟาดหางแนวเฉียงกว้างขึ้น' },
+      { id: 'diablos', name: 'Diablos', thName: 'Diablos (เดียโบลส)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'ice', weak: ['ice', 'water'], parts: 'ท้อง > หัว > ปีก', drops: 'Diablos Coil/Greaves Materials', tips: 'แดชหลบจังหวะมุดดินพุ่งขึ้นและตีใต้ท้อง' },
+      { id: 'black-diablos', name: 'Black Diablos', thName: 'Black Diablos (แบล็กเดียโบลส)', cat: 'normal', catTh: 'สายพันธุ์ย่อย', elem: 'ice', weak: ['ice', 'water'], parts: 'ท้อง > หัว', drops: 'Diablos Nero Materials', tips: 'ความเร็วพุ่งชนสูงกว่าปกติ ใช้กับดักหรือหลบออกด้านข้าง' },
+      { id: 'anjanath', name: 'Anjanath', thName: 'Anjanath (แอนจานัฟ)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'water', weak: ['water', 'ice'], parts: 'หัว > ลำคอ > ขา', drops: 'Anja Helm / Coil, Flame Sac', tips: 'ตีขาให้ล้มแล้วซ้ำที่หัวและลำคอ' },
+      { id: 'tobi-kadachi', name: 'Tobi-Kadachi', thName: 'Tobi-Kadachi (โทบิ-คาดาจิ)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'thunder', weak: ['water', 'fire'], parts: 'หาง > หัว', drops: 'Kadachi Helm / Strikebow Materials', tips: 'โจมตีหางเพื่อลดสถานะชาร์จไฟฟ้า' },
+      { id: 'barroth', name: 'Barroth', thName: 'Barroth (โบรอส)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'water', weak: ['water', 'fire'], parts: 'ขาหน้า > หัว', drops: 'Barroth Helm / Mail / Lance Materials', tips: 'ใช้น้ำล้างโคลนแล้วใช้ไฟโจมตีซ้ำ' },
+      { id: 'great-jagras', name: 'Great Jagras', thName: 'Great Jagras (โดสจากรัส)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'fire', weak: ['fire', 'thunder'], parts: 'ท้อง > หัว', drops: 'Great Jagras Mail / Coil (เซ็ตเริ่มต้น)', tips: 'ตีท้องตอนพองเพื่อให้ล้มลงทันที' },
+      { id: 'great-girros', name: 'Great Girros', thName: 'Great Girros (เกรทกิร์รอส)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'thunder', weak: ['water', 'ice'], parts: 'หัว > หาง', drops: 'Girros Vambraces / Mail Materials', tips: 'กำจัดลูกน้องรอบตัวก่อนเพื่อกันโดนรุมอัมพาต' },
+      { id: 'tzitzi-ya-ku', name: 'Tzitzi-Ya-Ku', thName: 'Tzitzi-Ya-Ku (ซิทซิ-ยา-คู)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'thunder', weak: ['thunder', 'ice'], parts: 'หัว (แผงแสง)', drops: 'Tzitzi Vambraces / Mail Materials', tips: 'ทำลายแผงแสงที่หัวเพื่อหยุดท่าแฟลช' },
+      { id: 'pukei-pukei', name: 'Pukei-Pukei', thName: 'Pukei-Pukei (พูเคพูเค)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'thunder', weak: ['thunder', 'ice'], parts: 'หัว > หาง', drops: 'Pukei Edge / Poison Sac', tips: 'ตัดหางเพื่อลดการพ่นพิษด้านหลัง' },
+      { id: 'kulu-ya-ku', name: 'Kulu-Ya-Ku', thName: 'Kulu-Ya-Ku (คูลู-ยา-คู)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'water', weak: ['water'], parts: 'หัว > แขน', drops: 'Kulu Plume, Bird Wyvern Gem', tips: 'ตีมือให้ทำหินหลุด' },
+      { id: 'jyuratodus', name: 'Jyuratodus', thName: 'Jyuratodus (จูราโทดัส)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'water', weak: ['thunder', 'fire'], parts: 'หัว > ครีบหลัง', drops: 'Jyuratodus Helm / Mail / Shooter', tips: 'ใช้ธาตุสายฟ้าโจมตีหลังล้างโคลนออก' },
+      { id: 'legiana', name: 'Legiana', thName: 'Legiana (เลเจียน่า)', cat: 'normal', catTh: 'มอนสเตอร์เขตหนาว', elem: 'ice', weak: ['thunder', 'fire'], parts: 'หัว > ปีก', drops: 'Legiana Helm / Mail / Coil / Twin Blades', tips: 'ใช้ Flashfly สกัดตอนบินปล่อยคลื่นน้ำแข็ง' },
+      { id: 'odogaron', name: 'Odogaron', thName: 'Odogaron (โอโดการอน)', cat: 'normal', catTh: 'มอนสเตอร์หุบเขา', elem: 'dragon', weak: ['ice', 'thunder'], parts: 'หัว > ขาหน้า', drops: 'Odogaron Helm / Braces (เซ็ตคริติคอล)', tips: 'ระวังสถานะเลือดออกและจังหวะพุ่งข่วนต่อเนื่อง' },
+      { id: 'paolumu', name: 'Paolumu', thName: 'Paolumu (เปาโลมู)', cat: 'normal', catTh: 'มอนสเตอร์ทั่วไป', elem: 'fire', weak: ['fire', 'thunder'], parts: 'ถุงลมที่คอ > หัว', drops: 'Lumu Mail VI / Greaves VI Materials', tips: 'ยิงถุงลมที่คอตอนพองตัวให้แตกเพื่อทำให้ร่วงลงพื้น' },
+      { id: 'radobaan', name: 'Radobaan', thName: 'Radobaan (ราโดบาน)', cat: 'normal', catTh: 'มอนสเตอร์หุบเขา', elem: 'dragon', weak: ['dragon', 'ice'], parts: 'หัว > ขาหลัง (เกราะกระดูก)', drops: 'Radobaan Bone+, Sleep Sac', tips: 'ทำลายเกราะกระดูกตามตัวเพื่อเปิดจุดอ่อนสีแดง' }
     ];
 
     // =========================================================================
-    // ฟังก์ชันสร้างการ์ดบิลชุดเกราะสไตล์ในเกมจริง (ใช้ร่วมกันทั้งหน้าจัดบิลด์และหน้าตัวละคร)
+    // 5. Render UI Components (ไม่มีอิโมติคอน ใช้ SVG และรูปภาพจริงทั้งหมด)
     // =========================================================================
-    function buildInGameCardHTML(buildObj, authorTag = '') {
+    function renderQuickMenus() {
+      const items = [
+        { href: '#characters', label: 'ตัวละคร (13 ตัว)', svg: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/>' },
+        { href: '#builds', label: 'จัดบิลด์ & เกราะ', svg: '<path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/>' },
+        { href: '#monsters', label: 'มอนสเตอร์ (32)', svg: '<path d="M6 4c2 5 2 11 0 16M12 4c2 5 2 11 0 16M18 4c2 5 2 11 0 16"/>' },
+        { href: '#endemic', label: 'สัตว์ท้องถิ่น & คู่หู', svg: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>' },
+        { href: '#weapons', label: 'เทียร์อาวุธ 7 ชนิด', svg: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5M16 16l4 4"/>' },
+        { href: '#teams', label: 'ธาตุ & จัดทีมเมต้า', svg: '<polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>' },
+        { href: '#guide', label: 'คู่มือต้น–เอ็นเกม', svg: '<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>' },
+        { href: '#codes', label: 'โค้ดไอเทมฟรี', svg: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/>' },
+        { href: '#guild', label: 'ข้อมูลกิลด์ไทย', svg: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/>' }
+      ];
+      const html = items.map(it => `
+        <a href="${it.href}" class="qmenu-card">
+          <div class="qmenu-ico-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${it.svg}</svg>
+          </div>
+          <span>${it.label}</span>
+        </a>
+      `).join('');
+      document.getElementById('homeQuickGrid').innerHTML = html;
+      document.getElementById('menuPageGrid').innerHTML = html;
+    }
+
+    function buildInGameCardHTML(buildObj) {
+      const elemNames = { fire: 'ธาตุไฟ', water: 'ธาตุน้ำ', thunder: 'ธาตุสายฟ้า', ice: 'ธาตุน้ำแข็ง', dragon: 'ธาตุมังกร', 'all-elem': 'เปลี่ยนได้ทุกธาตุ' };
+      const elLabel = elemNames[buildObj.elem] || 'ธาตุผสม';
+
       const armorHTML = buildObj.armor.map(a => `
         <div class="armor-row">
           <span class="slot-label">${a.slot}</span>
-          <div class="armor-mini-ico">${getArmorMiniIcon(a.slot)}</div>
+          <div class="armor-thumb-box">${renderEquipImage(a.name, a.slot, buildObj.elem)}</div>
           <span class="armor-name">${a.name}</span>
         </div>
       `).join('');
 
-      const skillsHTML = buildObj.skills.map(s => {
+      const inksHTML = (buildObj.inks || []).map(ink => `
+        <div class="ink-bonus-row">
+          <div class="ink-badge-sq" style="background-color:${ink.color}22; border:1.5px solid ${ink.color};">
+            ${getElementSVG(buildObj.elem, 14)}
+          </div>
+          <div>
+            <div class="ink-title">${ink.name}</div>
+            <div class="ink-lines">${ink.lines.map(l => `<div>${l}</div>`).join('')}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const skillsHTML = (buildObj.skills || []).map(s => {
         const isMax = s.lv >= s.max;
         let segs = '';
         for (let i = 1; i <= s.max; i++) {
@@ -2307,7 +2393,7 @@
         return `
           <div class="skill-bar-row">
             <div class="sb-head">
-              <span class="sb-name">• ${s.name} <span style="color:var(--text-muted); font-weight:400; font-size:0.76rem;">(${s.th})</span></span>
+              <span><strong>${s.name}</strong> <span style="color:var(--text-muted); font-size:0.75rem;">(${s.th})</span></span>
               <span class="sb-lv ${isMax ? 'maxed' : ''}">Lv${s.lv}/${s.max} ${isMax ? 'เต็ม' : ''}</span>
             </div>
             <div class="segments">${segs}</div>
@@ -2315,54 +2401,71 @@
         `;
       }).join('');
 
-      const setsHTML = buildObj.sets.map(st => `
-        <div class="set-bonus-box">
-          <div class="set-title">🛡️ ${st.title}</div>
-          ${st.lines.map(l => `<div class="set-line">✔ ${l}</div>`).join('')}
-        </div>
-      `).join('');
-
-      const visagesHTML = buildObj.visages.map((v, idx) => `
-        <div class="visage-slot ${idx === 0 ? 'core' : ''}">
-          <span style="font-size:1rem;">🃏</span>
-          <span style="line-height:1.1; margin-top:2px;">${v.replace(' (CORE)', '')}</span>
-          ${idx === 0 ? '<span class="core-tag">CORE</span>' : ''}
-        </div>
-      `).join('');
-
       return `
         <div class="ingame-build-card">
-          <div class="build-card-top">
-            <div class="build-card-title">${buildObj.label}</div>
-            ${authorTag ? `<div class="build-card-author">${authorTag}</div>` : ''}
+          <div class="build-elem-banner">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              ${getElementSVG(buildObj.elem, 16)} ${elLabel} • ${buildObj.label}
+            </span>
           </div>
 
           <div class="weapon-showcase">
-            <div class="equip-icon-box" style="font-size:1.35rem;">${buildObj.weapon.icon}</div>
+            <div class="weapon-thumb-wrap">
+              <div class="diamond-elem-badge">${getElementSVG(buildObj.elem, 11)}</div>
+              ${renderEquipImage(buildObj.weapon.name, 'weapon', buildObj.elem)}
+            </div>
             <div>
-              <div style="font-weight:700; color:var(--gold); font-size:0.96rem;">${buildObj.weapon.name}</div>
-              <div class="weapon-stats-line">${buildObj.weapon.stats}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">อาวุธ</div>
+              <div style="font-weight:700; color:var(--gold); font-size:0.98rem;">${buildObj.weapon.name}</div>
+              <div style="font-size:0.82rem; color:var(--text-main); margin-top:2px;">${buildObj.weapon.stats}</div>
             </div>
           </div>
 
+          <div class="gold-divider"></div>
+
           <div class="armor-slot-list">${armorHTML}</div>
 
+          ${buildObj.coreVisage ? `
+            <div class="core-visage-panel">
+              <div class="core-visage-card">
+                <div class="core-visage-inner">
+                  ${renderMonsterImage({ id: buildObj.coreVisage.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: buildObj.coreVisage.name, catTh: 'CORE VISAGE', elem: buildObj.elem })}
+                </div>
+              </div>
+              <div>
+                <div style="font-size:0.68rem; letter-spacing:1.2px; color:var(--gold); font-weight:700;">CORE VISAGE</div>
+                <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${buildObj.coreVisage.name}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${buildObj.coreVisage.desc}</div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="ink-bonus-list">${inksHTML}</div>
+
           <div class="skill-bar-box">${skillsHTML}</div>
-
-          ${setsHTML}
-
-          <div class="visage-strip">
-            <span class="visage-label">VISAGE</span>
-            ${visagesHTML}
-          </div>
         </div>
       `;
     }
 
-    // =========================================================================
-    // Render ตัวละครแยกธาตุ + Dual Tier (ตัวหลัก vs บอท)
-    // =========================================================================
+    // Render ตัวละคร 13 ตัว
     let currentElem = 'all';
+
+    function renderCharFilterBar() {
+      const filters = [
+        { id: 'all', label: 'ทั้งหมด (13)', el: null },
+        { id: 'fire', label: 'ธาตุไฟ (2)', el: 'fire' },
+        { id: 'ice', label: 'ธาตุน้ำแข็ง (2)', el: 'ice' },
+        { id: 'thunder', label: 'ธาตุสายฟ้า (3)', el: 'thunder' },
+        { id: 'water', label: 'ธาตุน้ำ (2)', el: 'water' },
+        { id: 'dragon', label: 'ธาตุมังกร (3)', el: 'dragon' },
+        { id: 'all-elem', label: 'เปลี่ยนได้ทุกธาตุ (1)', el: 'all-elem' }
+      ];
+      document.getElementById('charFilterBar').innerHTML = filters.map(f => `
+        <button class="filter-btn ${f.id === currentElem ? 'active' : ''}" onclick="setCharElem('${f.id}', this)">
+          ${f.el ? getElementSVG(f.el, 14) : ''} ${f.label}
+        </button>
+      `).join('');
+    }
 
     function setCharElem(elem, btn) {
       currentElem = elem;
@@ -2384,9 +2487,9 @@
       grid.innerHTML = list.map(c => `
         <div class="char-card" onclick="openCharacterModal('${c.id}')">
           <div class="art-frame">
-            ${getPortraitSVG(c.name, c.weaponType, c.element, c.emoji)}
+            ${renderCharacterImage(c)}
             <span class="role-pill-top">${c.role.split(' ')[0]}</span>
-            <span class="elem-pill ${c.elemClass}">${c.elemTh}</span>
+            <span class="elem-pill ${c.elemClass}">${getElementSVG(c.element, 12)} ${c.elemTh}</span>
           </div>
           <div class="char-body">
             <div class="char-name">${c.thName}</div>
@@ -2402,7 +2505,7 @@
               </div>
             </div>
             <div class="card-footer-cta">
-              <span>ดูสกิล บิลชุด & การ์ด</span>
+              <span>เปิดดูสกิล & บิลชุดครบ</span>
               <span>→</span>
             </div>
           </div>
@@ -2410,9 +2513,7 @@
       `).join('');
     }
 
-    // =========================================================================
-    // Render คลังจัดบิลด์รวม (ต้นเกม / กลางเกม / เอ็นเกม)
-    // =========================================================================
+    // Render คลังจัดบิลด์
     let currentBuildStage = 'all';
 
     function setBuildStage(stage, btn) {
@@ -2425,20 +2526,17 @@
     function renderBuildsPage() {
       const container = document.getElementById('buildsContainer');
       const presets = [
-        { stage: 'endgame', author: 'Endgame Meta • Ink of Might 4/4', data: CHARACTERS.find(c => c.id === 'midori').builds.endgame },
-        { stage: 'endgame', author: 'Radiant Thunder Bow • Lv7 MAX', data: CHARACTERS.find(c => c.id === 'luka').builds.endgame },
-        { stage: 'mid', author: 'บิ้วธนูกลางเกม โดย ToriNed', data: CHARACTERS.find(c => c.id === 'freya').builds.mid },
-        { stage: 'endgame', author: 'Stylia Ice Carry VI', data: CHARACTERS.find(c => c.id === 'stylia').builds.endgame },
-        { stage: 'early', author: 'บิลเริ่มต้นสายฟรี (ปืนหนัก)', data: CHARACTERS.find(c => c.id === 'fated').builds.early }
+        { stage: 'endgame', data: CHARACTERS.find(c => c.id === 'fated').builds.endgame },
+        { stage: 'endgame', data: CHARACTERS.find(c => c.id === 'midori').builds.endgame },
+        { stage: 'endgame', data: CHARACTERS.find(c => c.id === 'luka').builds.endgame },
+        { stage: 'mid', data: CHARACTERS.find(c => c.id === 'freya').builds.mid },
+        { stage: 'early', data: CHARACTERS.find(c => c.id === 'fated').builds.early }
       ];
-
       const filtered = presets.filter(p => currentBuildStage === 'all' || p.stage === currentBuildStage);
-      container.innerHTML = filtered.map(p => buildInGameCardHTML(p.data, p.author)).join('');
+      container.innerHTML = filtered.map(p => buildInGameCardHTML(p.data)).join('');
     }
 
-    // =========================================================================
-    // Render มอนสเตอร์ทั้งหมด
-    // =========================================================================
+    // Render มอนสเตอร์ 32 ตัว
     let currentMonCat = 'all';
 
     function setMonsterCat(cat, btn) {
@@ -2451,21 +2549,22 @@
     function renderMonsters() {
       const grid = document.getElementById('monsterGrid');
       const kw = (document.getElementById('monsterSearch')?.value || '').toLowerCase();
+      const elemMap = { fire: 'ไฟ', water: 'น้ำ', thunder: 'สายฟ้า', ice: 'น้ำแข็ง', dragon: 'มังกร' };
 
       const list = MONSTERS.filter(m => {
         const matchCat = currentMonCat === 'all' || m.cat === currentMonCat;
-        const weakStr = m.weak.map(w => w.n).join(' ').toLowerCase();
-        const matchText = m.name.toLowerCase().includes(kw) || m.thName.toLowerCase().includes(kw) || weakStr.includes(kw);
+        const weakNames = m.weak.map(w => elemMap[w] || w).join(' ');
+        const matchText = m.name.toLowerCase().includes(kw) || m.thName.toLowerCase().includes(kw) || weakNames.includes(kw);
         return matchCat && matchText;
       });
 
       grid.innerHTML = list.map(m => {
-        const icon = m.cat === 'elder' ? '👑' : (m.cat === 'radiant' ? '✨' : '🐉');
-        const weakBadges = m.weak.map(w => `<span class="dt-badge ${w.c}" style="margin-right:3px;">${w.n}</span>`).join('');
+        const weakBadges = m.weak.map(w => `<span class="dt-badge elem-${w}" style="margin-right:3px;">${getElementSVG(w, 11)} ${elemMap[w]}</span>`).join('');
         return `
           <div class="char-card" onclick="openMonsterModal('${m.id}')">
             <div class="art-frame">
-              ${getPortraitSVG(m.name, m.catTh, m.elem, icon)}
+              ${renderMonsterImage(m)}
+              <span class="role-pill-top">${m.catTh}</span>
             </div>
             <div class="char-body">
               <div class="char-name">${m.thName}</div>
@@ -2480,14 +2579,12 @@
       }).join('');
     }
 
-    // =========================================================================
-    // เปิดหน้าต่าง Modal ตัวละคร (รวบข้อมูลทุกอย่างของตัวนั้นไว้ในที่เดียว!)
-    // =========================================================================
+    // Modal ตัวละคร (รวมทุกอย่างของตัวละครนั้นในหน้าเดียว)
     function openCharacterModal(id) {
       const c = CHARACTERS.find(item => item.id === id);
       if (!c) return;
 
-      document.getElementById('modalTitle').innerText = `${c.thName} — ข้อมูลตัวละครฉบับสมบูรณ์`;
+      document.getElementById('modalTitle').innerText = `${c.thName} — ข้อมูลฉบับสมบูรณ์`;
 
       const skillsHTML = c.skills.map(s => `
         <div style="background:var(--bg-dark-box); border:1px solid var(--border); border-radius:9px; padding:10px 12px; margin-bottom:8px;">
@@ -2511,40 +2608,38 @@
 
       document.getElementById('modalContent').innerHTML = `
         <div class="modal-hero">
-          <div class="modal-hero-art">
-            ${getPortraitSVG(c.name, c.role, c.element, c.emoji)}
-          </div>
+          <div class="modal-hero-art">${renderCharacterImage(c)}</div>
           <div class="modal-hero-info">
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-              <span class="dt-badge ${c.elemClass}">${c.elemTh}</span>
+              <span class="dt-badge ${c.elemClass}">${getElementSVG(c.element, 12)} ${c.elemTh}</span>
               <span class="dt-badge tier-${c.mainTier.toLowerCase()}">ตัวหลัก: TIER ${c.mainTier}</span>
               <span class="dt-badge tier-${c.botTier.toLowerCase()}">บอทในทีม: TIER ${c.botTier}</span>
             </div>
-            <h2 style="font-size:1.25rem; color:var(--text-main);">${c.thName}</h2>
+            <h2 style="font-size:1.22rem; color:var(--text-main);">${c.thName}</h2>
             <div style="font-size:0.82rem; color:var(--gold); margin-bottom:6px;">อาวุธ: ${c.weaponType}</div>
-            <p style="font-size:0.85rem; color:var(--text-muted);">${c.summary}</p>
-            <div style="margin-top:8px; font-size:0.82rem; color:var(--emerald-bright);">💡 <strong>บทบาทในทีม:</strong> ${c.botNote}</div>
-            <div class="gift-banner">🎁 ${c.gift}</div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">${c.summary}</p>
+            <div style="margin-top:8px; font-size:0.82rem; color:var(--emerald-bright);"><strong>บทบาทในทีม:</strong> ${c.botNote}</div>
+            <div class="gift-banner">${c.gift}</div>
           </div>
         </div>
 
         <div class="modal-tabs">
-          <button class="mtab-btn active" onclick="scrollModalSec('sec-builds', this)">🛡️ บิลชุด (ต้น–เอ็นเกม)</button>
-          <button class="mtab-btn" onclick="scrollModalSec('sec-insights', this)">🔥 Insights 1–6</button>
-          <button class="mtab-btn" onclick="scrollModalSec('sec-skills', this)">⚡ สกิล & Trait</button>
+          <button class="mtab-btn active" onclick="scrollModalSec('sec-builds', this)">บิลชุด (ต้น–เอ็นเกม)</button>
+          <button class="mtab-btn" onclick="scrollModalSec('sec-insights', this)">Insights 1–6</button>
+          <button class="mtab-btn" onclick="scrollModalSec('sec-skills', this)">สกิล & Trait</button>
         </div>
 
         <div class="modal-body">
-          <h3 class="m-sec-title" id="sec-builds">🛡️ บิลชุดเกราะ อาวุธ และการ์ด Visage (ต้นเกม → กลางเกม → เอ็นเกม)</h3>
-          ${buildInGameCardHTML(c.builds.early, 'ระยะเริ่มต้น')}
-          ${buildInGameCardHTML(c.builds.mid, 'ระยะกลางเกม')}
-          ${buildInGameCardHTML(c.builds.endgame, 'ระยะท้ายเกมสูงสุด')}
+          <h3 class="m-sec-title" id="sec-builds">บิลชุดเกราะ อาวุธ และ Core Visage (ต้นเกม → กลางเกม → เอ็นเกม)</h3>
+          ${buildInGameCardHTML(c.builds.early)}
+          ${buildInGameCardHTML(c.builds.mid)}
+          ${buildInGameCardHTML(c.builds.endgame)}
 
-          <h3 class="m-sec-title" id="sec-insights">🔥 INSIGHTS 1–6 (ปลดล็อกขั้นตัวละคร)</h3>
+          <h3 class="m-sec-title" id="sec-insights">INSIGHTS 1–6 (ปลดล็อกขั้นตัวละคร)</h3>
           ${insightsHTML}
 
-          <h3 class="m-sec-title" id="sec-skills">⚡ TRAIT & สกิลประจำตัวละคร</h3>
-          <div style="background:#153626; border-left:4px solid var(--gold); padding:9px 12px; border-radius:8px; margin-bottom:10px; font-size:0.86rem;">
+          <h3 class="m-sec-title" id="sec-skills">TRAIT & สกิลประจำตัวละคร</h3>
+          <div style="background:#153626; border-left:4px solid var(--gold); padding:9px 12px; border-radius:8px; margin-bottom:10px; font-size:0.85rem;">
             <strong style="color:var(--gold);">TRAIT:</strong> ${c.trait}
           </div>
           ${skillsHTML}
@@ -2562,36 +2657,31 @@
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // =========================================================================
-    // เปิดหน้าต่าง Modal มอนสเตอร์
-    // =========================================================================
+    // Modal มอนสเตอร์
     function openMonsterModal(id) {
       const m = MONSTERS.find(item => item.id === id);
       if (!m) return;
-
-      const icon = m.cat === 'elder' ? '👑' : (m.cat === 'radiant' ? '✨' : '🐉');
-      const weakBadges = m.weak.map(w => `<span class="dt-badge ${w.c}" style="margin-right:4px;">${w.n}</span>`).join('');
+      const elemMap = { fire: 'ไฟ', water: 'น้ำ', thunder: 'สายฟ้า', ice: 'น้ำแข็ง', dragon: 'มังกร' };
+      const weakBadges = m.weak.map(w => `<span class="dt-badge elem-${w}" style="margin-right:4px;">${getElementSVG(w, 12)} ${elemMap[w]}</span>`).join('');
 
       document.getElementById('modalTitle').innerText = `${m.thName} — จุดอ่อนและข้อมูลการล่า`;
       document.getElementById('modalContent').innerHTML = `
         <div class="modal-hero">
-          <div class="modal-hero-art">
-            ${getPortraitSVG(m.name, m.catTh, m.elem, icon)}
-          </div>
+          <div class="modal-hero-art">${renderMonsterImage(m)}</div>
           <div class="modal-hero-info">
-            <span class="top-badge">${m.catTh}</span>
-            <h2 style="font-size:1.25rem; color:var(--text-main); margin:6px 0;">${m.thName}</h2>
-            <div style="font-size:0.88rem; margin-bottom:6px;"><strong>ธาตุที่แพ้ทาง:</strong> ${weakBadges}</div>
-            <div style="font-size:0.85rem; color:var(--gold);"><strong>จุดอ่อนที่ควรเล็ง:</strong> ${m.parts}</div>
+            <span style="font-size:0.74rem; background:var(--gold-soft); color:var(--gold); border:1px solid var(--border-gold); padding:2px 9px; border-radius:999px;">${m.catTh}</span>
+            <h2 style="font-size:1.22rem; color:var(--text-main); margin:6px 0;">${m.thName}</h2>
+            <div style="font-size:0.86rem; margin-bottom:6px;"><strong>ธาตุที่แพ้ทาง:</strong> ${weakBadges}</div>
+            <div style="font-size:0.84rem; color:var(--gold);"><strong>จุดอ่อนที่ควรเล็ง:</strong> ${m.parts}</div>
           </div>
         </div>
         <div class="modal-body">
-          <h3 class="m-sec-title">💎 ไอเทมดรอปและวัตถุดิบคราฟต์ (Drops)</h3>
-          <div style="background:var(--bg-dark-box); border:1px solid var(--border); padding:10px 12px; border-radius:9px; font-size:0.88rem; margin-bottom:12px;">
+          <h3 class="m-sec-title">ไอเทมดรอปและวัตถุดิบคราฟต์ (Drops)</h3>
+          <div style="background:var(--bg-dark-box); border:1px solid var(--border); padding:10px 12px; border-radius:9px; font-size:0.86rem; margin-bottom:12px;">
             ${m.drops}
           </div>
-          <h3 class="m-sec-title">⚔️ เทคนิคการล่าและการรับมือ</h3>
-          <div style="background:var(--bg-dark-box); border-left:4px solid var(--gold); padding:10px 12px; border-radius:9px; font-size:0.88rem; line-height:1.65;">
+          <h3 class="m-sec-title">เทคนิคการล่าและการรับมือ</h3>
+          <div style="background:var(--bg-dark-box); border-left:4px solid var(--gold); padding:10px 12px; border-radius:9px; font-size:0.86rem; line-height:1.65;">
             ${m.tips}
           </div>
         </div>
@@ -2605,9 +2695,6 @@
       document.getElementById('detailModal').classList.remove('open');
     }
 
-    // =========================================================================
-    // ระบบเปลี่ยนหน้าและการคัดลอกโค้ด
-    // =========================================================================
     function showPage() {
       if (!window.location.hash) {
         window.location.hash = '#home';
@@ -2646,6 +2733,8 @@
 
     window.addEventListener('hashchange', showPage);
     window.addEventListener('DOMContentLoaded', () => {
+      renderQuickMenus();
+      renderCharFilterBar();
       renderCharacters();
       renderBuildsPage();
       renderMonsters();

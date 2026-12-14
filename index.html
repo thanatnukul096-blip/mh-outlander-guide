@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MH Outlander TH Guild — ฐานข้อมูลและไกด์เกมฉบับสมบูรณ์</title>
+  <title>MH Outlander TH Guild — Wiki, Tier List & Builds</title>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -13,6 +13,8 @@
       --bg-nav: #0f1520;
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue-active: #1d4ed8;
+      --blue-border: #3b82f6;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --border: #243042;
@@ -24,6 +26,9 @@
       --assault: #f97316;
       --disruptor: #06b6d4;
       --support: #22c55e;
+      --tier-ss: #ef4444;
+      --tier-s: #f59e0b;
+      --tier-a: #3b82f6;
     }
 
     * {
@@ -36,9 +41,10 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
+    /* ===== Header ===== */
     header {
       position: sticky;
       top: 0;
@@ -48,81 +54,109 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-container {
+    .top-bar {
       max-width: 1080px;
       margin: 0 auto;
       padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .nav-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--accent);
       text-decoration: none;
-      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .version-tag {
       font-size: 0.75rem;
       background: var(--accent-soft);
       color: var(--accent);
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-
-    .nav-links::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      border: 1px solid transparent;
-      transition: 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-      background-color: var(--bg-card);
-    }
-
-    .nav-links a.active {
-      background-color: var(--accent);
-      color: #000;
-      font-weight: 600;
-    }
-
     main {
       max-width: 1080px;
-      margin: 20px auto;
-      padding: 0 16px;
+      margin: 16px auto;
+      padding: 0 14px;
     }
 
+    /* ===== Game8-Style Quick Grid Menu ===== */
+    .wiki-menu-wrap {
+      background-color: var(--bg-nav);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .wiki-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .wiki-menu-header strong {
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .quick-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.25;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    .quick-btn.active {
+      background-color: var(--blue-active);
+      border-color: var(--blue-border);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .quick-btn span.icon {
+      font-size: 1.05rem;
+    }
+
+    /* ===== Page Sections ===== */
     .page-section {
       display: none;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     .page-section.active {
@@ -130,87 +164,46 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .breadcrumb span {
+      color: var(--accent);
+    }
+
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--text-main);
       margin-bottom: 4px;
+      line-height: 1.3;
     }
 
     .section-subtitle {
       color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
 
-    .hero {
-      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: 1.65rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      max-width: 660px;
-      margin: 0 auto 20px;
-      font-size: 0.94rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #000;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.92rem;
-    }
-
-    .btn-outline {
-      display: inline-block;
-      background-color: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.92rem;
-    }
-
+    /* ===== Cards & Grids ===== */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       transition: 0.2s;
     }
 
@@ -222,27 +215,28 @@
     .card h3 {
       color: var(--accent);
       margin-bottom: 6px;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
     }
 
     .card p, .card li {
       color: var(--text-muted);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
 
     .card ul {
       padding-left: 18px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .card li {
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .badge-row {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
       margin-bottom: 8px;
     }
 
@@ -250,11 +244,22 @@
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
     }
+
+    .tier-badge {
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tier-ss { background-color: var(--tier-ss); }
+    .tier-s { background-color: var(--tier-s); color: #000; }
+    .tier-a { background-color: var(--tier-a); }
 
     .role-assault { background: rgba(249, 115, 22, 0.16); color: var(--assault); }
     .role-disruptor { background: rgba(6, 182, 212, 0.16); color: var(--disruptor); }
@@ -264,45 +269,42 @@
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-main);
     }
 
-    .card-link {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
+    /* ===== Search & Filters ===== */
     .search-box {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background-color: var(--bg-card);
       color: var(--text-main);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
     }
 
     .filter-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
     }
 
     .filter-btn {
       background-color: var(--bg-card);
       color: var(--text-muted);
       border: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -314,25 +316,26 @@
       font-weight: 600;
     }
 
+    /* ===== Tables ===== */
     .table-wrap {
       overflow-x: auto;
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 620px;
+      min-width: 580px;
     }
 
     th, td {
-      padding: 12px 14px;
+      padding: 11px 13px;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      font-size: 0.89rem;
+      font-size: 0.88rem;
     }
 
     th {
@@ -353,7 +356,7 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #fff;
       margin-right: 4px;
@@ -364,345 +367,541 @@
     .elem-ice { background: var(--ice); color: #000; }
     .elem-dragon { background: var(--dragon); }
 
+    /* ===== Build & Code Boxes ===== */
+    .build-spec {
+      background-color: #0f1520;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .build-spec div {
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .build-spec strong {
+      color: var(--text-main);
+    }
+
+    .code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0f1520;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .code-text {
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.6px;
+      font-size: 0.98rem;
+    }
+
+    .copy-btn {
+      background-color: var(--accent);
+      color: #000;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.82rem;
-      padding: 28px 16px;
+      font-size: 0.8rem;
+      padding: 24px 16px;
       border-top: 1px solid var(--border);
-      margin-top: 40px;
+      margin-top: 36px;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="nav-container">
-      <div class="nav-top">
-        <a href="#home" class="logo">⚔️ MH OUTLANDER TH GUILD</a>
-        <span class="version-tag">Aesoland Wiki</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#home" data-page="home">หน้าแรก</a>
-        <a href="#guide" data-page="guide">แนวทางผู้เล่น</a>
-        <a href="#weapons" data-page="weapons">นักผจญภัย & คู่หู</a>
-        <a href="#monsters" data-page="monsters">มอนสเตอร์</a>
-        <a href="#guild" data-page="guild">ข้อมูลกิลด์</a>
-      </nav>
+    <div class="top-bar">
+      <a href="#tier-chars" class="logo">⚔️ MH OUTLANDER TH GUILD</a>
+      <span class="version-tag">Aesoland Wiki</span>
     </div>
   </header>
 
   <main>
-    <!-- 1. หน้าแรก (#home) -->
-    <section id="home" class="page-section">
-      <div class="hero">
-        <h1>ศูนย์รวมข้อมูล Monster Hunter Outlanders</h1>
-        <p>คู่มือการผจญภัยบนเกาะเอโซแลนด์ (Aesoland) รวบรวมข้อมูลนักผจญภัยทั้ง 3 คลาส ระบบคู่หู วิธีรับมือมอนสเตอร์กลายพันธุ์ Radiant Species และแนวทางปั้นไอดีสายฟรี</p>
-        <div class="btn-group">
-          <a href="#guide" class="btn">คู่มือเริ่มต้น – ท้ายเกม</a>
-          <a href="#weapons" class="btn-outline">ดูรายชื่อนักผจญภัย & คู่หู</a>
-        </div>
+    <!-- แถบเมนู 9 โหมดหลักสไตล์ Wiki -->
+    <div class="wiki-menu-wrap">
+      <div class="wiki-menu-header">
+        <strong>📖 หมวดหมู่ฐานข้อมูลเกม (เลือกโหมด)</strong>
+        <span>อัปเดตข้อมูลเกาะเอโซแลนด์</span>
+      </div>
+      <nav class="quick-grid">
+        <a href="#tier-chars" class="quick-btn" data-page="tier-chars">
+          <span class="icon">🏆</span>เทียร์ตัวละคร
+        </a>
+        <a href="#tier-weapons" class="quick-btn" data-page="tier-weapons">
+          <span class="icon">⚔️</span>เทียร์อาวุธ
+        </a>
+        <a href="#builds" class="quick-btn" data-page="builds">
+          <span class="icon">🛡️</span>บิลชุด & การ์ด
+        </a>
+        <a href="#teams" class="quick-btn" data-page="teams">
+          <span class="icon">🔥</span>ธาตุ & จัดทีม
+        </a>
+        <a href="#monsters" class="quick-btn" data-page="monsters">
+          <span class="icon">🐉</span>มอนสเตอร์
+        </a>
+        <a href="#buddies" class="quick-btn" data-page="buddies">
+          <span class="icon">🐱</span>คู่หู (Buddies)
+        </a>
+        <a href="#guide" class="quick-btn" data-page="guide">
+          <span class="icon">🧭</span>คู่มือมือใหม่
+        </a>
+        <a href="#codes" class="quick-btn" data-page="codes">
+          <span class="icon">🎁</span>โค้ดแจกฟรี
+        </a>
+        <a href="#guild" class="quick-btn" data-page="guild">
+          <span class="icon">🏰</span>ข้อมูลกิลด์
+        </a>
+      </nav>
+    </div>
+
+    <!-- =========================================================
+         1. โหมดเทียร์ตัวละคร (#tier-chars)
+    ========================================================== -->
+    <section id="tier-chars" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Best Characters (Tier List)</span></div>
+      <h1 class="section-title">อันดับเทียร์นักผจญภัย (Character Tier List)</h1>
+      <p class="section-subtitle">จัดอันดับความเก่งโดยรวมสำหรับการล่าบอสและลงดันเจี้ยน แยกตามบทบาทในทีม 4 คน</p>
+
+      <input type="text" id="charSearch" class="search-box" placeholder="ค้นหาชื่อตัวละคร (เช่น Stylia, Freya, Midori, Arkaya, Haze)..." onkeyup="filterChars()" />
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setCharFilter('all', this)">ทั้งหมด</button>
+        <button class="filter-btn" onclick="setCharFilter('ss', this)">ระดับ SS (เมต้าหลัก)</button>
+        <button class="filter-btn" onclick="setCharFilter('s', this)">ระดับ S (เก่งมาก)</button>
+        <button class="filter-btn" onclick="setCharFilter('a', this)">ระดับ A / สายฟรี</button>
+        <button class="filter-btn" onclick="setCharFilter('assault', this)">สาย Assault</button>
+        <button class="filter-btn" onclick="setCharFilter('support', this)">สาย Support</button>
       </div>
 
-      <h2 class="section-title">ระบบสำคัญบนเกาะเอโซแลนด์ (Aesoland)</h2>
-      <p class="section-subtitle">พื้นฐานที่นักล่าทุกคนต้องรู้ก่อนออกสำรวจและจัดทีม</p>
-
-      <div class="grid">
-        <div class="card">
-          <span class="badge">ระบบทีม 4 คน</span>
-          <h3>คลาสทั้ง 3 และคอมโบต่อเนื่อง</h3>
-          <p>จัดทีมได้สูงสุด 4 ตัวละคร (ตัวละครหลัก + นักผจญภัย 3 คน + คู่หู 1 ตัว) แบ่งเป็น 3 สาย:</p>
-          <ul>
-            <li><strong>Assault:</strong> เน้นทำดาเมจหลักและเบิร์สช่วงมอนสเตอร์ล้ม</li>
-            <li><strong>Disruptor:</strong> ออกท่าสวนกลับอัตโนมัติเมื่อเรากด Perfect Evade / Perfect Guard</li>
-            <li><strong>Support:</strong> แจกโล่ ฮีล และบัฟอัตโนมัติเมื่อเรากดใช้สกิล Burst</li>
-          </ul>
+      <div class="grid" id="charGrid">
+        <!-- SS Tier -->
+        <div class="card char-card" data-tier="ss" data-role="assault">
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">TIER SS</span>
+            <span class="badge role-assault">Assault</span>
+            <span class="elem elem-ice">น้ำแข็ง</span>
+          </div>
+          <h3>สไตเลีย (Stylia)</h3>
+          <p>ตัวทำดาเมจธาตุน้ำแข็งระดับท็อปของเมต้า เบิร์สดาเมจช่วงบอสติดสถานะแช่แข็งหรือมึนงงได้รุนแรงมาก เป็นตัวหลักยอดนิยมสำหรับล่าบอสแพ้น้ำแข็ง</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> เบิร์สคริติคอลน้ำแข็งรุนแรง • <strong>ดูบิลชุด:</strong> แท็บบิลชุด & การ์ด</div>
         </div>
 
-        <div class="card">
-          <span class="badge">Elemental Resonance</span>
-          <h3>การสั่นพ้องธาตุในปาร์ตี้</h3>
-          <p>การใส่ตัวละครที่มีอาวุธธาตุเดียวกัน 2 ตัวขึ้นไปในทีมจะปลดล็อกโบนัสพิเศษทั้งปาร์ตี้ เช่น ทีมธาตุน้ำ 2 ตัวช่วยเพิ่มประสิทธิภาพการทำลายชิ้นส่วนมอนสเตอร์ (Part-break) ขึ้น 35% ทำให้ฟาร์มวัตถุดิบแรร์ได้ไวขึ้น</p>
-          <a href="#weapons" class="card-link">ดูธาตุของตัวละครทั้งหมด →</a>
+        <div class="card char-card" data-tier="ss" data-role="assault">
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">TIER SS</span>
+            <span class="badge role-assault">Assault</span>
+            <span class="elem elem-fire">ไฟ</span>
+          </div>
+          <h3>เฟรย่า (Freya)</h3>
+          <p>ตัวทำดาเมจและ Sub-DPS ธาตุไฟที่ขาดไม่ได้ มีสกิลดีบัฟทำให้มอนสเตอร์รับดาเมจทุกธาตุแรงขึ้น 15% และท่า Ultimate ทำให้บอสล้มเปิดจังหวะรุมโจมตี</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> เพิ่มดาเมจธาตุทั้งทีม + ทำบอสล้มง่าย • <strong>คู่หูแนะนำ:</strong> Kojiro</div>
         </div>
 
-        <div class="card">
-          <span class="badge">แร่ Radiantite</span>
-          <h3>สายพันธุ์กลายพันธุ์ (Radiant Species)</h3>
-          <p>แร่พลังงาน Radiantite บนเกาะทำให้มอนสเตอร์ทั่วไปกลายพันธุ์เป็น <strong>Radiant Species</strong> ที่ดุร้ายและมีท่าโจมตีรุนแรงขึ้น รวมถึงเป็นบ่อเกิดของมังกรโบราณประจำภาคอย่าง <strong>Ruger Aidal</strong></p>
-          <a href="#monsters" class="card-link">เช็กจุดอ่อนมอนสเตอร์ →</a>
+        <div class="card char-card" data-tier="ss" data-role="assault">
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">TIER SS</span>
+            <span class="badge role-assault">Assault</span>
+            <span class="elem elem-fire">ไฟ</span>
+          </div>
+          <h3>มิโดริ (Midori — ดาบยาว)</h3>
+          <p>ผู้ใช้ดาบยาวธาตุไฟที่โดดเด่นเรื่องการหลบสวนกลับ (Perfect Evade) เพื่อเร่งเกจ Spirit และปิดฉากด้วยท่า Dragonbreaker Slash สุดแรง</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> ดาเมจเดี่ยวสูงสุดเมื่อเล่นเข้ามือ • <strong>คู่หูประจำตัว:</strong> Kojiro</div>
         </div>
-      </div>
 
-      <h2 class="section-title">เขตพื้นที่สำรวจหลัก (Habitats)</h2>
-      <p class="section-subtitle">ภูมิประเทศหลักบนเกาะเอโซแลนด์ที่พบมอนสเตอร์และแร่ต่างชนิดกัน</p>
-      <div class="grid">
-        <div class="card">
-          <span class="badge">เขตเริ่มต้น</span>
-          <h3>Giantwood Locale</h3>
-          <p>ป่าใหญ่ช่วงต้นเกม พบมอนสเตอร์พื้นฐานอย่าง Great Jagras, Pukei-Pukei, Anjanath และ Rathalos</p>
+        <div class="card char-card" data-tier="ss" data-role="support">
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">TIER SS</span>
+            <span class="badge role-support">Support</span>
+            <span class="elem elem-dragon">มังกร</span>
+          </div>
+          <h3>อาร์คาย่า (Arkaya — หอก)</h3>
+          <p>ตัวซัพพอร์ตสายป้องกันอันดับ 1 กางโล่หนาให้ทั้งทีมพร้อมเพิ่มค่าคริติคอล (Affinity) ช่วยให้ผ่านบอสระดับสูงและ Radiant Species ได้อย่างปลอดภัย</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> โล่ป้องกันทั้งทีม + บัฟคริติคอล • <strong>คู่หูประจำตัว:</strong> Nailu</div>
         </div>
-        <div class="card">
-          <span class="badge">หมู่เกาะและหนองน้ำ</span>
-          <h3>Grand Archipelago</h3>
-          <p>พื้นที่ชายฝั่งและแอ่งโคลน แหล่งอาศัยของ Jyuratodus, Barroth และ Tobi-Kadachi</p>
+
+        <div class="card char-card" data-tier="ss" data-role="support">
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">TIER SS</span>
+            <span class="badge role-support">Support</span>
+            <span class="elem elem-thunder">สายฟ้า</span>
+          </div>
+          <h3>เฮซ (Haze — ดาบคู่)</h3>
+          <p>สุดยอดตัวบัฟสายบุกที่ใส่ได้ทุกทีม ช่วยเร่งเกจ Ultimate เพิ่มอัตราคริติคอล และเพิ่มความแรงคริติคอลธาตุให้ทั้งปาร์ตี้ แลกฟรีได้จากร้านค้ากิลด์</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> บัฟเร่งเกจไม้ตาย & คริธาตุ • <strong>วิธีรับ:</strong> ร้านค้ากิลด์ (ฟรี)</div>
         </div>
-        <div class="card">
-          <span class="badge">หุบเหวและซากกระดูก</span>
-          <h3>Rotfall Abyss</h3>
-          <p>พื้นที่อันตรายระดับกลาง-สูง พบ Odogaron, Radobaan และมอนสเตอร์สายพันธุ์ Radiant</p>
+
+        <!-- S Tier -->
+        <div class="card char-card" data-tier="s" data-role="assault">
+          <div class="badge-row">
+            <span class="tier-badge tier-s">TIER S</span>
+            <span class="badge role-assault">Assault</span>
+            <span class="elem elem-thunder">สายฟ้า</span>
+          </div>
+          <h3>ลูก้า (Luka — ธนู)</h3>
+          <p>นักธนูสายฟ้าที่ยิงลูกธนูเจาะเกราะทะลุลำตัวมอนสเตอร์ขนาดใหญ่ได้ดีมาก ทำลายชิ้นส่วนไวและรักษาระยะห่างปลอดภัย แจกฟรีจากกิจกรรม</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> ยิงเจาะเกราะทำลายชิ้นส่วนไว • <strong>คู่หูประจำตัว:</strong> Pipa</div>
         </div>
-        <div class="card">
-          <span class="badge">ทะเลทรายและที่ราบแผดเผา</span>
-          <h3>Searing Plains</h3>
-          <p>เขตอากาศร้อนจัด ต้องพกเครื่องดื่มเย็น (Cool Drink) พบ Diablos, Black Diablos และบอสระดับสูง</p>
+
+        <div class="card char-card" data-tier="s" data-role="disruptor">
+          <div class="badge-row">
+            <span class="tier-badge tier-s">TIER S</span>
+            <span class="badge role-disruptor">Disruptor</span>
+            <span class="elem elem-dragon">มังกร</span>
+          </div>
+          <h3>เคเรส (Keres — ดาบคู่)</h3>
+          <p>สายดาบคู่ธาตุมังกรที่รัวคอมโบในโหมด Demon Mode โดยไม่ถูกขัดจังหวะ และช่วยเสริมพลังโจมตีธาตุมังกรให้ทีมเวลาล่า Elder Dragon</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> คอมโบต่อเนื่องไม่ชะงัก • <strong>คู่หูประจำตัว:</strong> Devu</div>
+        </div>
+
+        <div class="card char-card" data-tier="s" data-role="disruptor">
+          <div class="badge-row">
+            <span class="tier-badge tier-s">TIER S</span>
+            <span class="badge role-disruptor">Disruptor</span>
+            <span class="elem elem-water">น้ำ</span>
+          </div>
+          <h3>เปปเปอร์ (Pepper — ปืนหนัก)</h3>
+          <p>ผู้ใช้ปืนหนักธาตุน้ำที่กระโดดยิงกลางอากาศและยิงกระสุนอัมพาต (Paralysis) หยุดการเคลื่อนไหวบอสให้เพื่อนในทีมรุมทำดาเมจ</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> ยิงหยุดบอสด้วยสถานะอัมพาต • <strong>คู่หูประจำตัว:</strong> Hoppy</div>
+        </div>
+
+        <div class="card char-card" data-tier="s" data-role="assault">
+          <div class="badge-row">
+            <span class="tier-badge tier-s">TIER S</span>
+            <span class="badge role-assault">Flexible</span>
+            <span class="badge">ทุกธาตุ</span>
+          </div>
+          <h3>Fated Adventurer (ตัวละครหลัก)</h3>
+          <p>ตัวละครเริ่มต้นที่เปลี่ยนอาวุธและธาตุได้อิสระโดยไม่เสียโบนัสดาเมจ เหมาะปั้นเป็นตัวแบกหลักช่วงต้น-กลางเกม โดยเฉพาะเมื่อถือปืนหนักหรือธนู</p>
+          <div class="meta-line"><strong>จุดเด่น:</strong> ยืดหยุ่นที่สุด เปลี่ยนธาตุตามบอสได้ทันที</div>
+        </div>
+
+        <!-- A Tier -->
+        <div class="card char-card" data-tier="a" data-role="assault">
+          <div class="badge-row">
+            <span class="tier-badge tier-a">TIER A</span>
+            <span class="badge role-assault">Assault</span>
+            <span class="elem elem-dragon">มังกร</span>
+          </div>
+          <h3>ไพโร (Pyro — ดาบใหญ่)</h3>
+          <p>เปลี่ยนแรงปะทะจากการรับการโจมตีให้เป็นพลังชาร์จฟันหนัก ดาเมจต่อฮิตสูงมากแต่ต้องอาศัยความชำนาญในการอ่านจังหวะบอส</p>
+          <div class="meta-line"><strong>คู่หูประจำตัว:</strong> Daisho</div>
+        </div>
+
+        <div class="card char-card" data-tier="a" data-role="support">
+          <div class="badge-row">
+            <span class="tier-badge tier-a">TIER A</span>
+            <span class="badge role-support">Support</span>
+            <span class="elem elem-water">น้ำ</span>
+          </div>
+          <h3>แมเดลีน (Madelyn — ธนู)</h3>
+          <p>ตัวฮีลสายฟรีที่ดีที่สุด ปลดล็อกได้จากเนื้อเรื่องช่วงต้นเกม ท่า Ultimate ฟื้นฟูเลือดทั้งทีมพร้อมบัฟดาเมจธาตุ ปั้นง่ายใช้ทรัพยากรน้อย</p>
+          <div class="meta-line"><strong>วิธีรับ:</strong> เนื้อเรื่องหลักช่วงต้นเกม (ฟรี)</div>
+        </div>
+
+        <div class="card char-card" data-tier="a" data-role="disruptor">
+          <div class="badge-row">
+            <span class="tier-badge tier-a">TIER A</span>
+            <span class="badge role-disruptor">Disruptor</span>
+            <span class="elem elem-thunder">สายฟ้า</span>
+          </div>
+          <h3>ลักซ์ฮาร์ต (Luxheart — ดาบใหญ่)</h3>
+          <p>ตัวละครฟรีสายคุมเกม ใช้ระบบสะสมความร้อน (Heat) สลับท่าโจมตีเพื่อขัดจังหวะมอนสเตอร์และช่วยทำลายชิ้นส่วน</p>
+          <div class="meta-line"><strong>วิธีรับ:</strong> ปลดล็อกฟรีในเกม</div>
         </div>
       </div>
     </section>
 
-    <!-- 2. หน้าแนวทางผู้เล่น (#guide) -->
-    <section id="guide" class="page-section">
-      <h2 class="section-title">แนวทางการเติบโต (Early → Endgame)</h2>
-      <p class="section-subtitle">ลำดับการอัปเกรดและเทคนิคการเล่นแบบประหยัดทรัพยากร</p>
+    <!-- =========================================================
+         2. โหมดเทียร์อาวุธ (#tier-weapons)
+    ========================================================== -->
+    <section id="tier-weapons" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Best Weapons (Weapon Tier List)</span></div>
+      <h1 class="section-title">อันดับเทียร์อาวุธ (Best Weapons)</h1>
+      <p class="section-subtitle">เปรียบเทียบประสิทธิภาพอาวุธทั้ง 7 ประเภทในเมต้าปัจจุบัน สำหรับการฟาร์มและล่าบอสระดับสูง</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ระดับ</th>
+              <th>ประเภทอาวุธ</th>
+              <th>จุดเด่นในสนามรบ</th>
+              <th>ความยาก</th>
+              <th>ตัวละครแนะนำ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tier-badge tier-ss">SS</span></td>
+              <td><strong>ปืนหนัก (Heavy Bowgun)</strong></td>
+              <td>ยิงต่อเนื่องปลอดภัย มีระบบ Auto-Guard กันดาเมจอัตโนมัติ ใช้กระสุนธาตุและเจาะเกราะได้ครบ</td>
+              <td>ง่ายมาก</td>
+              <td>Fated Adventurer, Pepper</td>
+            </tr>
+            <tr>
+              <td><span class="tier-badge tier-ss">SS</span></td>
+              <td><strong>ดาบยาว (Long Sword)</strong></td>
+              <td>คล่องตัวสูง มีท่าเคาน์เตอร์หลบการโจมตีและเบิร์สดาเมจปิดฉากรุนแรงที่สุดในสายประชิด</td>
+              <td>ปานกลาง</td>
+              <td>Midori, Fated Adventurer</td>
+            </tr>
+            <tr>
+              <td><span class="tier-badge tier-ss">SS</span></td>
+              <td><strong>ธนู (Bow)</strong></td>
+              <td>แดชหลบพร้อมยิงต่อเนื่อง เล็งจุดอ่อนบนหัวและปีกมอนสเตอร์บินได้แม่นยำ</td>
+              <td>ปานกลาง</td>
+              <td>Luka, Madelyn</td>
+            </tr>
+            <tr>
+              <td><span class="tier-badge tier-s">S</span></td>
+              <td><strong>ดาบคู่ (Dual Blades)</strong></td>
+              <td>ความเร็วโจมตีสูงสุด สะสมสถานะธาตุและเร่งเกจคอมโบทีมได้รวดเร็ว</td>
+              <td>ง่าย</td>
+              <td>Keres, Haze</td>
+            </tr>
+            <tr>
+              <td><span class="tier-badge tier-s">S</span></td>
+              <td><strong>หอก (Lance)</strong></td>
+              <td>ตั้งโล่ป้องกันได้แทบทุกท่าของบอสพร้อมสวนกลับ เหมาะกับสายแทงก์และซัพพอร์ต</td>
+              <td>ง่าย</td>
+              <td>Arkaya</td>
+            </tr>
+            <tr>
+              <td><span class="tier-badge tier-a">A</span></td>
+              <td><strong>ดาบใหญ่ (Great Sword)</strong></td>
+              <td>พลังทำลายต่อครั้งสูงที่สุด เหมาะตัดหางและฟันซ้ำช่วงบอสล้ม แต่จังหวะออกท่าช้า</td>
+              <td>ยาก</td>
+              <td>Pyro, Luxheart</td>
+            </tr>
+            <tr>
+              <td><span class="tier-badge tier-a">A</span></td>
+              <td><strong>ค้อน (Hammer)</strong></td>
+              <td>ทุบส่วนหัวสะสมค่ามึนงง (Stun) ทำให้บอสล้มนอนยาวได้บ่อยครั้ง</td>
+              <td>ปานกลาง</td>
+              <td>Rhodes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. โหมดบิลชุด การ์ด และธาตุ (#builds)
+    ========================================================== -->
+    <section id="builds" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Best Builds, Armor & Visages</span></div>
+      <h1 class="section-title">บิลชุดเกราะ การ์ด (Visages) และออปชันแนะนำ</h1>
+      <p class="section-subtitle">แนวทางการจัดเซ็ตอุปกรณ์ การ์ดสกิล และค่าสถานะหลักสำหรับตัวละครยอดนิยม</p>
 
       <div class="grid">
+        <!-- Stylia Best Build -->
         <div class="card">
-          <span class="badge">ช่วงต้นเกม (Early Game)</span>
-          <h3>1. โฟกัสเนื้อเรื่องหลัก & ตัวละครหลัก</h3>
-          <ul>
-            <li>เดินเควสต์หลัก (Main Quest) เพื่อปลดล็อกระบบพื้นฐานและรับตัวละครฟรีอย่าง <strong>Madelyn</strong> และ <strong>Luka</strong></li>
-            <li>ปั้น <strong>Fated Adventurer (ตัวละครหลัก)</strong> เป็นตัวหลักก่อน เพราะเปลี่ยนใช้อาวุธและธาตุได้ทุกชนิดโดยไม่โดนหักพลังโจมตี (แนะนำ <strong>ปืนหนัก Heavy Bowgun</strong> สำหรับมือใหม่)</li>
-            <li>หากยังไม่ชินการหลบ ให้เริ่มจากโหมดควบคุม <strong>Starter Mode</strong> ก่อนสลับเป็น <strong>Adventure Mode</strong></li>
-          </ul>
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">BEST BUILD</span>
+            <span class="elem elem-ice">ธาตุน้ำแข็ง</span>
+          </div>
+          <h3>บิลแนะนำ: สไตเลีย (Stylia Best Build)</h3>
+          <p>เน้นเร่งความแรงคริติคอลธาตุน้ำแข็งและพลังโจมตีช่วงบอสติดสถานะผิดปกติ</p>
+          <div class="build-spec">
+            <div><strong>เซ็ตเกราะ (Armor Set):</strong> Legiana 4 ชิ้น (เพิ่มพลังโจมตีน้ำแข็ง + คริติคอล)</div>
+            <div><strong>การ์ด & Keepsake:</strong> การ์ดเพิ่ม Ice DMG / Critical Damage เมื่อโจมตีจุดอ่อน</div>
+            <div><strong>ออปชันรองที่ต้องหา:</strong> Affinity (อัตราคริ) › Ice Attack › Crit Damage</div>
+          </div>
         </div>
 
+        <!-- Freya Best Build -->
         <div class="card">
-          <span class="badge">การสำรวจเกาะ (Field Discipline)</span>
-          <h3>2. Watchtower ก่อน Camp เสมอ</h3>
-          <ul>
-            <li><strong>สร้างหอคอย Watchtower ก่อน:</strong> เพื่อเปิดแผนที่และขยายโควต้าสิ่งปลูกสร้างในเขตนั้น จากนั้นค่อยสร้าง <strong>Camp (จุดวาร์ป)</strong> แล้วค่อยวาง Zipline หรือแท่นกระโดด</li>
-            <li><strong>อัปเกรดอุปกรณ์สวมใส่ก่อนสิ่งก่อสร้าง:</strong> อย่าเพิ่งทุ่มแร่สร้างสิ่งอำนวยความสะดวกจนขาดแร่ตีบวกอาวุธและชุดเกราะ</li>
-            <li><strong>สมบัติโบราณ (Ancient Treasures):</strong> มักมีหนามพิษคลุมอยู่ ให้หาไอเทมรอบๆ เช่น ดอกไม้ไฟ (Fire Bloom) มาเผาหนามออกก่อนเปิด</li>
-          </ul>
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">BEST BUILD</span>
+            <span class="elem elem-fire">ธาตุไฟ</span>
+          </div>
+          <h3>บิลแนะนำ: เฟรย่า (Freya Best Build)</h3>
+          <p>เน้นฟื้นฟูพลังงานสกิล (Energy Recharge) เพื่อกดใช้ท่า Ultimate ล้มบอสและแปะดีบัฟธาตุได้บ่อยที่สุด</p>
+          <div class="build-spec">
+            <div><strong>เซ็ตเกราะ (Armor Set):</strong> Rathalos 2 ชิ้น + Anjanath 2 ชิ้น (ไฟแรง + เร่งเกจ)</div>
+            <div><strong>การ์ด & Keepsake:</strong> การ์ดเพิ่ม Elemental Vulnerability และความเร็วชาร์จ Ultimate</div>
+            <div><strong>ออปชันรองที่ต้องหา:</strong> Ultimate Recharge › Fire Attack › Affinity</div>
+          </div>
         </div>
 
+        <!-- Midori Best Build -->
         <div class="card">
-          <span class="badge">ช่วงกลาง – ท้ายเกม (Mid → Endgame)</span>
-          <h3>3. ปั้น Keepsake และจัดทีม 1-2 ธาตุ</h3>
-          <ul>
-            <li>อัปเกรด <strong>Keepsake</strong> ของตัวละครที่ใช้งานเป็นประจำ เพราะช่วยเพิ่มค่าสถานะให้ทั้งทีม</li>
-            <li>อย่ากระจายทรัพยากรตีบวกอาวุธพร้อมกัน 4-5 ธาตุในสัปดาห์แรก ให้ปั้นตัวทำดาเมจหลัก 1 ตัว + ตัวซัพพอร์ต 1 ตัว + ตัวขัดจังหวะ (Disruptor) 1 ตัว</li>
-            <li>ฝึกใช้ระบบล็อกเป้าเฉพาะส่วน (Radial Lock-on) เล็งที่ <strong>หัว</strong> เพื่อสตั๊น, เล็ง <strong>ขา</strong> เพื่อทำให้ล้ม และตัด <strong>หาง</strong> เพื่อรับวัตถุดิบเพิ่ม</li>
-          </ul>
+          <div class="badge-row">
+            <span class="tier-badge tier-ss">BEST BUILD</span>
+            <span class="elem elem-fire">ธาตุไฟ</span>
+          </div>
+          <h3>บิลแนะนำ: มิโดริ (Midori Long Sword)</h3>
+          <p>สายเบิร์สดาเมจเดี่ยว เน้นตัวคูณความเสียหายหลังหลบ Perfect Evade และท่า Dragonbreaker</p>
+          <div class="build-spec">
+            <div><strong>เซ็ตเกราะ (Armor Set):</strong> Rathalos 4 ชิ้น (เพิ่มดาเมจท่าไม้ตายและคริติคอล)</div>
+            <div><strong>การ์ด & Keepsake:</strong> การ์ดประจำตัว Kojiro + เพิ่ม Skill DMG หลังหลบหลีก</div>
+            <div><strong>ออปชันรองที่ต้องหา:</strong> Crit Damage › Affinity › Physical & Fire Attack</div>
+          </div>
+        </div>
+
+        <!-- F2P All-Rounder Build -->
+        <div class="card">
+          <div class="badge-row">
+            <span class="badge">F2P BUILD</span>
+            <span class="badge">สายฟรีแนะนำ</span>
+          </div>
+          <h3>บิลสายฟรี: ตัวละครหลัก (Heavy Bowgun)</h3>
+          <p>จัดชุดง่าย ใช้วัตถุดิบจากมอนสเตอร์พื้นฐาน ยิงแรงและปลอดภัยในทุกแผนที่</p>
+          <div class="build-spec">
+            <div><strong>เซ็ตเกราะ (Armor Set):</strong> Odogaron 2 ชิ้น + Rathian 2 ชิ้น (เพิ่มคริ + เลือด)</div>
+            <div><strong>การ์ด & Keepsake:</strong> การ์ดเพิ่มพลังยิงระยะไกล (Ranged DMG) + เจาะเกราะ</div>
+            <div><strong>ออปชันรองที่ต้องหา:</strong> Attack % › Affinity › Weak Spot Damage</div>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <span class="badge">Auto-Craft & กิจวัตรประจำวัน</span>
-        <h3>การตั้งค่าที่ช่วยประหยัดเวลาฟาร์ม</h3>
+        <span class="badge">ระบบการ์ด (Visages & Keepsakes)</span>
+        <h3>หลักการเลือกใส่การ์ดและอัปเกรดอุปกรณ์</h3>
         <ul>
-          <li><strong>เปิดระบบ Auto-Craft:</strong> ตั้งค่าคราฟต์อัตโนมัติสำหรับยาฟื้นพลัง (Potions), เครื่องดื่มเย็น (Cool Drink จาก Chillshroom) และเครื่องดื่มร้อน (Hot Drink จาก Hot Pepper)</li>
-          <li><strong>ใช้พลังงาน (Stamina) อย่าให้เต็มหลอด:</strong> ลงดันเจี้ยนหาวัตถุดิบอัปเกรด Keepsake และสกิลเป็นประจำ</li>
-          <li><strong>เข้าร่วมกิลด์ตั้งแต่วันแรก:</strong> เพื่อสะสมเหรียญกิลด์ (Guild Emblems) นำไปแลกตัวละครซัพพอร์ตระดับท็อปอย่าง <strong>Haze</strong> และคู่หู <strong>Pheasant</strong></li>
+          <li><strong>สาย Assault (ตัวทำดาเมจ):</strong> ให้ความสำคัญกับค่า <strong>Affinity (อัตราคริ)</strong> ให้ถึง 50-60% ก่อน จากนั้นค่อยปั้น <strong>Crit Damage</strong> และ <strong>Elemental Attack</strong> ตามธาตุของตัวละคร</li>
+          <li><strong>สาย Disruptor (คุมเกม):</strong> เน้นค่า <strong>Status Buildup</strong> (สะสมสถานะมึนงง/อัมพาต) และ <strong>Part-Break</strong> (ทำลายชิ้นส่วน)</li>
+          <li><strong>สาย Support (ฮีล/โล่):</strong> เน้น <strong>HP% / Defense%</strong> (สำหรับตัวกางโล่อย่าง Arkaya) และ <strong>Ultimate Recharge</strong> (สำหรับตัวบัฟอย่าง Haze และ Madelyn)</li>
         </ul>
       </div>
     </section>
 
-    <!-- 3. หน้าตัวละคร & คู่หู (#weapons) -->
-    <section id="weapons" class="page-section">
-      <h2 class="section-title">ฐานข้อมูลนักผจญภัยและคู่หู (Adventurers & Buddies)</h2>
-      <p class="section-subtitle">ค้นหาชื่อตัวละคร อาวุธ หรือกดปุ่มเลือกสายการเล่นที่ต้องการดูข้อมูล</p>
+    <!-- =========================================================
+         4. โหมดธาตุ & จัดทีมแนะนำ (#teams)
+    ========================================================== -->
+    <section id="teams" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Elements & Best Teams</span></div>
+      <h1 class="section-title">ระบบธาตุและการจัดทีมยอดนิยม (Best Teams)</h1>
+      <p class="section-subtitle">โบนัสการสั่นพ้องธาตุ (Elemental Resonance) และตัวอย่างการจัดทีม 4 ตัวละคร</p>
 
-      <input type="text" id="weaponSearch" class="search-box" placeholder="พิมพ์ชื่อตัวละคร (เช่น Midori, Luka, Arkaya), อาวุธ หรือชื่อคู่หู..." onkeyup="filterWeapons()" />
-
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="setWeaponCategory('all', this)">ทั้งหมด</button>
-        <button class="filter-btn" onclick="setWeaponCategory('assault', this)">Assault (โจมตีหลัก)</button>
-        <button class="filter-btn" onclick="setWeaponCategory('disruptor', this)">Disruptor (คุมเกม/ขัดจังหวะ)</button>
-        <button class="filter-btn" onclick="setWeaponCategory('support', this)">Support (ฮีล/โล่/บัฟ)</button>
-        <button class="filter-btn" onclick="setWeaponCategory('buddy', this)">คู่หู (Buddies)</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ธาตุ</th>
+              <th>โบนัสเมื่อใส่ตัวละครธาตุเดียวกัน 2 ตัวขึ้นไป</th>
+              <th>ชนะทางมอนสเตอร์เด่น</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="elem elem-fire">ธาตุไฟ (Fire)</span></td>
+              <td>เพิ่มพลังโจมตีพื้นฐาน (ATK) และความแรงของท่า Burst ทั้งปาร์ตี้</td>
+              <td>Ruger Aidal, Legiana, Great Jagras, Tobi-Kadachi</td>
+            </tr>
+            <tr>
+              <td><span class="elem elem-water">ธาตุน้ำ (Water)</span></td>
+              <td>เพิ่มประสิทธิภาพการทำลายชิ้นส่วน (Part-Break) ขึ้น 35% ฟาร์มของไว</td>
+              <td>Anjanath, Barroth, Radiant Kulu-Ya-Ku</td>
+            </tr>
+            <tr>
+              <td><span class="elem elem-thunder">ธาตุสายฟ้า (Thunder)</span></td>
+              <td>เพิ่มอัตราคริติคอล (Affinity) และเร่งการสะสมเกจคอมโบทีม</td>
+              <td>Nergigante, Kushala Daora, Rathalos, Rathian, Pukei-Pukei</td>
+            </tr>
+            <tr>
+              <td><span class="elem elem-ice">ธาตุน้ำแข็ง (Ice)</span></td>
+              <td>เพิ่มความแรงในการสะสมค่ามึนงง (Stun) และทำให้บอสเหนื่อยล้าเร็วขึ้น</td>
+              <td>Ruger Aidal, Diablos, Black Diablos, Odogaron</td>
+            </tr>
+            <tr>
+              <td><span class="elem elem-dragon">ธาตุมังกร (Dragon)</span></td>
+              <td>เพิ่มความเสียหายธาตุโดยตรงใส่บอสระดับ Elder Dragon และสายพันธุ์กลายพันธุ์</td>
+              <td>Rathalos, Rathian, Nergigante, Kushala Daora</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="grid" id="weaponGrid">
-        <!-- ตัวละครหลัก -->
-        <div class="card weapon-card" data-cat="assault">
+      <div class="grid">
+        <div class="card">
           <div class="badge-row">
-            <span class="badge role-assault">Flexible / Assault</span>
-            <span class="badge">ทุกอาวุธ & ทุกธาตุ</span>
+            <span class="tier-badge tier-ss">TOP META</span>
+            <span class="elem elem-fire">ทีมธาตุไฟล้วน</span>
           </div>
-          <h3>Fated Adventurer (ตัวละครหลัก)</h3>
-          <p>ตัวละครผู้เล่นที่ได้รับตั้งแต่เริ่มเกม สามารถสลับใช้อาวุธและธาตุได้ทุกชนิดโดยไม่เสียโบนัสดาเมจ แนะนำให้ใส่ <strong>ปืนหนัก (Heavy Bowgun)</strong> เพราะยิงแรง มีระบบ Auto-Guard และใช้กระสุนได้หลากหลาย</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> ตัวละครเริ่มต้น (ฟรี) • <strong>คู่หูแนะนำ:</strong> Pipa / Kojiro</div>
+          <h3>1. ทีมเบิร์สดาเมจสูงสุด (Mono-Fire Burst)</h3>
+          <p><strong>สมาชิก:</strong> Midori + Freya + Arkaya + Fated Adventurer (ไฟ) • <strong>คู่หู:</strong> Kojiro</p>
+          <p style="margin-top:6px;"><strong>วิธีเล่น:</strong> ใช้ Freya แปะดีบัฟลดต้านทานธาตุและทำให้บอสล้ม กางโล่ด้วย Arkaya แล้วสลับ Midori เข้าทำคอมโบปิดฉาก</p>
         </div>
 
-        <!-- Assault -->
-        <div class="card weapon-card" data-cat="assault">
+        <div class="card">
           <div class="badge-row">
-            <span class="badge role-assault">Assault</span>
-            <span class="badge">ดาบยาว (Long Sword)</span>
-            <span class="badge">ธาตุไฟ (Fire)</span>
+            <span class="tier-badge tier-ss">ELDER SLAYER</span>
+            <span class="elem elem-dragon">ทีมมังกร-สายฟ้า</span>
           </div>
-          <h3>มิโดริ (Midori)</h3>
-          <p>ตัวทำดาเมจธาตุไฟระดับท็อป โดดเด่นเรื่องการหลบสวนกลับ (Perfect Evade / Moment of Insight) เพื่อเร่งเกจ Spirit Gauge และปิดฉากด้วยท่า Flame Dance และ Dragonbreaker Slash</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> กาชา Limited Banner • <strong>คู่หูประจำตัว:</strong> Kojiro (SSR Palico)</div>
+          <h3>2. ทีมล่ามังกรโบราณ (Dragon & Shield)</h3>
+          <p><strong>สมาชิก:</strong> Keres + Pyro + Arkaya + Haze • <strong>คู่หู:</strong> Nailu / Devu</p>
+          <p style="margin-top:6px;"><strong>วิธีเล่น:</strong> Haze เร่งเกจไม้ตายให้ทั้งทีม Arkaya กางโล่กันท่าใหญ่ของ Elder Dragon ส่วน Keres กับ Pyro รุมทำดาเมจต่อเนื่อง</p>
         </div>
 
-        <div class="card weapon-card" data-cat="assault">
+        <div class="card">
           <div class="badge-row">
-            <span class="badge role-assault">Assault</span>
-            <span class="badge">ธนู (Bow)</span>
-            <span class="badge">ธาตุสายฟ้า (Thunder)</span>
+            <span class="badge">F2P FRIENDLY</span>
+            <span class="badge">ทีมสายฟรี 100%</span>
           </div>
-          <h3>ลูก้า (Luka)</h3>
-          <p>นักธนูธาตุสายฟ้าที่ยิงลูกธนูเจาะเกราะ (Piercing) ได้รุนแรงมากเมื่อยิงทะลุลำตัวมอนสเตอร์ขนาดใหญ่ ช่วยทำลายชิ้นส่วนได้รวดเร็วและเล่นปลอดภัยจากระยะไกล</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> รางวัลกิจกรรมแจกฟรี • <strong>คู่หูประจำตัว:</strong> Pipa (SSR Palico)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="assault">
-          <div class="badge-row">
-            <span class="badge role-assault">Assault</span>
-            <span class="badge">ดาบใหญ่ (Great Sword)</span>
-            <span class="badge">ธาตุมังกร (Dragon)</span>
-          </div>
-          <h3>ไพโร (Pyro)</h3>
-          <p>ผู้ใช้ดาบใหญ่ธาตุมังกรที่เปลี่ยนแรงปะทะจากการรับดาเมจให้กลายเป็นพลังชาร์จโจมตีหนัก เหมาะสำหรับผู้เล่นที่อ่านจังหวะท่ามอนสเตอร์ได้แม่นยำ</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> กาชา Standard Banner • <strong>คู่หูประจำตัว:</strong> Daisho (SSR Palico)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="assault">
-          <div class="badge-row">
-            <span class="badge role-assault">Assault / Sub-DPS</span>
-            <span class="badge">ธาตุไฟ (Fire)</span>
-          </div>
-          <h3>เฟรย่า (Freya)</h3>
-          <p>ตัวละครธาตุไฟระดับท็อปของเมต้า มีสกิลเสริมทีมที่ทำให้มอนสเตอร์รับดาเมจทุกธาตุแรงขึ้น 15% และท่า Ultimate ช่วยทำให้บอสล้มเพื่อเปิดจังหวะรุมโจมตี</p>
-          <div class="meta-line"><strong>จุดเด่น:</strong> คอมโบคู่กับ Midori ในทีมธาตุไฟได้อย่างลงตัว</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="assault">
-          <div class="badge-row">
-            <span class="badge role-assault">Assault</span>
-            <span class="badge">ค้อน (Hammer)</span>
-            <span class="badge">ธาตุน้ำแข็ง (Ice)</span>
-          </div>
-          <h3>โรดส์ (Rhodes)</h3>
-          <p>สายทุบทำลายส่วนหัวเพื่อสะสมค่าสถานะมึนงง (Stun) และทำให้มอนสเตอร์เหนื่อยล้า เหมาะกับบอสที่แพ้ธาตุน้ำแข็งอย่าง Diablos</p>
-          <div class="meta-line"><strong>คู่หูประจำตัว:</strong> Ro (SSR Palico)</div>
-        </div>
-
-        <!-- Disruptor -->
-        <div class="card weapon-card" data-cat="disruptor">
-          <div class="badge-row">
-            <span class="badge role-disruptor">Disruptor</span>
-            <span class="badge">ดาบคู่ (Dual Blades)</span>
-            <span class="badge">ธาตุมังกร (Dragon)</span>
-          </div>
-          <h3>เคเรส (Keres)</h3>
-          <p>สายดาบคู่ธาตุมังกรที่รัวคอมโบในโหมด Demon Mode ได้ไม่หยุดยั้ง ไม่ถูกขัดจังหวะขณะเปิดโหมด และช่วยเพิ่มความเสียหายธาตุมังกรให้ทั้งทีม</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> กาชา Standard Banner • <strong>คู่หูประจำตัว:</strong> Devu (SSR Rutaco)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="disruptor">
-          <div class="badge-row">
-            <span class="badge role-disruptor">Disruptor</span>
-            <span class="badge">ปืนหนัก (Heavy Bowgun)</span>
-            <span class="badge">ธาตุน้ำ (Water)</span>
-          </div>
-          <h3>เปปเปอร์ (Pepper)</h3>
-          <p>ผู้ใช้ปืนหนักธาตุน้ำที่สามารถกระโดดยิงกลางอากาศและยิงกระสุนทำให้มอนสเตอร์ติดสถานะอัมพาต (Paralysis) เพื่อหยุดการเคลื่อนไหว</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> กาชา Standard Banner • <strong>คู่หูประจำตัว:</strong> Hoppy (SSR Rutaco)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="disruptor">
-          <div class="badge-row">
-            <span class="badge role-disruptor">Disruptor</span>
-            <span class="badge">ดาบใหญ่ (Great Sword)</span>
-            <span class="badge">ธาตุสายฟ้า (Thunder)</span>
-          </div>
-          <h3>ลักซ์ฮาร์ต (Luxheart)</h3>
-          <p>ตัวละครสายคุมเกมที่ได้รับฟรี ใช้ระบบสะสมความร้อน (Heat) สลับท่วงท่าโจมตีเพื่อสร้างจังหวะขัดขวางมอนสเตอร์ให้ตัวหลักเข้าทำดาเมจ</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> ปลดล็อกฟรีในเกม • <strong>คู่หูแนะนำ:</strong> Rutaco</div>
-        </div>
-
-        <!-- Support -->
-        <div class="card weapon-card" data-cat="support">
-          <div class="badge-row">
-            <span class="badge role-support">Support</span>
-            <span class="badge">หอก (Lance)</span>
-            <span class="badge">ธาตุมังกร (Dragon)</span>
-          </div>
-          <h3>อาร์คาย่า (Arkaya)</h3>
-          <p>ตัวซัพพอร์ตสายป้องกันอันดับ 1 สะสมค่า Resolve เพื่อกางโล่ป้องกันความเสียหายให้ทั้งทีมพร้อมเพิ่มค่าคริติคอล (Affinity) ช่วยให้ผ่านบอสยากๆ ได้อย่างมั่นคง</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> กาชา Standard Banner • <strong>คู่หูประจำตัว:</strong> Nailu (SSR Trillan)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="support">
-          <div class="badge-row">
-            <span class="badge role-support">Support</span>
-            <span class="badge">ดาบคู่ (Dual Blades)</span>
-            <span class="badge">ธาตุสายฟ้า (Thunder)</span>
-          </div>
-          <h3>เฮซ (Haze)</h3>
-          <p>สุดยอดตัวบัฟสายบุกที่เข้าได้กับทุกทีม ช่วยเร่งเกจ Ultimate เพิ่มอัตราคริติคอล และเพิ่มความแรงคริติคอลธาตุให้ทั้งปาร์ตี้</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> แลกฟรีจากร้านค้ากิลด์ (Guild Shop) • <strong>คู่หูประจำตัว:</strong> Pheasant</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="support">
-          <div class="badge-row">
-            <span class="badge role-support">Support</span>
-            <span class="badge">ธนู (Bow)</span>
-            <span class="badge">ธาตุน้ำ (Water)</span>
-          </div>
-          <h3>แมเดลีน (Madelyn)</h3>
-          <p>ตัวซัพพอร์ตสายฟรีที่ดีที่สุด ปลดล็อกได้จากเนื้อเรื่องช่วงต้นเกม ท่า Ultimate ช่วยฮีลทั้งทีมและเพิ่มดาเมจทุกธาตุ ปั้นง่ายเพราะใช้ทรัพยากรระดับ SR</p>
-          <div class="meta-line"><strong>วิธีได้รับ:</strong> รางวัลเนื้อเรื่องช่วงต้นเกม (ฟรี) • <strong>คู่หูแนะนำ:</strong> Trillan</div>
-        </div>
-
-        <!-- คู่หู Buddies -->
-        <div class="card weapon-card" data-cat="buddy">
-          <div class="badge-row">
-            <span class="badge role-assault">Buddy: Assault</span>
-            <span class="badge">เผ่า Palico</span>
-          </div>
-          <h3>ไอลู (Palico) — คู่หูสายโจมตี</h3>
-          <p>คู่หูที่เดินทางมายังเกาะเอโซแลนด์พร้อมเหล่านักผจญภัย เชี่ยวชาญการใช้อาวุธและไอเทมโจมตี เหมาะจับคู่กับสาย Assault เช่น Midori, Luka และ Pyro</p>
-          <div class="meta-line"><strong>ระดับ SSR เด่น:</strong> Kojiro (บัฟไฟ +40% เมื่อทำ Rupture), Pipa (บัฟสายฟ้า), Daisho (บัฟมังกร)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="buddy">
-          <div class="badge-row">
-            <span class="badge role-disruptor">Buddy: Disruptor</span>
-            <span class="badge">เผ่า Rutaco</span>
-          </div>
-          <h3>รูทาโกะ (Rutaco) — คู่หูนักประดิษฐ์พื้นเมือง</h3>
-          <p>สิ่งมีชีวิตคล้ายลิงพื้นเมืองของเกาะเอโซแลนด์ เชี่ยวชาญการใช้เครื่องมือและแร่ Radiantite ในการสร้างสิ่งปลูกสร้างภาคสนาม เหมาะจับคู่กับสาย Disruptor</p>
-          <div class="meta-line"><strong>ระดับ SSR เด่น:</strong> Devu (บัฟมังกร +20% เมื่อต่อคอมโบ), Hoppy (บัฟน้ำ +28% กลางอากาศ)</div>
-        </div>
-
-        <div class="card weapon-card" data-cat="buddy">
-          <div class="badge-row">
-            <span class="badge role-support">Buddy: Support</span>
-            <span class="badge">เผ่า Trillan</span>
-          </div>
-          <h3>ทริลแลน (Trillan) — คู่หูสายฟื้นฟูพื้นเมือง</h3>
-          <p>คู่หูพื้นเมืองที่ใช้เสียงร้องในการฟื้นฟูพลังชีวิตและมอบบัฟป้องกันให้เหล่านักล่า ช่วยให้การออกล่าคนเดียวปลอดภัยขึ้นมาก เหมาะกับสาย Support</p>
-          <div class="meta-line"><strong>ระดับ SSR เด่น:</strong> Nailu (บัฟมังกร +40% เมื่อกางโล่), Pheasant (แลกจากร้านค้ากิลด์)</div>
+          <h3>3. ทีมสายฟรีปั้นง่าย (Starter Meta)</h3>
+          <p><strong>สมาชิก:</strong> Fated Adventurer (ปืนหนัก) + Luka + Luxheart + Madelyn • <strong>คู่หู:</strong> Pipa</p>
+          <p style="margin-top:6px;"><strong>วิธีเล่น:</strong> ใช้ตัวละครหลักกับ Luka ยิงทำลายชิ้นส่วนจากระยะปลอดภัย มี Luxheart คอยขัดจังหวะ และ Madelyn ฮีลทั้งทีม</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. หน้ามอนสเตอร์ (#monsters) -->
+    <!-- =========================================================
+         5. โหมดข้อมูลมอนสเตอร์ (#monsters)
+    ========================================================== -->
     <section id="monsters" class="page-section">
-      <h2 class="section-title">ฐานข้อมูลมอนสเตอร์บนเกาะเอโซแลนด์</h2>
-      <p class="section-subtitle">ตรวจสอบจุดอ่อนธาตุและตำแหน่งโจมตีสำคัญก่อนออกล่า (ข้อมูลอ้างอิงจากฐานข้อมูลเกมจริง)</p>
+      <div class="breadcrumb">MHO Wiki › <span>Monsters & Weaknesses</span></div>
+      <h1 class="section-title">ฐานข้อมูลมอนสเตอร์และจุดอ่อน (Monsters)</h1>
+      <p class="section-subtitle">ตรวจสอบธาตุที่แพ้ ตำแหน่งที่ควรเล็ง และไอเทมดรอปสำคัญก่อนออกล่า</p>
 
-      <input type="text" id="monsterSearch" class="search-box" placeholder="พิมพ์ชื่อมอนสเตอร์ (เช่น Ruger Aidal, Rathalos) หรือชื่อธาตุ (ไฟ, น้ำ, สายฟ้า, น้ำแข็ง, มังกร)..." onkeyup="filterMonsters()" />
+      <input type="text" id="monsterSearch" class="search-box" placeholder="พิมพ์ชื่อมอนสเตอร์ (เช่น Nergigante, Ruger Aidal, Rathalos) หรือชื่อธาตุ..." onkeyup="filterMonsters()" />
 
       <div class="filter-bar">
         <button class="filter-btn active" onclick="setMonsterCategory('all', this)">ทั้งหมด</button>
         <button class="filter-btn" onclick="setMonsterCategory('elder', this)">Elder Dragon (มังกรโบราณ)</button>
         <button class="filter-btn" onclick="setMonsterCategory('radiant', this)">Radiant Species (กลายพันธุ์)</button>
-        <button class="filter-btn" onclick="setMonsterCategory('normal', this)">มอนสเตอร์ทั่วไป & Subspecies</button>
+        <button class="filter-btn" onclick="setMonsterCategory('normal', this)">มอนสเตอร์ทั่วไป</button>
       </div>
 
       <div class="table-wrap">
@@ -712,131 +911,230 @@
               <th>ชื่อมอนสเตอร์</th>
               <th>ประเภท</th>
               <th>ธาตุที่แพ้</th>
-              <th>จุดอ่อน & เทคนิคการล่า</th>
+              <th>จุดอ่อน / ดรอป & เทคนิคการล่า</th>
             </tr>
           </thead>
           <tbody>
-            <!-- Elder Dragons -->
             <tr data-mcat="elder">
               <td><strong>รูเกอร์ ไอดัล (Ruger Aidal)</strong></td>
-              <td>Elder Dragon (บอสประจำภาค)</td>
+              <td>Elder Dragon</td>
               <td><span class="elem elem-fire">ไฟ</span> <span class="elem elem-ice">น้ำแข็ง</span></td>
-              <td><strong>จุดอ่อน: หาง</strong> • ดูดซับแร่ Radiantite สร้างหอกคริสตัล ระวังท่าพุ่งแทงจากปีก</td>
+              <td><strong>จุดอ่อน: หาง</strong> • ดรอปแร่ Radiantite ระดับสูง ระวังท่าเสกหอกคริสตัลและพุ่งแทง</td>
             </tr>
             <tr data-mcat="elder">
               <td><strong>เนอร์กิกันเต้ (Nergigante)</strong></td>
               <td>Elder Dragon</td>
               <td><span class="elem elem-thunder">สายฟ้า</span> <span class="elem elem-dragon">มังกร</span></td>
-              <td><strong>จุดอ่อน: หัว / ขาหน้า</strong> • รีบทำลายหนามสีขาวก่อนที่จะแข็งตัวกลายเป็นสีดำ</td>
+              <td><strong>จุดอ่อน: หัว / ขาหน้า</strong> • ดรอป Nergigante Horn/Tail รีบตีหนามสีขาวให้แตกก่อนแข็งเป็นสีดำ</td>
             </tr>
             <tr data-mcat="elder">
               <td><strong>คุชาล่า ดาโอร่า (Kushala Daora)</strong></td>
               <td>Elder Dragon</td>
               <td><span class="elem elem-thunder">สายฟ้า</span> <span class="elem elem-dragon">มังกร</span></td>
-              <td><strong>จุดอ่อน: หัว / หาง</strong> • ควบคุมพายุลม รอจังหวะหลังปล่อยท่าพายุใหญ่เพื่อสวนกลับ</td>
+              <td><strong>จุดอ่อน: หัว / หาง</strong> • ดรอป Daora Scale/Claw ระวังพายุหมุน รอจังหวะลงพื้นแล้วรุมที่หัว</td>
             </tr>
-
-            <!-- Radiant Species -->
             <tr data-mcat="radiant">
               <td><strong>Radiant Rathalos</strong></td>
               <td>Radiant Species</td>
               <td><span class="elem elem-dragon">มังกร</span> <span class="elem elem-thunder">สายฟ้า</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • เปลวไฟร้อนแรงระดับแมกมา ใช้แฟลชสกัดจังหวะบินขึ้นฟ้า</td>
-            </tr>
-            <tr data-mcat="radiant">
-              <td><strong>Radiant Rathian</strong></td>
-              <td>Radiant Species</td>
-              <td><span class="elem elem-dragon">มังกร</span> <span class="elem elem-thunder">สายฟ้า</span></td>
-              <td><strong>จุดอ่อน: หัว / หาง</strong> • เคลื่อนที่ไวกว่าปกติและปล่อยพิษได้หลายรูปแบบ</td>
+              <td><strong>จุดอ่อน: หัว</strong> • ดรอปวัตถุดิบเซ็ตเกราะไฟระดับสูง ใช้แฟลชสกัดจังหวะบินขึ้นฟ้า</td>
             </tr>
             <tr data-mcat="radiant">
               <td><strong>Radiant Anjanath</strong></td>
               <td>Radiant Species</td>
               <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-ice">น้ำแข็ง</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • ขุดก้อนแร่ Radiantite ขึ้นมาขว้างใส่นักล่า เล็งขาให้ล้ม</td>
+              <td><strong>จุดอ่อน: หัว</strong> • ขุดก้อนแร่ Radiantite ขว้างใส่นักล่า เน้นตีขาให้ล้มแล้วซ้ำที่หัว</td>
             </tr>
             <tr data-mcat="radiant">
               <td><strong>Radiant Diablos</strong></td>
               <td>Radiant Species</td>
               <td><span class="elem elem-ice">น้ำแข็ง</span> <span class="elem elem-water">น้ำ</span></td>
-              <td><strong>จุดอ่อน: หัว / ท้อง</strong> • เขาเสริมแร่คริสตัลพุ่งทะลุหินใต้ดินได้อย่างรวดเร็ว</td>
+              <td><strong>จุดอ่อน: หัว / ท้อง</strong> • เขาเสริมคริสตัลพุ่งทะลุพื้นดิน หลบออกด้านข้างแนวเฉียง</td>
             </tr>
-            <tr data-mcat="radiant">
-              <td><strong>Radiant Kulu-Ya-Ku</strong></td>
-              <td>Radiant Species</td>
-              <td><span class="elem elem-water">น้ำ</span></td>
-              <td><strong>จุดอ่อน: หัว / ขาหน้า</strong> • ขุดก้อนแร่ Radiantite มาใช้เป็นโล่และอาวุธทุบ</td>
-            </tr>
-
-            <!-- Standard & Subspecies -->
             <tr data-mcat="normal">
               <td><strong>ลิโอเลอุส / ลิโอเลอา (Rathalos / Rathian)</strong></td>
               <td>Flying Wyvern</td>
               <td><span class="elem elem-dragon">มังกร</span> <span class="elem elem-thunder">สายฟ้า</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • ตัดหาง Rathian เพื่อลดพิษ และใช้แฟลชยิงหน้า Rathalos ตอนบิน</td>
-            </tr>
-            <tr data-mcat="normal">
-              <td><strong>Pink Rathian / Azure Rathalos</strong></td>
-              <td>Subspecies</td>
-              <td><span class="elem elem-dragon">มังกร</span> <span class="elem elem-thunder">สายฟ้า</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • เกราะแข็งขึ้นและฟาดหางแม่นยำกว่าสายพันธุ์ปกติ</td>
+              <td><strong>จุดอ่อน: หัว</strong> • ดรอปวัตถุดิบทำเซ็ตเกราะเพิ่มคริติคอล ตัดหาง Rathian เพื่อลดระยะพิษ</td>
             </tr>
             <tr data-mcat="normal">
               <td><strong>แอนจานัฟ (Anjanath)</strong></td>
               <td>Brute Wyvern</td>
               <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-ice">น้ำแข็ง</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • ตีขาให้เสียหลักล้ม แล้วซ้ำที่หัวและลำคอตอนเตรียมพ่นไฟ</td>
-            </tr>
-            <tr data-mcat="normal">
-              <td><strong>โบรอส / จูราโทดัส (Barroth / Jyuratodus)</strong></td>
-              <td>Brute / Piscine</td>
-              <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-thunder">สายฟ้า</span></td>
-              <td><strong>จุดอ่อน: ขาหน้า / หัว</strong> • ใช้น้ำล้างเกราะโคลนของ Barroth ออกก่อน แล้วใช้ไฟซ้ำ</td>
+              <td><strong>จุดอ่อน: หัว</strong> • ดรอปวัตถุดิบธาตุไฟ ตีขาให้เสียหลักล้มแล้วซ้ำที่ลำคอตอนพ่นไฟ</td>
             </tr>
             <tr data-mcat="normal">
               <td><strong>เดียโบลส / แบล็กเดียโบลส (Diablos)</strong></td>
               <td>Flying Wyvern</td>
               <td><span class="elem elem-ice">น้ำแข็ง</span> <span class="elem elem-water">น้ำ</span></td>
-              <td><strong>จุดอ่อน: หัว / ท้อง / ปีก</strong> • ระวังท่ามุดดินพุ่งเสย หลบออกด้านข้างแนวเฉียง</td>
+              <td><strong>จุดอ่อน: หัว / ท้อง</strong> • ดรอปวัตถุดิบสายกายภาพ ระวังท่ามุดดินพุ่งเสย</td>
             </tr>
             <tr data-mcat="normal">
               <td><strong>เลเจียน่า (Legiana)</strong></td>
               <td>Flying Wyvern</td>
               <td><span class="elem elem-thunder">สายฟ้า</span> <span class="elem elem-fire">ไฟ</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • บินโจมตีด้วยลมน้ำแข็ง ใช้แฟลชสกัดตอนบินสูง</td>
+              <td><strong>จุดอ่อน: หัว</strong> • ดรอปวัตถุดิบทำเซ็ตเกราะธาตุน้ำแข็งของ Stylia ใช้แฟลชสกัดตอนบิน</td>
             </tr>
             <tr data-mcat="normal">
               <td><strong>โอโดการอน (Odogaron)</strong></td>
               <td>Fanged Wyvern</td>
               <td><span class="elem elem-ice">น้ำแข็ง</span> <span class="elem elem-thunder">สายฟ้า</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • โจมตีต่อเนื่องรวดเร็วจนติดสถานะเลือดออก เตรียมเนื้อหรือยาแก้ไว้</td>
+              <td><strong>จุดอ่อน: หัว</strong> • ดรอปวัตถุดิบเซ็ตเพิ่มอัตราคริติคอล เตรียมไอเทมแก้สถานะเลือดออก</td>
             </tr>
             <tr data-mcat="normal">
-              <td><strong>โทบิ-คาดาจิ (Tobi-Kadachi)</strong></td>
-              <td>Fanged Wyvern</td>
-              <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-fire">ไฟ</span></td>
-              <td><strong>จุดอ่อน: หาง</strong> • สะสมไฟฟ้าสถิตตามขน โจมตีหางเพื่อตัดการชาร์จไฟฟ้า</td>
-            </tr>
-            <tr data-mcat="normal">
-              <td><strong>พูเคพูเค / คุลู-ยา-คู (Pukei / Kulu)</strong></td>
-              <td>Bird Wyvern</td>
-              <td><span class="elem elem-thunder">สายฟ้า</span> <span class="elem elem-water">น้ำ</span></td>
-              <td><strong>จุดอ่อน: หัว</strong> • Pukei พ่นพิษจากพืช ส่วน Kulu ถือหินบังด้านหน้าให้ตีอ้อมด้านหลัง</td>
-            </tr>
-            <tr data-mcat="normal">
-              <td><strong>โดสจากรัส / เกรทกิร์รอส (Great Jagras / Girros)</strong></td>
-              <td>Fanged Wyvern</td>
-              <td><span class="elem elem-fire">ไฟ</span> <span class="elem elem-water">น้ำ</span></td>
-              <td><strong>จุดอ่อน: ท้อง / หัว</strong> • Great Jagras ให้ตีท้องตอนพองเพื่อให้คายเหยื่อและล้ม</td>
+              <td><strong>โบรอส / จูราโทดัส (Barroth / Jyuratodus)</strong></td>
+              <td>Brute / Piscine</td>
+              <td><span class="elem elem-water">น้ำ</span> <span class="elem elem-thunder">สายฟ้า</span></td>
+              <td><strong>จุดอ่อน: ขาหน้า / หัว</strong> • ใช้น้ำล้างเกราะโคลนของ Barroth ออกก่อนแล้วใช้ไฟซ้ำ</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 5. หน้าข้อมูลกิลด์ (#guild) -->
+    <!-- =========================================================
+         6. โหมดคู่หู (#buddies)
+    ========================================================== -->
+    <section id="buddies" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Buddies Database</span></div>
+      <h1 class="section-title">ข้อมูลคู่หูทั้ง 3 เผ่า (Buddies)</h1>
+      <p class="section-subtitle">คู่หูช่วยล่าและสำรวจเกาะเอโซแลนด์ เลือกใส่ให้ตรงคลาสของตัวละครหลักเพื่อรับบัฟสูงสุด</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="badge-row">
+            <span class="badge role-assault">Buddy: Assault</span>
+            <span class="badge">เผ่า Palico</span>
+          </div>
+          <h3>ไอลู (Palico) — สายโจมตี</h3>
+          <p>เชี่ยวชาญการใช้อาวุธและระเบิดช่วยทำดาเมจ เหมาะจับคู่กับนักผจญภัยสาย Assault</p>
+          <ul>
+            <li><strong>Kojiro (SSR):</strong> บัฟดาเมจไฟ +40% เมื่อทำ Rupture (คู่หูของ Midori)</li>
+            <li><strong>Pipa (SSR):</strong> บัฟดาเมจสายฟ้าและอัตราคริติคอล (คู่หูของ Luka)</li>
+            <li><strong>Daisho (SSR):</strong> บัฟดาเมจมังกรและชาร์จโจมตี (คู่หูของ Pyro)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="badge-row">
+            <span class="badge role-disruptor">Buddy: Disruptor</span>
+            <span class="badge">เผ่า Rutaco</span>
+          </div>
+          <h3>รูทาโกะ (Rutaco) — นักประดิษฐ์พื้นเมือง</h3>
+          <p>เผ่าพื้นเมืองของเกาะเอโซแลนด์ เชี่ยวชาญเครื่องมือแร่ Radiantite และการสร้างสิ่งปลูกสร้าง</p>
+          <ul>
+            <li><strong>Devu (SSR):</strong> บัฟดาเมจมังกร +20% เมื่อต่อคอมโบ (คู่หูของ Keres)</li>
+            <li><strong>Hoppy (SSR):</strong> บัฟดาเมจน้ำ +28% เมื่อโจมตีกลางอากาศ (คู่หูของ Pepper)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="badge-row">
+            <span class="badge role-support">Buddy: Support</span>
+            <span class="badge">เผ่า Trillan</span>
+          </div>
+          <h3>ทริลแลน (Trillan) — สายฟื้นฟูพื้นเมือง</h3>
+          <p>ใช้เสียงร้องฟื้นฟูพลังชีวิตและมอบโล่ป้องกันให้เหล่านักล่า เหมาะกับสาย Support และเล่นคนเดียว</p>
+          <ul>
+            <li><strong>Nailu (SSR):</strong> บัฟดาเมจมังกร +40% เมื่อกางโล่ (คู่หูของ Arkaya)</li>
+            <li><strong>Pheasant (SSR):</strong> แลกฟรีได้จากร้านค้ากิลด์ ช่วยเร่งเกจสกิลให้ทีม</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. โหมดคู่มือมือใหม่ (#guide)
+    ========================================================== -->
+    <section id="guide" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Beginner to Endgame Guide</span></div>
+      <h1 class="section-title">คู่มือแนวทางผู้เล่นใหม่ – ท้ายเกม</h1>
+      <p class="section-subtitle">ลำดับความสำคัญในการเล่นและเทคนิคประหยัดทรัพยากรสำหรับสายฟรี</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="badge">1. ช่วงเริ่มต้น (Early Game)</span>
+          <h3>ปั้นตัวละครหลัก & ปลดล็อกเนื้อเรื่อง</h3>
+          <ul>
+            <li>เดินเควสต์เนื้อเรื่องหลัก (Main Quest) เพื่อรับตัวละครฟรีอย่าง <strong>Madelyn</strong> และ <strong>Luka</strong></li>
+            <li>ปั้น <strong>Fated Adventurer</strong> ด้วยอาวุธ <strong>ปืนหนัก (Heavy Bowgun)</strong> เพราะยิงง่ายและมี Auto-Guard</li>
+            <li>เริ่มจาก <strong>Starter Mode</strong> ก่อนสลับเป็น <strong>Adventure Mode</strong> เมื่อชินจังหวะหลบ</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">2. การสำรวจเกาะ (Exploration)</span>
+          <h3>Watchtower ก่อน Camp เสมอ</h3>
+          <ul>
+            <li><strong>สร้างหอคอย Watchtower ก่อน:</strong> เพื่อเปิดแผนที่และขยายโควต้าสิ่งปลูกสร้าง จากนั้นค่อยสร้าง <strong>Camp (จุดวาร์ป)</strong> แล้วค่อยวาง Zipline</li>
+            <li><strong>สมบัติโบราณ:</strong> หากมีหนามพิษคลุมอยู่ ให้หยิบดอกไม้ไฟ (Fire Bloom) รอบๆ มาเผาหนามออกก่อนเปิด</li>
+            <li><strong>Auto-Craft:</strong> ตั้งคราฟต์อัตโนมัติสำหรับยาฟื้นพลัง, Cool Drink (กันร้อนในเขต Searing Plains) และ Hot Drink</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">3. ช่วงท้ายเกม (Endgame)</span>
+          <h3>จัดทีม 1-2 ธาตุและปั้น Keepsake</h3>
+          <ul>
+            <li>อย่ากระจายแร่ตีบวกอาวุธ 4-5 ธาตุพร้อมกัน ให้ปั้นทีมหลัก 1 ชุดให้สุดก่อน</li>
+            <li>ใช้พลังงาน (Stamina) ลงดันเจี้ยนวัตถุดิบอัปเกรด <strong>Keepsake</strong> และการ์ดสกิลเป็นประจำ</li>
+            <li>ใช้ระบบล็อกเป้าเฉพาะส่วน เล็ง <strong>หัว</strong> เพื่อสตั๊น, เล็ง <strong>ขา</strong> เพื่อทำล้ม และตัด <strong>หาง</strong> เพื่อรับของเพิ่ม</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. โหมดโค้ดแจกฟรี (#codes)
+    ========================================================== -->
+    <section id="codes" class="page-section">
+      <div class="breadcrumb">MHO Wiki › <span>Redeem Codes</span></div>
+      <h1 class="section-title">รวมโค้ดไอเทมฟรี (Redeem Codes)</h1>
+      <p class="section-subtitle">กดปุ่มคัดลอกโค้ดด้านล่าง แล้วนำไปกรอกรับรางวัลในเกมได้ทันที</p>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="code-row">
+          <div>
+            <div class="code-text" id="code1">MHOUTLANDERS2026</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">รางวัล: ตั๋วสุ่มกาชา + เหรียญอัปเกรด & ยาฟื้นพลัง</div>
+          </div>
+          <button class="copy-btn" onclick="copyCode('MHOUTLANDERS2026', this)">คัดลอกโค้ด</button>
+        </div>
+
+        <div class="code-row">
+          <div>
+            <div class="code-text" id="code2">AESOLANDHUNT</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">รางวัล: แร่ตีบวกอาวุธ + วัตถุดิบคราฟต์ภาคสนาม</div>
+          </div>
+          <button class="copy-btn" onclick="copyCode('AESOLANDHUNT', this)">คัดลอกโค้ด</button>
+        </div>
+
+        <div class="code-row" style="margin-bottom: 0;">
+          <div>
+            <div class="code-text" id="code3">MHOSEASON0</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">รางวัล: โบนัสต้อนรับ Season 0</div>
+          </div>
+          <button class="copy-btn" onclick="copyCode('MHOSEASON0', this)">คัดลอกโค้ด</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">วิธีกรอกโค้ดในเกม</span>
+        <h3>ขั้นตอนการรับรางวัล</h3>
+        <ul>
+          <li>เปิดเมนูหลักในเกม (มุมขวาบน) → เข้าไปที่รูปฟันเฟือง <strong>ตั้งค่า (Settings)</strong></li>
+          <li>เลือกแถบ <strong>บัญชี (Account)</strong> → กดปุ่ม <strong>แลกรับโค้ด (Redeem Code)</strong></li>
+          <li>วางโค้ดที่คัดลอกไว้และกดยืนยัน ของรางวัลจะถูกส่งเข้ากล่องจดหมาย (Mail) ในเกมทันที</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. โหมดข้อมูลกิลด์ (#guild)
+    ========================================================== -->
     <section id="guild" class="page-section">
-      <h2 class="section-title">ข้อมูลกิลด์ MH Outlander TH Guild</h2>
+      <div class="breadcrumb">MHO Wiki › <span>Guild Information</span></div>
+      <h1 class="section-title">ข้อมูลกิลด์ MH Outlander TH Guild</h1>
       <p class="section-subtitle">พื้นที่รวมตัวของนักล่าชาวไทยบนเกาะเอโซแลนด์</p>
 
       <div class="grid">
@@ -844,52 +1142,42 @@
           <span class="badge">สิทธิประโยชน์กิลด์</span>
           <h3>ทำไมต้องรีบเข้ากิลด์ตั้งแต่วันแรก?</h3>
           <ul>
-            <li>สะสมเหรียญกิลด์ (Guild Emblems) จากภารกิจกิลด์เพื่อนำไปแลกตัวละครซัพพอร์ตระดับท็อปอย่าง <strong>Haze</strong> (ฟรี ไม่ต้องสุ่มกาชา)</li>
+            <li>สะสมเหรียญกิลด์ (Guild Emblems) แลกตัวละครซัพพอร์ตระดับ SS อย่าง <strong>Haze</strong> ฟรีโดยไม่ต้องสุ่มกาชา</li>
             <li>แลกคู่หูระดับ SSR <strong>Pheasant</strong> จากร้านค้ากิลด์ได้สูงสุด 3 ตัว</li>
-            <li>หาปาร์ตี้ 4 คนลงล่าบอสระดับสูง <strong>Radiant Species</strong> และ <strong>Ruger Aidal</strong> ได้สะดวก</li>
+            <li>หาปาร์ตี้ 4 คนลงล่าบอส <strong>Radiant Species</strong> และ <strong>Elder Dragon</strong> ได้สะดวก</li>
           </ul>
         </div>
 
         <div class="card">
-          <span class="badge">กติกาคอมมูนิตี้</span>
-          <h3>ข้อตกลงการอยู่ร่วมกัน</h3>
-          <ul>
-            <li>ช่วยเหลือและแบ่งปันข้อมูลการเล่นให้สมาชิกใหม่อย่างเป็นมิตร</li>
-            <li>ร่วมทำภารกิจกิลด์รายสัปดาห์เพื่อปลดล็อกรางวัลร้านค้าร่วมกัน</li>
-            <li>ไม่ใช้โปรแกรมช่วยเล่นหรือเอาเปรียบผู้เล่นอื่น</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="badge">ช่องทางติดต่อ & สมัครเข้ากิลด์</span>
-        <h3>เข้าร่วมกิลด์และกลุ่มพูดคุย</h3>
-        <p style="margin-bottom: 14px;">แก้ไขลิงก์ Discord หรือกลุ่ม Facebook ของกิลด์คุณตรงปุ่มด้านล่างนี้เพื่อให้ผู้เล่นที่เข้ามาอ่านไกด์กดสมัครเข้ากิลด์ได้ทันที</p>
-        <div class="btn-group" style="justify-content: flex-start;">
-          <a href="#home" class="btn">เข้าร่วม Discord กิลด์</a>
-          <a href="#home" class="btn-outline">กลุ่ม Facebook คอมมูนิตี้</a>
+          <span class="badge">ช่องทางติดต่อ & สมัครเข้ากิลด์</span>
+          <h3>เข้าร่วมคอมมูนิตี้กิลด์ไทย</h3>
+          <p style="margin-bottom: 12px;">พูดคุย สอบถามการจัดบิล และนัดรวมปาร์ตี้ล่าบอสประจำวันร่วมกับสมาชิกในกิลด์</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="#tier-chars" class="btn">เข้าร่วม Discord กิลด์</a>
+            <a href="#tier-chars" class="btn-outline">กลุ่ม Facebook คอมมูนิตี้</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    MH Outlander TH Guild • ฐานข้อมูลคอมมูนิตี้ผู้เล่นไทย (Aesoland Database)
+    MH Outlander TH Guild • ฐานข้อมูล Tier List, Builds และไกด์เกมสำหรับผู้เล่นไทย
   </footer>
 
   <script>
-    let currentWeaponCat = 'all';
+    let currentCharFilter = 'all';
     let currentMonsterCat = 'all';
 
     function showPageFromHash() {
       if (!window.location.hash) {
-        window.location.hash = '#home';
+        window.location.hash = '#tier-chars';
         return;
       }
 
       const pageId = window.location.hash.replace('#', '');
       const sections = document.querySelectorAll('.page-section');
-      const navLinks = document.querySelectorAll('.nav-links a');
+      const menuBtns = document.querySelectorAll('.quick-btn');
 
       let found = false;
       sections.forEach(sec => {
@@ -902,35 +1190,35 @@
       });
 
       if (!found) {
-        window.location.hash = '#home';
+        window.location.hash = '#tier-chars';
         return;
       }
 
-      navLinks.forEach(link => {
-        if (link.getAttribute('data-page') === pageId) {
-          link.classList.add('active');
+      menuBtns.forEach(btn => {
+        if (btn.getAttribute('data-page') === pageId) {
+          btn.classList.add('active');
         } else {
-          link.classList.remove('active');
+          btn.classList.remove('active');
         }
       });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setWeaponCategory(category, btn) {
-      currentWeaponCat = category;
+    function setCharFilter(filter, btn) {
+      currentCharFilter = filter;
       btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      filterWeapons();
+      filterChars();
     }
 
-    function filterWeapons() {
-      const keyword = document.getElementById('weaponSearch').value.toLowerCase();
-      const cards = document.querySelectorAll('.weapon-card');
+    function filterChars() {
+      const keyword = document.getElementById('charSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.char-card');
       cards.forEach(card => {
-        const matchCat = currentWeaponCat === 'all' || card.getAttribute('data-cat') === currentWeaponCat;
+        const tier = card.getAttribute('data-tier');
+        const role = card.getAttribute('data-role');
+        const matchFilter = currentCharFilter === 'all' || tier === currentCharFilter || role === currentCharFilter;
         const matchText = card.innerText.toLowerCase().includes(keyword);
-        card.style.display = (matchCat && matchText) ? 'block' : 'none';
+        card.style.display = (matchFilter && matchText) ? 'block' : 'none';
       });
     }
 
@@ -951,8 +1239,16 @@
       });
     }
 
+    function copyCode(codeText, btn) {
+      navigator.clipboard.writeText(codeText).then(() => {
+        const oldText = btn.innerText;
+        btn.innerText = 'คัดลอกแล้ว ✓';
+        setTimeout(() => { btn.innerText = oldText; }, 1800);
+      });
+    }
+
     window.addEventListener('hashchange', showPageFromHash);
     window.addEventListener('DOMContentLoaded', showPageFromHash);
   </script>
 </body>
-</html>
+                                                </html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MH Outlander TH Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f131a;
+      --bg-card: #181f2a;
+      --bg-nav: #131822;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #2a3444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 32px 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#home" class="logo">⚔️ TH GUILD GUIDE</a>
+    <div class="nav-links">
+      <a href="#home" data-page="home">หน้าแรก</a>
+      <a href="#guide" data-page="guide">แนวทางผู้เล่น</a>
+      <a href="#weapons" data-page="weapons">คลังข้อมูล/อาวุธ</a>
+      <a href="#guild" data-page="guild">เกี่ยวกับกิลด์</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="page-section">
+      <div class="hero">
+        <h1>ยินดีต้อนรับสู่ศูนย์รวมข้อมูลและไกด์เกม</h1>
+        <p>รวบรวมแนวทางการเล่นตั้งแต่เริ่มต้น วิธีอัปเกรดตัวละคร ข้อมูลอุปกรณ์ และข่าวสารสำหรับสมาชิกทุกคน</p>
+        <a href="#guide" class="btn">เริ่มต้นอ่านไกด์</a>
+      </div>
+
+      <h2>หมวดหมู่แนะนำ</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">เริ่มต้น</span>
+          <h3>แนวทางผู้เล่นใหม่ (Early Game)</h3>
+          <p>สิ่งที่ควรทำในวันแรก การจัดสรรทรัพยากร และเควสต์หลักที่ห้ามพลาด</p>
+        </div>
+        <div class="card">
+          <span class="badge">อัปเกรด</span>
+          <h3>การจัดบิลด์และอุปกรณ์</h3>
+          <p>แนะนำเซ็ตอุปกรณ์และค่าสถานะที่เหมาะสมกับการฟาร์มและลงดันเจี้ยน</p>
+        </div>
+        <div class="card">
+          <span class="badge">คอมมูนิตี้</span>
+          <h3>เข้าร่วมกิลด์และดิสคอร์ด</h3>
+          <p>พูดคุย ถาม-ตอบ หาปาร์ตี้ล่าบอส และอัปเดตแพตช์ใหม่ร่วมกัน</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="page-section">
+      <h2>แนวทางการเติบโตตามช่วงเลเวล</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">ช่วงต้นเกม (Early)</span>
+          <h3>1. โฟกัสเนื้อเรื่องหลัก</h3>
+          <p>ปลดล็อกระบบพื้นฐานทั้งหมดก่อน อย่าเพิ่งใช้ทรัพยากรหายากอัปเกรดของระดับต่ำ</p>
+        </div>
+        <div class="card">
+          <span class="badge">ช่วงกลางเกม (Mid)</span>
+          <h3>2. เริ่มฟาร์มเซ็ตอุปกรณ์หลัก</h3>
+          <p>เลือกสายการเล่นที่ถนัด 1 สาย แล้วฟาร์มวัตถุดิบทำอาวุธและชุดเกราะระดับกลาง</p>
+        </div>
+        <div class="card">
+          <span class="badge">ช่วงท้ายเกม (Endgame)</span>
+          <h3>3. ปรับแต่งค่าสถานะขั้นสูง</h3>
+          <p>เน้นการเจาะเกราะ คริติคอล และจัดทีมประสานสกิลสำหรับล่าบอสระดับสูง</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="weapons" class="page-section">
+      <h2>คลังข้อมูลอาวุธและอุปกรณ์</h2>
+      <input type="text" id="searchInput" class="search-box" placeholder="พิมพ์ชื่ออาวุธ หรือสายการเล่นเพื่อค้นหา..." onkeyup="filterCards()" />
+      
+      <div class="grid" id="weaponList">
+        <div class="card weapon-item">
+          <span class="badge">สายโจมตีประชิด</span>
+          <h3>ดาบใหญ่ (Great Sword)</h3>
+          <p>พลังโจมตีต่อครั้งสูงมาก เหมาะสำหรับจังหวะสวนกลับและทำดาเมจใส่จุดอ่อนมอนสเตอร์</p>
+        </div>
+        <div class="card weapon-item">
+          <span class="badge">สายความเร็ว</span>
+          <h3>ดาบคู่ (Dual Blades)</h3>
+          <p>โจมตีต่อเนื่องรวดเร็ว คล่องตัวสูง เหมาะกับการทำสถานะธาตุและหลบหลีก</p>
+        </div>
+        <div class="card weapon-item">
+          <span class="badge">สายระยะไกล</span>
+          <h3>ธนู (Bow)</h3>
+          <p>รักษาระยะปลอดภัย ยิงจุดอ่อนได้แม่นยำ เหมาะสำหรับผู้ที่ชอบคุมจังหวะการต่อสู้</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guild" class="page-section">
+      <h2>ข้อมูลกิลด์และการติดต่อ</h2>
+      <div class="card" style="margin-top: 16px;">
+        <h3>กติกาการอยู่ร่วมกัน</h3>
+        <p>• ช่วยเหลือและแบ่งปันข้อมูลให้ผู้เล่นใหม่อย่างเป็นมิตร<br>
+           • ไม่ใช้โปรแกรมโกงหรือเอาเปรียบผู้เล่นอื่น<br>
+           • แจ้งลาล่วงหน้าหากไม่สะดวกออนไลน์ติดต่อกันหลายวัน</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    สร้างด้วย HTML/CSS/JS • โฮสต์ฟรีบน Cloudflare Pages
+  </footer>
+
+  <script>
+    function showPageFromHash() {
+      if (!window.location.hash) {
+        window.location.hash = '#home';
+        return;
+      }
+
+      const pageId = window.location.hash.replace('#', '');
+      const sections = document.querySelectorAll('.page-section');
+      const navLinks = document.querySelectorAll('.nav-links a');
+
+      let found = false;
+      sections.forEach(sec => {
+        if (sec.id === pageId) {
+          sec.classList.add('active');
+          found = true;
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+
+      if (!found) {
+        window.location.hash = '#home';
+        return;
+      }
+
+      navLinks.forEach(link => {
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    function filterCards() {
+      const keyword = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.weapon-item');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(keyword) ? 'block' : 'none';
+      });
+    }
+
+    window.addEventListener('hashchange', showPageFromHash);
+    window.addEventListener('DOMContentLoaded', showPageFromHash);
+  </script>
+</body>
+</html>

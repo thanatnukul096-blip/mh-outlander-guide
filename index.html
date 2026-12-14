@@ -47,7 +47,7 @@
       padding-bottom: 84px;
     }
 
-    /* ===== Top Header (ตรงตามภาพ 1000030990.jpg) ===== */
+    /* ===== Top Header ===== */
     header {
       position: sticky;
       top: 0;
@@ -125,7 +125,7 @@
       padding: 0 12px;
     }
 
-    /* ===== Bottom 5-Tab Navigation Bar (ลายเส้นในเกม ไม่มีอิโมติคอน) ===== */
+    /* ===== Bottom 5-Tab Navigation Bar ===== */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -168,7 +168,7 @@
       background: linear-gradient(180deg, #f7c348 0%, #d99b1e 100%);
     }
 
-    /* ===== Floating Tools (ด้านขวาล่างเหมือนภาพตัวอย่าง) ===== */
+    /* ===== Floating Tools ===== */
     .float-tools {
       position: fixed;
       right: 12px;
@@ -317,8 +317,8 @@
       color: var(--gold);
     }
 
-    /* ===== Search & Filter Chips ===== */
-    .search-box {
+    /* ===== Search, Select & Filter Chips ===== */
+    .search-box, .char-select-box {
       width: 100%;
       padding: 10px 14px;
       border-radius: 10px;
@@ -329,7 +329,7 @@
       margin-bottom: 10px;
     }
 
-    .search-box:focus {
+    .search-box:focus, .char-select-box:focus {
       outline: none;
       border-color: var(--gold);
     }
@@ -367,17 +367,7 @@
       font-weight: 700;
     }
 
-    /* ===== In-Game Element Badges (ไอคอนธาตุแบบในเกมจริง) ===== */
-    .el-inline-icon {
-      width: 15px;
-      height: 15px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
+    /* ===== In-Game Element Badges ===== */
     .elem-pill {
       position: absolute;
       top: 7px;
@@ -392,6 +382,7 @@
       gap: 4px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.75);
       border: 1px solid rgba(255,255,255,0.2);
+      z-index: 3;
     }
 
     .elem-fire { background: #991b1b; border-color: #f87171; }
@@ -436,21 +427,19 @@
     .art-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: #07130d;
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at center, #183c2b 0%, #07130d 100%);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .art-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .art-frame svg {
-      width: 100%;
-      height: 100%;
+      object-fit: contain;
+      padding: 8px;
       display: block;
     }
 
@@ -462,9 +451,10 @@
       border-radius: 6px;
       font-size: 0.68rem;
       font-weight: 600;
-      background-color: rgba(7, 20, 14, 0.88);
+      background-color: rgba(7, 20, 14, 0.9);
       color: var(--gold);
       border: 1px solid var(--border-gold);
+      z-index: 3;
     }
 
     .char-body {
@@ -473,17 +463,18 @@
       flex-direction: column;
       gap: 5px;
       flex: 1;
+      border-top: 1px solid var(--border);
     }
 
     .char-name {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.22;
     }
 
     .char-weapon {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -531,7 +522,7 @@
       justify-content: space-between;
     }
 
-    /* ===== In-Game Build Card UI (ตรงตามภาพ 1000030990.jpg) ===== */
+    /* ===== In-Game Build Card UI ===== */
     .ingame-build-card {
       background: linear-gradient(180deg, #102d1f 0%, #091d13 100%);
       border: 1.5px solid var(--gold-dark);
@@ -545,11 +536,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--gold);
+    }
+
+    .build-owner-tag {
+      font-size: 0.74rem;
+      background-color: var(--bg-dark-box);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
     }
 
     .weapon-showcase {
@@ -565,23 +567,26 @@
 
     .weapon-thumb-wrap {
       position: relative;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 8px;
       background: radial-gradient(circle, #223b30 0%, #0b1812 100%);
       border: 1.5px solid var(--gold-dark);
       overflow: hidden;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .weapon-thumb-wrap img, .weapon-thumb-wrap svg {
+    .weapon-thumb-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 3px;
       display: block;
     }
 
-    /* Diamond Element Badge มุมซ้ายบนของอาวุธเหมือนในภาพ 1000030990.jpg */
     .diamond-elem-badge {
       position: absolute;
       top: 3px;
@@ -639,19 +644,23 @@
     }
 
     .armor-thumb-box {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 6px;
       border: 1px solid #2b5440;
       background: radial-gradient(circle, #1e3b2e 0%, #091710 100%);
       overflow: hidden;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .armor-thumb-box img, .armor-thumb-box svg {
+    .armor-thumb-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
       display: block;
     }
 
@@ -661,7 +670,7 @@
       font-weight: 500;
     }
 
-    /* CORE VISAGE Box (ตรงตามภาพ 1000030990.jpg) */
+    /* CORE VISAGE Box */
     .core-visage-panel {
       display: flex;
       gap: 12px;
@@ -674,8 +683,8 @@
     }
 
     .core-visage-card {
-      width: 54px;
-      height: 64px;
+      width: 56px;
+      height: 66px;
       border-radius: 6px;
       border: 2px solid var(--gold);
       background: linear-gradient(180deg, #b89446 0%, #5c4619 100%);
@@ -695,13 +704,15 @@
       justify-content: center;
     }
 
-    .core-visage-inner img, .core-visage-inner svg {
+    .core-visage-inner img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
+      display: block;
     }
 
-    /* Set & Ink Bonus Rows (ตรงตามภาพ 1000030990.jpg) */
+    /* Set & Ink Bonus Rows */
     .ink-bonus-list {
       display: flex;
       flex-direction: column;
@@ -749,7 +760,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
 
     .skill-bar-row { margin-bottom: 8px; }
@@ -892,23 +903,27 @@
     }
 
     @media (min-width: 580px) {
-      .modal-hero { grid-template-columns: 230px 1fr; }
+      .modal-hero { grid-template-columns: 220px 1fr; }
     }
 
     .modal-hero-art {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: #07140e;
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle, #1b4230 0%, #07140e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     @media (min-width: 580px) {
       .modal-hero-art { aspect-ratio: auto; height: 100%; }
     }
 
-    .modal-hero-art img, .modal-hero-art svg {
+    .modal-hero-art img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 12px;
       display: block;
     }
 
@@ -1075,12 +1090,14 @@
     <section id="builds" class="page-section">
       <div class="section-header">
         <div class="section-tag">ARMOR, WEAPON & CORE VISAGE BUILDS</div>
-        <h1 class="section-title">คลังจัดบิลด์ (ต้นเกม → กลางเกม → เอ็นเกม Radiant VI)</h1>
-        <p class="section-subtitle">แสดงอาวุธพร้อมสัญลักษณ์ธาตุ ชุดเกราะ 5 ส่วน (หัว / อก / แขน / เอว / ขา) การ์ด CORE VISAGE และโบนัสเซ็ต Ink</p>
+        <h1 class="section-title">คลังจัดบิลด์ครบทั้ง 13 ตัวละคร (ต้นเกม → กลางเกม → เอ็นเกม VI)</h1>
+        <p class="section-subtitle">เลือกตัวละครและช่วงเกมที่ต้องการ เพื่อดูอาวุธ ชุดเกราะ 5 ส่วน (หัว / อก / แขน / เอว / ขา) การ์ด CORE VISAGE และโบนัสเซ็ต Ink</p>
       </div>
 
+      <select id="buildCharSelect" class="char-select-box" onchange="renderBuildsPage()"></select>
+
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="setBuildStage('all', this)">ทั้งหมด</button>
+        <button class="filter-btn active" onclick="setBuildStage('all', this)">ทุกช่วงเกม (ต้น–เอ็นเกม)</button>
         <button class="filter-btn" onclick="setBuildStage('early', this)">บิลต้นเกม (Early)</button>
         <button class="filter-btn" onclick="setBuildStage('mid', this)">บิลกลางเกม (Mid)</button>
         <button class="filter-btn" onclick="setBuildStage('endgame', this)">บิลเอ็นเกม & Radiant VI</button>
@@ -1135,7 +1152,7 @@
 
         <div class="card">
           <h3>เผ่า Rutaco (คู่หูนักประดิษฐ์ — Disruptor)</h3>
-          <p>สิ่งมีชีวิตพื้นเมืองเกาะเอโซแลนด์ เชี่ยวชาญการสร้างอุปกรณ์ภาคสนามและกับดักแร่ Radiantite</p>
+          <p>สิ่งมีชีวิตพื้นเมืองเกาะเอโซแลนด์ เชี่ยวญการสร้างอุปกรณ์ภาคสนามและกับดักแร่ Radiantite</p>
           <ul>
             <li><strong>Devu (SSR):</strong> เพิ่มดาเมจมังกร +20% เมื่อต่อคอมโบต่อเนื่อง (คู่หู Keres)</li>
             <li><strong>Hoppy (SSR):</strong> เพิ่มดาเมจน้ำ +28% เมื่อโจมตีกลางอากาศ (คู่หู Pepper)</li>
@@ -1311,7 +1328,7 @@
     </section>
   </main>
 
-  <!-- แถบเมนูด้านล่าง 5 ปุ่ม (ตรงตามภาพ 1000030990.jpg ไม่มีอิโมติคอน) -->
+  <!-- แถบเมนูด้านล่าง 5 ปุ่ม (ตรงตามภาพตัวอย่าง ไม่มีอิโมติคอน) -->
   <nav class="bottom-nav">
     <a href="#home" class="bnav-item" data-bnav="home">
       <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
@@ -1335,7 +1352,7 @@
     </a>
   </nav>
 
-  <!-- ปุ่มลอยด้านขวาล่าง (ตรงตามภาพ 1000030990.jpg) -->
+  <!-- ปุ่มลอยด้านขวาล่าง -->
   <div class="float-tools">
     <button class="float-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="กลับด้านบน">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 13H4z"/></svg>
@@ -1367,7 +1384,62 @@
 
   <script>
     // =========================================================================
-    // 1. ไอคอนสัญลักษณ์ธาตุจริงในเกม (Vector SVG คมชัด 100% ไม่มีอิโมติคอน)
+    // 0. ตารางรหัสไอคอนตัวละครทั้ง 13 ตัว (แก้เลข 101xxx ได้ที่นี่หากบางตัวสลับรหัส)
+    // =========================================================================
+    const ASSET_BASE = 'https://mhobuilds.com/art';
+
+    const CHARACTER_ART_IDS = {
+      fated:    '101001',
+      midori:   '101002',
+      freya:    '101003',
+      stylia:   '101004',
+      rhodes:   '101005',
+      haze:     '101006',
+      luka:     '101007',
+      luxheart: '101008',
+      pepper:   '101009',
+      madelyn:  '101010',
+      arkaya:   '101011',
+      keres:    '101012',
+      pyro:     '101013'
+    };
+
+    // ระบบโหลดรูปหลายลำดับขั้น (ดึงจาก mhobuilds.com/art/ ก่อน และสลับไปภาพสำรองอัตโนมัติหากไม่พบไฟล์)
+    window.handleImgCascade = function(img) {
+      const list = (img.dataset.srcs || '').split('|').filter(Boolean);
+      const idx = parseInt(img.dataset.idx || '0', 10) + 1;
+      if (idx < list.length) {
+        img.dataset.idx = idx;
+        img.src = list[idx];
+      } else {
+        img.onerror = null;
+        if (img.dataset.fallback) {
+          img.style.objectFit = 'cover';
+          img.style.padding = '0';
+          img.src = img.dataset.fallback;
+        }
+      }
+    };
+
+    function createCascadeImg(urls, alt, fallbackDataUri, extraStyle = '') {
+      const cleanUrls = urls.filter(Boolean);
+      const first = cleanUrls[0] || fallbackDataUri;
+      return `<img src="${first}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer"
+        data-srcs="${cleanUrls.join('|')}" data-idx="0" data-fallback="${fallbackDataUri}"
+        style="${extraStyle}" onerror="handleImgCascade(this)" />`;
+    }
+
+    function toSlug(str) {
+      return str
+        .replace(/\(.*?\)/g, '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    // =========================================================================
+    // 1. ไอคอนสัญลักษณ์ธาตุจริงในเกม (Vector SVG คมชัด ไม่มีอิโมติคอน)
     // =========================================================================
     function getElementSVG(elem, size = 14) {
       const icons = {
@@ -1382,42 +1454,8 @@
     }
 
     // =========================================================================
-    // 2. ระบบดึงรูปภาพจริงในเกม + ระบบภาพสำรองเรนเดอร์ 3 มิติอัตโนมัติ (GameAssetImage)
+    // 2. ตัวสร้างรูปภาพแยกแต่ละหมวด: ตัวละคร (h-), มอนสเตอร์ (m-), เกราะ (a-), อาวุธ (w-), Visage (v-)
     // =========================================================================
-    const REAL_WIKI_MONSTER_IMAGES = {
-      'nergigante': 'https://static.wikia.nocookie.net/monsterhunter/images/8/87/MHW-Nergigante_Render_001.png',
-      'kushala': 'https://static.wikia.nocookie.net/monsterhunter/images/8/8e/MHW-Kushala_Daora_Render_001.png',
-      'rathalos': 'https://static.wikia.nocookie.net/monsterhunter/images/3/36/MHW-Rathalos_Render_001.png',
-      'rad-rathalos': 'https://static.wikia.nocookie.net/monsterhunter/images/3/36/MHW-Rathalos_Render_001.png',
-      'rathian': 'https://static.wikia.nocookie.net/monsterhunter/images/2/23/MHW-Rathian_Render_001.png',
-      'rad-rathian': 'https://static.wikia.nocookie.net/monsterhunter/images/3/37/MHW-Pink_Rathian_Render_001.png',
-      'pink-rathian': 'https://static.wikia.nocookie.net/monsterhunter/images/3/37/MHW-Pink_Rathian_Render_001.png',
-      'diablos': 'https://static.wikia.nocookie.net/monsterhunter/images/9/9f/MHW-Diablos_Render_001.png',
-      'black-diablos': 'https://static.wikia.nocookie.net/monsterhunter/images/6/6b/MHW-Black_Diablos_Render_001.png',
-      'rad-diablos': 'https://static.wikia.nocookie.net/monsterhunter/images/6/6b/MHW-Black_Diablos_Render_001.png',
-      'anjanath': 'https://static.wikia.nocookie.net/monsterhunter/images/5/59/MHW-Anjanath_Render_001.png',
-      'rad-anjanath': 'https://static.wikia.nocookie.net/monsterhunter/images/5/59/MHW-Anjanath_Render_001.png',
-      'tobi-kadachi': 'https://static.wikia.nocookie.net/monsterhunter/images/0/0a/MHW-Tobi-Kadachi_Render_001.png',
-      'rad-kadachi': 'https://static.wikia.nocookie.net/monsterhunter/images/0/0a/MHW-Tobi-Kadachi_Render_001.png',
-      'barroth': 'https://static.wikia.nocookie.net/monsterhunter/images/4/45/MHW-Barroth_Render_001.png',
-      'rad-barroth': 'https://static.wikia.nocookie.net/monsterhunter/images/4/45/MHW-Barroth_Render_001.png',
-      'great-jagras': 'https://static.wikia.nocookie.net/monsterhunter/images/d/d3/MHW-Great_Jagras_Render_001.png',
-      'great-girros': 'https://static.wikia.nocookie.net/monsterhunter/images/5/5a/MHW-Great_Girros_Render_001.png',
-      'rad-girros': 'https://static.wikia.nocookie.net/monsterhunter/images/5/5a/MHW-Great_Girros_Render_001.png',
-      'tzitzi-ya-ku': 'https://static.wikia.nocookie.net/monsterhunter/images/a/a2/MHW-Tzitzi-Ya-Ku_Render_001.png',
-      'rad-tzitzi': 'https://static.wikia.nocookie.net/monsterhunter/images/a/a2/MHW-Tzitzi-Ya-Ku_Render_001.png',
-      'pukei-pukei': 'https://static.wikia.nocookie.net/monsterhunter/images/2/20/MHW-Pukei-Pukei_Render_001.png',
-      'rad-pukei': 'https://static.wikia.nocookie.net/monsterhunter/images/2/20/MHW-Pukei-Pukei_Render_001.png',
-      'kulu-ya-ku': 'https://static.wikia.nocookie.net/monsterhunter/images/c/c8/MHW-Kulu-Ya-Ku_Render_001.png',
-      'rad-kulu': 'https://static.wikia.nocookie.net/monsterhunter/images/c/c8/MHW-Kulu-Ya-Ku_Render_001.png',
-      'jyuratodus': 'https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHW-Jyuratodus_Render_001.png',
-      'rad-jyura': 'https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHW-Jyuratodus_Render_001.png',
-      'legiana': 'https://static.wikia.nocookie.net/monsterhunter/images/7/75/MHW-Legiana_Render_001.png',
-      'odogaron': 'https://static.wikia.nocookie.net/monsterhunter/images/4/41/MHW-Odogaron_Render_001.png',
-      'paolumu': 'https://static.wikia.nocookie.net/monsterhunter/images/a/a9/MHW-Paolumu_Render_001.png',
-      'radobaan': 'https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHW-Radobaan_Render_001.png'
-    };
-
     function getPortraitFallbackSVG(name, sub, elem, type = 'char') {
       const themes = {
         fire: { c1: '#450a0a', c2: '#991b1b', glow: '#f97316', gold: '#fbbf24' },
@@ -1430,50 +1468,29 @@
       const t = themes[elem] || themes['all-elem'];
       const monogram = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
       const crestShape = type === 'monster'
-        ? `<polygon points="160,36 208,72 194,136 160,164 126,136 112,72" fill="#07140e" fill-opacity="0.78" stroke="${t.gold}" stroke-width="2.5"/>`
-        : `<circle cx="160" cy="100" r="46" fill="#07140e" fill-opacity="0.78" stroke="${t.gold}" stroke-width="2.5"/>`;
+        ? `<polygon points="120,26 162,56 150,108 120,130 90,108 78,56" fill="#07140e" fill-opacity="0.82" stroke="${t.gold}" stroke-width="2.2"/>`
+        : `<circle cx="120" cy="80" r="38" fill="#07140e" fill-opacity="0.82" stroke="${t.gold}" stroke-width="2.2"/>`;
 
-      return `
-        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="g-${elem}-${monogram}" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stop-color="${t.glow}" stop-opacity="0.62"/>
-              <stop offset="55%" stop-color="${t.c2}" stop-opacity="0.88"/>
-              <stop offset="100%" stop-color="${t.c1}" stop-opacity="1"/>
-            </radialGradient>
-          </defs>
-          <rect width="320" height="240" fill="url(#g-${elem}-${monogram})"/>
-          <polygon points="160,20 242,68 242,152 160,200 78,152 78,68" fill="none" stroke="${t.gold}" stroke-width="1.4" stroke-opacity="0.35"/>
-          ${crestShape}
-          <text x="160" y="106" text-anchor="middle" fill="${t.gold}" font-family="Kanit, sans-serif" font-size="28" font-weight="700">${monogram}</text>
-          <rect x="0" y="186" width="320" height="54" fill="#07140e" fill-opacity="0.85"/>
-          <text x="160" y="208" text-anchor="middle" fill="#ffffff" font-family="Kanit, sans-serif" font-size="14" font-weight="700">${name}</text>
-          <text x="160" y="226" text-anchor="middle" fill="${t.gold}" font-family="Kanit, sans-serif" font-size="11">${sub}</text>
-        </svg>
-      `;
+      const svg = `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="grad" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="${t.glow}" stop-opacity="0.6"/>
+            <stop offset="55%" stop-color="${t.c2}" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="${t.c1}" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="240" height="240" fill="url(#grad)"/>
+        ${crestShape}
+        <text x="120" y="88" text-anchor="middle" fill="${t.gold}" font-family="Kanit, sans-serif" font-size="24" font-weight="700">${monogram}</text>
+        <rect x="0" y="176" width="240" height="64" fill="#07140e" fill-opacity="0.86"/>
+        <text x="120" y="200" text-anchor="middle" fill="#ffffff" font-family="Kanit, sans-serif" font-size="13" font-weight="700">${name}</text>
+        <text x="120" y="220" text-anchor="middle" fill="${t.gold}" font-family="Kanit, sans-serif" font-size="10.5">${sub}</text>
+      </svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
     }
 
-    function renderMonsterImage(m) {
-      const primaryUrl = `https://mhoutlanderthguild.pages.dev/images/monsters/${m.id}.webp`;
-      const wikiUrl = REAL_WIKI_MONSTER_IMAGES[m.id] || '';
-      const fallbackSVG = encodeURIComponent(getPortraitFallbackSVG(m.name, m.catTh, m.elem, 'monster'));
-      return `<img src="${primaryUrl}" alt="${m.name}" loading="lazy"
-        style="background: radial-gradient(circle, #183a2a 0%, #07140e 100%);"
-        onerror="if(!this.dataset.triedWiki && '${wikiUrl}'){this.dataset.triedWiki='1'; this.src='${wikiUrl}'; this.style.objectFit='contain'; this.style.padding='10px';}else{this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSVG}'; this.style.objectFit='cover'; this.style.padding='0';}" />`;
-    }
-
-    function renderCharacterImage(c) {
-      const primaryUrl = `https://mhoutlanderthguild.pages.dev/images/characters/${c.id}.webp`;
-      const fallbackSVG = encodeURIComponent(getPortraitFallbackSVG(c.name, c.weaponType, c.element, 'char'));
-      return `<img src="${primaryUrl}" alt="${c.name}" loading="lazy"
-        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSVG}';" />`;
-    }
-
-    // ไอคอนเรนเดอร์อุปกรณ์ 3 มิติ (อาวุธ + เกราะ 5 ส่วน) สไตล์ในเกมจริง
-    function getEquipShadedSVG(slot, elem = 'thunder') {
-      const colors = {
-        fire: '#f87171', water: '#60a5fa', thunder: '#facc15', ice: '#38bdf8', dragon: '#c084fc', 'all-elem': '#f5b82e'
-      };
+    function getEquipFallbackSVG(slot, elem = 'thunder') {
+      const colors = { fire: '#f87171', water: '#60a5fa', thunder: '#facc15', ice: '#38bdf8', dragon: '#c084fc', 'all-elem': '#f5b82e' };
       const accent = colors[elem] || '#f5b82e';
       const paths = {
         weapon: `<path d="M18 46L44 14l4 4-26 32-4-4z" fill="#94a3b8" stroke="${accent}" stroke-width="1.5"/><path d="M14 42l8 8" stroke="#f5b82e" stroke-width="3"/><circle cx="38" cy="22" r="4" fill="${accent}"/>`,
@@ -1483,19 +1500,63 @@
         'เอว': `<path d="M14 16h24l4 16-10 4H20l-10-4 4-16z" fill="#475569" stroke="#f5b82e" stroke-width="1.5"/><rect x="22" y="16" width="8" height="18" fill="${accent}" fill-opacity="0.5"/>`,
         'ขา': `<path d="M16 12h8l1 26h-7l-2-26zM28 12h8l-2 26h-7l1-26z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>`
       };
-      return `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">${paths[slot] || paths['อก']}</svg>`;
+      const svg = `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">${paths[slot] || paths['อก']}</svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
     }
 
-    function renderEquipImage(itemName, slot, elem = 'thunder') {
-      const slug = itemName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const primaryUrl = `https://mhoutlanderthguild.pages.dev/images/equip/${slug}.webp`;
-      const fallbackSVG = encodeURIComponent(getEquipShadedSVG(slot, elem));
-      return `<img src="${primaryUrl}" alt="${itemName}" loading="lazy"
-        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSVG}';" />`;
+    function renderCharacterImage(c) {
+      const code = CHARACTER_ART_IDS[c.id] || '101001';
+      const urls = [
+        `${ASSET_BASE}/h-${code}.webp`,
+        `${ASSET_BASE}/h-${toSlug(c.name)}.webp`
+      ];
+      if (c.id === 'fated') {
+        urls.push('https://img.game8.co/4609602/d70feb0becbf6c20be1407080663a4e6.png/show');
+      }
+      const fallback = getPortraitFallbackSVG(c.name, c.weaponType, c.element, 'char');
+      return createCascadeImg(urls, c.name, fallback);
+    }
+
+    function renderMonsterImage(m) {
+      const baseSlug = toSlug(m.name.split('/')[0]);
+      const urls = [`${ASSET_BASE}/m-${baseSlug}.webp`];
+      if (m.altSlug) urls.push(`${ASSET_BASE}/m-${m.altSlug}.webp`);
+      const fallback = getPortraitFallbackSVG(m.name, m.catTh, m.elem, 'monster');
+      return createCascadeImg(urls, m.name, fallback);
+    }
+
+    function renderVisageImage(visageName, elem) {
+      const slug = toSlug(visageName);
+      const urls = [
+        `${ASSET_BASE}/v-${slug}.webp`,
+        `${ASSET_BASE}/m-${slug}.webp`
+      ];
+      const fallback = getPortraitFallbackSVG(visageName, 'CORE VISAGE', elem, 'monster');
+      return createCascadeImg(urls, visageName, fallback);
+    }
+
+    function renderArmorImage(itemName, elem) {
+      const slug = toSlug(itemName);
+      const urls = [
+        `${ASSET_BASE}/a-${slug}-1.webp`,
+        `${ASSET_BASE}/a-${slug}.webp`
+      ];
+      const fallback = getEquipFallbackSVG('อก', elem);
+      return createCascadeImg(urls, itemName, fallback);
+    }
+
+    function renderWeaponImage(weaponName, elem) {
+      const slug = toSlug(weaponName);
+      const urls = [
+        `${ASSET_BASE}/w-${slug}-1.webp`,
+        `${ASSET_BASE}/w-${slug}.webp`
+      ];
+      const fallback = getEquipFallbackSVG('weapon', elem);
+      return createCascadeImg(urls, weaponName, fallback);
     }
 
     // =========================================================================
-    // 3. ฐานข้อมูลตัวละครทั้งหมด 13 ตัว (ตามรายการที่ทวนเรียบร้อย)
+    // 3. ฐานข้อมูลตัวละครทั้งหมด 13 ตัว
     // =========================================================================
     const CHARACTERS = [
       {
@@ -1503,7 +1564,7 @@
         element: 'all-elem', elemTh: 'เปลี่ยนได้ทุกธาตุ', elemClass: 'elem-all',
         role: 'Flexible / Main DPS', weaponType: 'ทุกอาวุธ (แนะนำปืนหนัก Heavy Bowgun)',
         mainTier: 'S', botTier: 'S',
-        botNote: 'ตัวละครหลักเริ่มต้นที่เปลี่ยนอาวุธและธาตุได้อิสระ 100% แนะนำถือปืนหนัก (Heavy Bowgun) เพราะมี Auto-Guard กันดาเมจอัตโนมัติ',
+        botNote: 'ตัวละครหลักเริ่มต้นที่เปลี่ยนอาวุธและธาตุได้อิสระ แนะนำถือปืนหนัก (Heavy Bowgun) เพราะมี Auto-Guard กันดาเมจอัตโนมัติ',
         trait: 'Master of Aesoland — ใช้อาวุธได้ทุกธาตุโดยไม่เสียโบนัสพลังโจมตี',
         gift: 'ตัวละครผู้เล่น (ปลดล็อกสกิลตามเนื้อเรื่องหลักและแร่ Radiantite)',
         summary: 'ตัวละครผู้เล่นที่ได้รับตั้งแต่เริ่มเกม สามารถสลับใช้อาวุธและธาตุได้ทุกชนิดตามมอนสเตอร์ที่ล่า แนะนำใส่ปืนหนักเป็นหลักเพราะยิงต่อเนื่องปลอดภัยและมีระบบตั้งโล่อัตโนมัติ',
@@ -1511,7 +1572,7 @@
           { type: 'โจมตีปกติ', name: 'Adaptive Combat', desc: 'เปลี่ยนรูปแบบการโจมตีตามอาวุธและธาตุที่สวมใส่' },
           { type: 'สกิลใช้งาน', name: 'Outlander Gadget', desc: 'ใช้อุปกรณ์แร่ Radiantite โจมตีเสริมธาตุตามอาวุธที่ถืออยู่' },
           { type: 'ท่าไม้ตาย', name: 'Aeon Overdrive', desc: 'ปลดปล่อยพลังแร่ Radiantite ยิง/ฟันกระหน่ำใส่จุดอ่อนมอนสเตอร์' },
-          { type: 'สกิลติดตัว', name: 'Master of Aesoland', desc: 'ได้รับโบนัสค่าสถานะจากอาวุธทุกธาตุเต็ม 100%' }
+          { type: 'สกิลติดตัว', name: 'Master of Aesoland', desc: 'ได้รับโบนัสค่าสถานะจากอาวุธทุกธาตุเต็มพลัง' }
         ],
         insights: [
           { num: 1, title: 'Radiant Awakening', desc: 'พลังโจมตีพื้นฐาน +15% ทุกอาวุธ' },
@@ -1545,7 +1606,7 @@
             skills: [{ name: 'Capacity Boost', th: 'เพิ่มความจุพลังงาน', lv: 5, max: 7 }, { name: 'Critical Eye', th: 'เพิ่มอัตราคริติคอล', lv: 4, max: 7 }]
           },
           endgame: {
-            label: 'บิลเอ็นเกม & Radiant VI', elem: 'thunder',
+            label: 'บิลเอ็นเกม & Radiant VI (ตามภาพตัวอย่าง)', elem: 'thunder',
             weapon: { name: 'Radiant Lightning Punisher VI', stats: 'ATK 1019' },
             armor: [
               { slot: 'หัว', name: 'Kadachi Helm VI' }, { slot: 'อก', name: 'Lumu Mail VI' },
@@ -1588,7 +1649,7 @@
         builds: {
           early: {
             label: 'บิลต้นเกม (Early Game)', elem: 'fire',
-            weapon: { name: 'Iron Katana / Pukei Edge II', stats: 'ATK 410 • คริ 5%' },
+            weapon: { name: 'Iron Katana II', stats: 'ATK 410 • คริ 5%' },
             armor: [
               { slot: 'หัว', name: 'Odogaron Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
               { slot: 'แขน', name: 'Odogaron Braces I' }, { slot: 'เอว', name: 'Anja Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
@@ -1609,7 +1670,7 @@
             skills: [{ name: 'Fire Damage Up', th: 'เสริมดาเมจธาตุไฟ', lv: 7, max: 7 }]
           },
           endgame: {
-            label: 'บิลเอ็นเกม & Radiant VI (ตามภาพตัวอย่าง)', elem: 'fire',
+            label: 'บิลเอ็นเกม & Radiant VI', elem: 'fire',
             weapon: { name: 'Radiant Rathalos Katana VI', stats: 'ATK 1560 • ไฟ 780' },
             armor: [
               { slot: 'หัว', name: 'Radiant Barroth Helm V' }, { slot: 'อก', name: 'King Beetle Thorax VI' },
@@ -1954,7 +2015,7 @@
         builds: {
           early: {
             label: 'บิลต้นเกม (Early Game)', elem: 'thunder',
-            weapon: { name: 'Buster Sword / Kadachi GS II', stats: 'ATK 435 • สายฟ้า 180' },
+            weapon: { name: 'Kadachi Great Sword II', stats: 'ATK 435 • สายฟ้า 180' },
             armor: [
               { slot: 'หัว', name: 'Barroth Helm I' }, { slot: 'อก', name: 'Great Jagras Mail I' },
               { slot: 'แขน', name: 'Kadachi Vambraces I' }, { slot: 'เอว', name: 'Barroth Coil I' }, { slot: 'ขา', name: 'Ingot Greaves I' }
@@ -2301,8 +2362,8 @@
 
       // หมวด B: Radiant Species (11 ตัว)
       { id: 'rad-rathalos', name: 'Radiant Rathalos', thName: 'Radiant Rathalos (เรเดียนท์ ลิโอเลอุส)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Radiant Rathalos Ruby, วัตถุดิบอาวุธไฟระดับ VI', tips: 'เปลวไฟร้อนแรงระดับแมกมา ใช้หิ่งห้อยแสง (Flashfly) สกัดจังหวะบินขึ้นฟ้า' },
-      { id: 'rad-rathian', name: 'Radiant Rathian / Pink Rathian', thName: 'Radiant Rathian (เรเดียนท์ ลิโอเลอา)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Rath Heart Braces V, Radiant Rathian Spike', tips: 'เน้นตัดส่วนหางเพื่อลดระยะท่าฟาดหางพิษ' },
-      { id: 'rad-diablos', name: 'Radiant Diablos Nero', thName: 'Radiant Diablos Nero (เรเดียนท์ เดียโบลส เนโร)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['ice', 'water'], parts: 'ท้อง > หัว > ปีก', drops: 'Radiant Diablos Nero Coil VI / Greaves VI Materials', tips: 'เขาเสริมคริสตัลพุ่งทะลุพื้นดินอย่างรวดเร็ว ให้แดชหลบออกด้านข้างแนวเฉียงและเล็งตีใต้ท้อง' },
+      { id: 'rad-rathian', name: 'Radiant Rathian / Pink Rathian', altSlug: 'pink-rathian', thName: 'Radiant Rathian (เรเดียนท์ ลิโอเลอา)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['dragon', 'thunder'], parts: 'หัว > ปีก > หาง', drops: 'Rath Heart Braces V, Radiant Rathian Spike', tips: 'เน้นตัดส่วนหางเพื่อลดระยะท่าฟาดหางพิษ' },
+      { id: 'rad-diablos', name: 'Radiant Diablos Nero', altSlug: 'radiant-diablos', thName: 'Radiant Diablos Nero (เรเดียนท์ เดียโบลส เนโร)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['ice', 'water'], parts: 'ท้อง > หัว > ปีก', drops: 'Radiant Diablos Nero Coil VI / Greaves VI Materials', tips: 'เขาเสริมคริสตัลพุ่งทะลุพื้นดินอย่างรวดเร็ว ให้แดชหลบออกด้านข้างแนวเฉียงและเล็งตีใต้ท้อง' },
       { id: 'rad-anjanath', name: 'Radiant Anjanath', thName: 'Radiant Anjanath (เรเดียนท์ แอนจานัฟ)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'fire', weak: ['water', 'ice'], parts: 'หัว > ลำคอ > ขา', drops: 'Radiant Anja Coil VI, Radiant Flame Sac', tips: 'ตีขาให้เสียหลักล้มแล้วซ้ำที่หัวและลำคอตอนเตรียมพ่นไฟ' },
       { id: 'rad-kadachi', name: 'Radiant Tobi-Kadachi', thName: 'Radiant Tobi-Kadachi (เรเดียนท์ คาดาจิ)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'thunder', weak: ['water', 'fire'], parts: 'หาง > หัว', drops: 'Radiant Kadachi Strikebow VI / Vambraces Materials', tips: 'สะสมไฟฟ้าสถิตแรงสูงตามขน ให้โจมตีส่วนหางเพื่อตัดการชาร์จไฟฟ้า' },
       { id: 'rad-barroth', name: 'Radiant Barroth', thName: 'Radiant Barroth (เรเดียนท์ โบรอส)', cat: 'radiant', catTh: 'มอน Radiant', elem: 'water', weak: ['water', 'fire'], parts: 'ขาหน้า > หัว', drops: 'Radiant Barroth Helm V / VI Materials', tips: 'ใช้อาวุธธาตุน้ำยิงล้างเกราะโคลนออกก่อน จากนั้นใช้ธาตุไฟโจมตีซ้ำ' },
@@ -2334,7 +2395,7 @@
     ];
 
     // =========================================================================
-    // 5. Render UI Components (ไม่มีอิโมติคอน ใช้ SVG และรูปภาพจริงทั้งหมด)
+    // 5. Render UI Components
     // =========================================================================
     function renderQuickMenus() {
       const items = [
@@ -2360,14 +2421,14 @@
       document.getElementById('menuPageGrid').innerHTML = html;
     }
 
-    function buildInGameCardHTML(buildObj) {
+    function buildInGameCardHTML(buildObj, ownerName = '') {
       const elemNames = { fire: 'ธาตุไฟ', water: 'ธาตุน้ำ', thunder: 'ธาตุสายฟ้า', ice: 'ธาตุน้ำแข็ง', dragon: 'ธาตุมังกร', 'all-elem': 'เปลี่ยนได้ทุกธาตุ' };
       const elLabel = elemNames[buildObj.elem] || 'ธาตุผสม';
 
       const armorHTML = buildObj.armor.map(a => `
         <div class="armor-row">
           <span class="slot-label">${a.slot}</span>
-          <div class="armor-thumb-box">${renderEquipImage(a.name, a.slot, buildObj.elem)}</div>
+          <div class="armor-thumb-box">${renderArmorImage(a.name, buildObj.elem)}</div>
           <span class="armor-name">${a.name}</span>
         </div>
       `).join('');
@@ -2407,12 +2468,13 @@
             <span style="display:inline-flex; align-items:center; gap:6px;">
               ${getElementSVG(buildObj.elem, 16)} ${elLabel} • ${buildObj.label}
             </span>
+            ${ownerName ? `<span class="build-owner-tag">${ownerName}</span>` : ''}
           </div>
 
           <div class="weapon-showcase">
             <div class="weapon-thumb-wrap">
               <div class="diamond-elem-badge">${getElementSVG(buildObj.elem, 11)}</div>
-              ${renderEquipImage(buildObj.weapon.name, 'weapon', buildObj.elem)}
+              ${renderWeaponImage(buildObj.weapon.name, buildObj.elem)}
             </div>
             <div>
               <div style="font-size:0.72rem; color:var(--text-muted);">อาวุธ</div>
@@ -2429,7 +2491,7 @@
             <div class="core-visage-panel">
               <div class="core-visage-card">
                 <div class="core-visage-inner">
-                  ${renderMonsterImage({ id: buildObj.coreVisage.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: buildObj.coreVisage.name, catTh: 'CORE VISAGE', elem: buildObj.elem })}
+                  ${renderVisageImage(buildObj.coreVisage.name, buildObj.elem)}
                 </div>
               </div>
               <div>
@@ -2513,8 +2575,16 @@
       `).join('');
     }
 
-    // Render คลังจัดบิลด์
+    // Render คลังจัดบิลด์ครบทั้ง 13 ตัวละคร
     let currentBuildStage = 'all';
+
+    function initBuildCharSelect() {
+      const sel = document.getElementById('buildCharSelect');
+      sel.innerHTML = `
+        <option value="featured">เซ็ตแนะนำรวมทุกสายธาตุ (Endgame & Meta)</option>
+        ${CHARACTERS.map(c => `<option value="${c.id}">บิลชุดของ ${c.thName} — ${c.elemTh}</option>`).join('')}
+      `;
+    }
 
     function setBuildStage(stage, btn) {
       currentBuildStage = stage;
@@ -2525,15 +2595,31 @@
 
     function renderBuildsPage() {
       const container = document.getElementById('buildsContainer');
-      const presets = [
-        { stage: 'endgame', data: CHARACTERS.find(c => c.id === 'fated').builds.endgame },
-        { stage: 'endgame', data: CHARACTERS.find(c => c.id === 'midori').builds.endgame },
-        { stage: 'endgame', data: CHARACTERS.find(c => c.id === 'luka').builds.endgame },
-        { stage: 'mid', data: CHARACTERS.find(c => c.id === 'freya').builds.mid },
-        { stage: 'early', data: CHARACTERS.find(c => c.id === 'fated').builds.early }
-      ];
-      const filtered = presets.filter(p => currentBuildStage === 'all' || p.stage === currentBuildStage);
-      container.innerHTML = filtered.map(p => buildInGameCardHTML(p.data)).join('');
+      const selectedChar = document.getElementById('buildCharSelect')?.value || 'featured';
+      let cards = [];
+
+      if (selectedChar === 'featured') {
+        const list = [
+          { stage: 'endgame', owner: 'Fated Adventurer / Luxheart', data: CHARACTERS.find(c => c.id === 'fated').builds.endgame },
+          { stage: 'endgame', owner: 'Midori (ดาบยาวไฟ)', data: CHARACTERS.find(c => c.id === 'midori').builds.endgame },
+          { stage: 'endgame', owner: 'Luka (ธนูสายฟ้า)', data: CHARACTERS.find(c => c.id === 'luka').builds.endgame },
+          { stage: 'endgame', owner: 'Stylia (ดาบคู่น้ำแข็ง)', data: CHARACTERS.find(c => c.id === 'stylia').builds.endgame },
+          { stage: 'endgame', owner: 'Arkaya (หอกโล่มังกร)', data: CHARACTERS.find(c => c.id === 'arkaya').builds.endgame },
+          { stage: 'mid', owner: 'Freya (ซับไฟ)', data: CHARACTERS.find(c => c.id === 'freya').builds.mid },
+          { stage: 'early', owner: 'Fated Adventurer (เริ่มต้น)', data: CHARACTERS.find(c => c.id === 'fated').builds.early }
+        ];
+        cards = list.filter(p => currentBuildStage === 'all' || p.stage === currentBuildStage);
+      } else {
+        const c = CHARACTERS.find(item => item.id === selectedChar);
+        if (c) {
+          const stages = ['early', 'mid', 'endgame'];
+          cards = stages
+            .filter(st => currentBuildStage === 'all' || st === currentBuildStage)
+            .map(st => ({ owner: c.thName, data: c.builds[st] }));
+        }
+      }
+
+      container.innerHTML = cards.map(item => buildInGameCardHTML(item.data, item.owner)).join('');
     }
 
     // Render มอนสเตอร์ 32 ตัว
@@ -2579,7 +2665,7 @@
       }).join('');
     }
 
-    // Modal ตัวละคร (รวมทุกอย่างของตัวละครนั้นในหน้าเดียว)
+    // Modal ตัวละคร
     function openCharacterModal(id) {
       const c = CHARACTERS.find(item => item.id === id);
       if (!c) return;
@@ -2726,7 +2812,7 @@
     function copyCode(txt, btn) {
       navigator.clipboard.writeText(txt).then(() => {
         const old = btn.innerText;
-        btn.innerText = 'คัดลอกแล้ว ✓';
+        btn.innerText = 'คัดลอกสำเร็จ';
         setTimeout(() => btn.innerText = old, 1800);
       });
     }
@@ -2736,10 +2822,11 @@
       renderQuickMenus();
       renderCharFilterBar();
       renderCharacters();
+      initBuildCharSelect();
       renderBuildsPage();
       renderMonsters();
       showPage();
     });
   </script>
 </body>
-  </html>
+      </html>
